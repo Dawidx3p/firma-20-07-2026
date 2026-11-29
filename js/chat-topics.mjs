@@ -9,6 +9,18 @@ export const CHAT_TOPICS = Object.freeze({
       "Jak pomagacie firmom usługowym?"
     ]
   },
+  "labs": {
+    "path": "/labs.html",
+    "questions": ["Co oferuje KAIROX Labs?", "Jakie produkty znajdę w Labs?", "Czym Labs różni się od oferty stron WWW?"]
+  },
+  "labs_pricing": {
+    "path": "/labs/oferta/",
+    "questions": ["Ile kosztuje cyfrowa wizytówka?", "Ile kosztuje wektoryzacja logo?", "Ile kosztuje animacja w Labs?", "Ile kosztuje własny font?"]
+  },
+  "labs_contact": {
+    "path": "/labs/kontakt/",
+    "questions": ["Jak wysłać zapytanie do Labs?", "Jak przekazać materiały do Labs?", "Czy w Labs mogę wybrać kilka produktów?"]
+  },
   "needs": {
     "path": "/#site-paths",
     "questions": [
