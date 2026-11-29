@@ -38,3 +38,8 @@ body :is(.logo, .footer-logo, .contact-brand) { letter-spacing: -.035em; font-we
 body :is(.logo, .footer-logo, .contact-brand) {
   font-family: 'KAIROX Display', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
+
+:is(.site-footer, .contact-footer) .footer-labs-link {
+  font-family: 'KAIROX Display', Inter, system-ui, sans-serif;
+  font-weight: 800;
+}
