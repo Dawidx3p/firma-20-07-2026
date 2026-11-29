@@ -1,40 +1,40 @@
 import { formatTokens } from './chat-format.mjs';
 const normalize = value => value.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const rules = [
-  [/wizualiz|pierwsz\w* ekran/, '/wizualizacja.html'],
-  [/przyklad\w* audyt|audyt\w* przyklad/, '/audyt-komunikacji.html#przykladowy-audyt'],
-  [/audyt/, '/audyt-komunikacji.html'],
-  [/partnerstw|miesieczn\w* opiek|stal\w* opiek|abonament/, '/partnerstwo.html'],
-  [/stron\w* start|stron\w* dla firm/, '/modele-wspolpracy.html#model-start'],
-  [/stron\w* kampani|landing|stron\w* komunikacyjn|model\w* wspolprac/, '/modele-wspolpracy.html'],
+  [/wizualiz|pierwsz\w* ekran/, '/wizualizacja'],
+  [/przyklad\w* audyt|audyt\w* przyklad/, '/audyt-komunikacji#przykladowy-audyt'],
+  [/audyt/, '/audyt-komunikacji'],
+  [/partnerstw|miesieczn\w* opiek|stal\w* opiek|abonament/, '/partnerstwo'],
+  [/stron\w* start|stron\w* dla firm/, '/modele-wspolpracy#model-start'],
+  [/stron\w* kampani|landing|stron\w* komunikacyjn|model\w* wspolprac/, '/modele-wspolpracy'],
   [/o warsztacie/, '/bieg-rzeczy/o-warsztacie/'],
   [/z czym przyjechac/, '/bieg-rzeczy/z-czym-przyjechac/'],
-  [/bieg rzeczy/, '/realizacje.html#bieg-rzeczy'],
-  [/czysty uklad/, '/realizacje.html#czysty-uklad'],
-  [/sloj i forma/, '/realizacje.html#sloj-i-forma'],
-  [/galeria klik/, '/realizacje.html#galeria-klik'],
-  [/my trip world/, '/realizacje.html#my-trip-world'],
-  [/archiwum sledcze/, '/realizacje.html#archiwum-sledcze'],
-  [/\bamo\b/, '/realizacje.html#amo'],
-  [/dlaczego (?:wiekszosc )?stron\w* nie sprzedaj/, '/dlaczego-strony-nie-sprzedaja.html'],
-  [/jak klient podejmuje decyzj/, '/jak-klient-podejmuje-decyzje.html'],
-  [/bled\w* komunikacyjn/, '/bledy-komunikacyjne-firm-uslugowych.html'],
-  [/dlaczego nie zaczyn|dlaczego zaczyn.*strateg/, '/dlaczego-nie-zaczynamy-od-designu.html'],
-  [/stron\w* (?:internetowa )?(?:to nie wizytowka|jako narzedzie)/, '/strona-jako-narzedzie-komunikacji.html'],
-  [/artykul|przeczyta/, '/artykuly.html'],
-  [/realizac|portfolio|wasz\w* projekt|obejrz.*projekt/, '/realizacje.html'],
-  [/metod|proces|strateg|jak.*wspolprac|przygotowac.*prac/, '/metoda.html'],
+  [/bieg rzeczy/, '/realizacje#bieg-rzeczy'],
+  [/czysty uklad/, '/realizacje#czysty-uklad'],
+  [/sloj i forma/, '/realizacje#sloj-i-forma'],
+  [/galeria klik/, '/realizacje#galeria-klik'],
+  [/my trip world/, '/realizacje#my-trip-world'],
+  [/archiwum sledcze/, '/realizacje#archiwum-sledcze'],
+  [/\bamo\b/, '/realizacje#amo'],
+  [/dlaczego (?:wiekszosc )?stron\w* nie sprzedaj/, '/dlaczego-strony-nie-sprzedaja'],
+  [/jak klient podejmuje decyzj/, '/jak-klient-podejmuje-decyzje'],
+  [/bled\w* komunikacyjn/, '/bledy-komunikacyjne-firm-uslugowych'],
+  [/dlaczego nie zaczyn|dlaczego zaczyn.*strateg/, '/dlaczego-nie-zaczynamy-od-designu'],
+  [/stron\w* (?:internetowa )?(?:to nie wizytowka|jako narzedzie)/, '/strona-jako-narzedzie-komunikacji'],
+  [/artykul|przeczyta/, '/artykuly'],
+  [/realizac|portfolio|wasz\w* projekt|obejrz.*projekt/, '/realizacje'],
+  [/metod|proces|strateg|jak.*wspolprac|przygotowac.*prac/, '/metoda'],
   [/dawid|zalozyciel/, '/#zalozyciel'],
-  [/prywatn|dane osobow/, '/polityka-prywatnosci.html'],
-  [/cookie/, '/polityka-cookies.html'],
-  [/kontakt|porozmawiac|napisac/, '/formularz-kontaktowy.html'],
-  [/ofert|cen[ayie]|koszt.*stron|now\w* stron|potrzebuj.*stron/, '/modele-wspolpracy.html'],
+  [/prywatn|dane osobow/, '/polityka-prywatnosci'],
+  [/cookie/, '/polityka-cookies'],
+  [/kontakt|porozmawiac|napisac/, '/formularz-kontaktowy'],
+  [/ofert|cen[ayie]|koszt.*stron|now\w* stron|potrzebuj.*stron/, '/modele-wspolpracy'],
 ];
 function topic(text, includeGeneric = true) {
   const matches = rules.slice(0, -1).filter(([pattern]) => pattern.test(normalize(text)));
   // Several services in a comparison should lead to their common overview.
-  const servicePaths = new Set(matches.map(([, path]) => path).filter(path => ['/partnerstwo.html', '/modele-wspolpracy.html#model-start', '/audyt-komunikacji.html', '/modele-wspolpracy.html'].includes(path)));
-  return servicePaths.size > 1 ? '/modele-wspolpracy.html' : matches[0]?.[1] || (includeGeneric && rules.at(-1)[0].test(normalize(text)) ? rules.at(-1)[1] : undefined);
+  const servicePaths = new Set(matches.map(([, path]) => path).filter(path => ['/partnerstwo', '/modele-wspolpracy#model-start', '/audyt-komunikacji', '/modele-wspolpracy'].includes(path)));
+  return servicePaths.size > 1 ? '/modele-wspolpracy' : matches[0]?.[1] || (includeGeneric && rules.at(-1)[0].test(normalize(text)) ? rules.at(-1)[1] : undefined);
 }
 export function withReference(reply, message, history = [], referencePath = null) {
   if (/^(?:czesc|hej|witam|dzien dobry|dziekuje|dzieki|ok|dobrze|super)[!.,\s]*$/.test(normalize(message.trim()))) return reply;

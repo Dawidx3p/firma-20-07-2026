@@ -35,7 +35,7 @@ try {
   const source = contactParams.get("source") || document.referrer;
   if (source) {
     const sourceUrl = new URL(source, window.location.origin);
-    if (sourceUrl.origin === window.location.origin && /^\/(?:[a-z0-9-]+\.html)?$/.test(sourceUrl.pathname)) {
+    if (sourceUrl.origin === window.location.origin && /^\/(?:[a-z0-9-]+(?:\.html)?)?$/.test(sourceUrl.pathname)) {
       sourcePage = sourceUrl.pathname;
     }
   }

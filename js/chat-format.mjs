@@ -1,10 +1,11 @@
-const PAGES = new Set(["", "index.html", "labs", "labs.html", "labs/oferta/", "labs/kontakt/", "labs/qa/", "audyt-komunikacji.html", "wizualizacja.html", "modele-wspolpracy.html", "partnerstwo.html", "metoda.html", "realizacje.html", "formularz-kontaktowy.html", "artykuly.html", "dlaczego-strony-nie-sprzedaja.html", "jak-klient-podejmuje-decyzje.html", "bledy-komunikacyjne-firm-uslugowych.html", "dlaczego-nie-zaczynamy-od-designu.html", "strona-jako-narzedzie-komunikacji.html", "bieg-rzeczy/", "bieg-rzeczy/o-warsztacie/", "bieg-rzeczy/z-czym-przyjechac/", "czysty-uklad/", "czysty-uklad/sprzatanie/", "czysty-uklad/pranie/", "czysty-uklad/jak-zamowic/", "sloj-i-forma/", "sloj-i-forma/meble-na-wymiar/", "sloj-i-forma/renowacja/", "sloj-i-forma/proces-i-zapytanie/", "galeria-klik/", "my-trip-world/", "archiwum-sledcze/", "amo/", "realizacje/galeria-klik.html", "realizacje/my-trip-world.html", "polityka-prywatnosci.html", "polityka-cookies.html"]);
+const PAGES = new Set(["", "labs", "labs/oferta/", "labs/kontakt/", "labs/qa/", "audyt-komunikacji", "wizualizacja", "modele-wspolpracy", "partnerstwo", "metoda", "realizacje", "formularz-kontaktowy", "artykuly", "dlaczego-strony-nie-sprzedaja", "jak-klient-podejmuje-decyzje", "bledy-komunikacyjne-firm-uslugowych", "dlaczego-nie-zaczynamy-od-designu", "strona-jako-narzedzie-komunikacji", "bieg-rzeczy/", "bieg-rzeczy/o-warsztacie/", "bieg-rzeczy/z-czym-przyjechac/", "czysty-uklad/", "czysty-uklad/sprzatanie/", "czysty-uklad/pranie/", "czysty-uklad/jak-zamowic/", "sloj-i-forma/", "sloj-i-forma/meble-na-wymiar/", "sloj-i-forma/renowacja/", "sloj-i-forma/proces-i-zapytanie/", "galeria-klik/", "my-trip-world/", "archiwum-sledcze/", "amo/", "realizacje/galeria-klik", "realizacje/my-trip-world", "polityka-prywatnosci", "polityka-cookies"]);
 function safeLink(value) {
   try {
     const url = new URL(value, 'https://kairox.pl');
     if (url.protocol !== 'https:' || !['kairox.pl', 'www.kairox.pl'].includes(url.hostname) || url.username || url.password || url.port) return null;
-    if (!PAGES.has(url.pathname.slice(1))) return null;
-    return url.pathname + url.search + url.hash;
+    const path = url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+    if (!PAGES.has(path.slice(1))) return null;
+    return path + url.search + url.hash;
   } catch { return null; }
 }
 export function formatTokens(text) {
@@ -16,7 +17,7 @@ export function formatTokens(text) {
     else {
       const raw = match[2] || match[0].replace(/[.,;!?)]+$/, '');
       const href = safeLink(raw);
-      tokens.push(href ? { type: 'link', text: (match[1] || raw).replace(/\*\*/g, ''), href } : { type: 'text', text: match[1] || match[0] });
+      tokens.push(href ? { type: 'link', text: (match[1] || new URL(href, 'https://kairox.pl').href).replace(/\*\*/g, ''), href } : { type: 'text', text: match[1] || match[0] });
       if (!match[2] && raw.length < match[0].length) tokens.push({ type: 'text', text: match[0].slice(raw.length) });
     }
     offset = match.index + match[0].length;

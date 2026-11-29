@@ -4,7 +4,7 @@ import { formatTokens } from './chat-format.mjs';
 test('pogrubienie i link do właściwej podstrony', () => {
   const tokens = formatTokens('Koszt: **990 zł**. [Zobacz audyt](https://kairox.pl/audyt-komunikacji.html)');
   assert(tokens.some(t => t.type === 'strong' && t.text === '990 zł'));
-  assert(tokens.some(t => t.type === 'link' && t.href === '/audyt-komunikacji.html'));
+  assert(tokens.some(t => t.type === 'link' && t.href === '/audyt-komunikacji'));
   assert.equal(formatTokens('https://kairox.pl/metoda.html.').at(-1).text, '.');
 });
 test('model nie może wstawić obcej domeny, skryptu ani nieznanej podstrony', () => {
@@ -15,7 +15,7 @@ test('model nie może wstawić obcej domeny, skryptu ani nieznanej podstrony', (
   assert.deepEqual(formatTokens(html), [{ type: 'text', text: html }]);
 });
 test('linki do założyciela, wizualizacji i przykładowego audytu zachowują kotwice', () => {
-  for (const path of ['/#zalozyciel', '/index.html#zalozyciel', '/modele-wspolpracy.html#model-start', '/wizualizacja.html', '/audyt-komunikacji.html#przykladowy-audyt', '/formularz-kontaktowy.html?service=audit#kontakt']) {
+  for (const path of ['/#zalozyciel', '/modele-wspolpracy#model-start', '/wizualizacja', '/audyt-komunikacji#przykladowy-audyt', '/formularz-kontaktowy?service=audit#kontakt']) {
     for (const text of [`https://kairox.pl${path}.`, `[Zobacz szczegóły](https://kairox.pl${path})`]) {
       assert.equal(formatTokens(text).find(t => t.type === 'link')?.href, path);
     }
@@ -24,7 +24,7 @@ test('linki do założyciela, wizualizacji i przykładowego audytu zachowują ko
 });
 
 test('dopisek z pełnym linkiem do podstrony lub sekcji jest klikalny', () => {
-  for (const path of ['/realizacje.html#bieg-rzeczy', '/czysty-uklad/jak-zamowic/', '/sloj-i-forma/renowacja/', '/bieg-rzeczy/o-warsztacie/', '/dlaczego-strony-nie-sprzedaja.html', '/polityka-prywatnosci.html']) {
+  for (const path of ['/realizacje#bieg-rzeczy', '/czysty-uklad/jak-zamowic/', '/sloj-i-forma/renowacja/', '/bieg-rzeczy/o-warsztacie/', '/dlaczego-strony-nie-sprzedaja', '/polityka-prywatnosci']) {
     const url = `https://kairox.pl${path}`;
     assert.deepEqual(formatTokens(`Więcej informacji znajdziesz tu: ${url}`), [
       { type: 'text', text: 'Więcej informacji znajdziesz tu: ' },
@@ -42,7 +42,7 @@ test('renderer tworzy prawdziwy odnośnik z bezpiecznym otwarciem w nowej karcie
   try {
     renderMessage({ append: node => children.push(node) }, 'Więcej informacji znajdziesz tu: https://kairox.pl/partnerstwo.html');
     const anchor = children.find(node => node.tag === 'a');
-    assert.deepEqual(anchor.attrs, { href: '/partnerstwo.html', target: '_blank', rel: 'noopener noreferrer' });
-    assert.equal(anchor.textContent, 'https://kairox.pl/partnerstwo.html');
+    assert.deepEqual(anchor.attrs, { href: '/partnerstwo', target: '_blank', rel: 'noopener noreferrer' });
+    assert.equal(anchor.textContent, 'https://kairox.pl/partnerstwo');
   } finally { globalThis.document = originalDocument; }
 });

@@ -169,10 +169,10 @@ document.addEventListener("click", event => {
   const url = new URL(link.href, window.location.href);
   if (url.origin !== window.location.origin) return;
   const type = {
-    "/formularz-kontaktowy.html": "contact", "/audyt-komunikacji.html": "audit",
-    "/modele-wspolpracy.html": "models", "/metoda.html": "method",
-    "/partnerstwo.html": "partnership", "/realizacje.html": "portfolio", "/artykuly.html": "articles"
-  }[url.pathname];
+    "/formularz-kontaktowy": "contact", "/audyt-komunikacji": "audit",
+    "/modele-wspolpracy": "models", "/metoda": "method",
+    "/partnerstwo": "partnership", "/realizacje": "portfolio", "/artykuly": "articles"
+  }[url.pathname.replace(/\.html$/, '')];
   if (type) window.kairoxTrack("select_content", { content_type: type });
 });
 

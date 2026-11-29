@@ -13,7 +13,7 @@ export function buildChatResponse(raw, message, history = []) {
   if (!text) return { error: 'Model nie zwrócił odpowiedzi tekstowej.' };
   const reply = withReference(text, message, history, known && CHAT_TOPICS[known].path);
   const path = formatTokens(reply).find(token => token.type === 'link')?.href;
-  const project = path?.startsWith('/realizacje.html#') ? path.split('#')[1].replaceAll('-', '_') : null;
+  const project = path?.startsWith('/realizacje#') ? path.split('#')[1].replaceAll('-', '_') : null;
   const connector = known || Object.keys(CHAT_TOPICS).find(key => CHAT_TOPICS[key].path === path) || (Object.hasOwn(CHAT_TOPICS, project || '') ? project : 'home');
   return { reply, connector };
 }

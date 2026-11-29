@@ -15,7 +15,7 @@ test('pełny przepływ tematu: metadane, klikalny link i lokalne pytania właśc
     assert.equal(formatTokens(result.reply).find(t => t.type === 'link')?.href, topic.path);
     assert(getSuggestions('Powiedz więcej', [], result.connector).every(q => topic.questions.includes(q)));
     const [path, anchor] = topic.path.split('#');
-    const file = '.' + path + (path.endsWith('/') ? 'index.html' : '');
+    const file = '.' + path + (path.endsWith('/') ? 'index.html' : '.html');
     assert(existsSync(file), file);
     if (anchor) assert(readFileSync(file, 'utf8').includes(`id="${anchor}"`), topic.path);
   }
@@ -24,7 +24,7 @@ test('brak lub błędny connector nie ujawnia protokołu ani nie blokuje odpowie
   for (const marker of ['', '[connector:fake]\n', '[connector:__proto__]\n']) {
     const result = buildChatResponse(marker + 'Koszt to 1990 zł. Więcej informacji:', 'Ile kosztuje miesięczna opieka?');
     assert.equal(result.connector, 'partnership');
-    assert(result.reply.endsWith('https://kairox.pl/partnerstwo.html'));
+    assert(result.reply.endsWith('https://kairox.pl/partnerstwo'));
     assert(!result.reply.includes('[connector:'));
   }
   assert(buildChatResponse('[connector:bieg_rzeczy]', 'Hej').error);

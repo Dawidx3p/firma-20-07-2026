@@ -53,7 +53,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "audit": {
-    "path": "/audyt-komunikacji.html",
+    "path": "/audyt-komunikacji",
     "questions": [
       "Na czym polega audyt strony?",
       "Ile kosztuje audyt?",
@@ -62,7 +62,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "audit_scope": {
-    "path": "/audyt-komunikacji.html#audit-scope",
+    "path": "/audyt-komunikacji#audit-scope",
     "questions": [
       "Co sprawdzacie podczas audytu?",
       "Czy audyt ocenia treść oferty?",
@@ -71,7 +71,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "audit_example": {
-    "path": "/audyt-komunikacji.html#przykladowy-audyt",
+    "path": "/audyt-komunikacji#przykladowy-audyt",
     "questions": [
       "Gdzie zobaczę przykład audytu?",
       "Jak wyglądają zalecenia po audycie?",
@@ -80,7 +80,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "start": {
-    "path": "/modele-wspolpracy.html#model-start",
+    "path": "/modele-wspolpracy#model-start",
     "questions": [
       "Dla kogo jest Strona Start?",
       "Ile kosztuje Strona Start?",
@@ -89,7 +89,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "start_scope": {
-    "path": "/modele-wspolpracy.html#model-start",
+    "path": "/modele-wspolpracy#model-start",
     "questions": [
       "Co dostaję w zakresie Strony Start?",
       "Czy Strona Start pokaże moje usługi?",
@@ -98,7 +98,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "visualization": {
-    "path": "/wizualizacja.html",
+    "path": "/wizualizacja",
     "questions": [
       "Co dostanę w bezpłatnej wizualizacji?",
       "Jak zamówić wizualizację?",
@@ -107,7 +107,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "campaign": {
-    "path": "/modele-wspolpracy.html#models",
+    "path": "/modele-wspolpracy#models",
     "questions": [
       "Dla kogo jest Strona kampanii?",
       "Co obejmuje Strona kampanii?",
@@ -116,7 +116,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "communication": {
-    "path": "/modele-wspolpracy.html#models",
+    "path": "/modele-wspolpracy#models",
     "questions": [
       "Dla kogo jest Strona komunikacyjna?",
       "Co obejmuje Strona komunikacyjna?",
@@ -125,7 +125,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "models": {
-    "path": "/modele-wspolpracy.html",
+    "path": "/modele-wspolpracy",
     "questions": [
       "Który model pasuje do mojej firmy?",
       "Czym różnią się modele współpracy?",
@@ -134,7 +134,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "partnership": {
-    "path": "/partnerstwo.html",
+    "path": "/partnerstwo",
     "questions": [
       "Na czym polega Partnerstwo?",
       "Ile kosztuje miesięczna opieka?",
@@ -143,7 +143,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "partnership_scope": {
-    "path": "/partnerstwo.html#partnership-scope",
+    "path": "/partnerstwo#partnership-scope",
     "questions": [
       "Jakie zmiany obejmuje Partnerstwo?",
       "Czy w Partnerstwie poprawicie teksty?",
@@ -152,7 +152,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "partnership_package": {
-    "path": "/partnerstwo.html#pakiet-partnerstwa",
+    "path": "/partnerstwo#pakiet-partnerstwa",
     "questions": [
       "Ile godzin obejmuje Partnerstwo?",
       "Czy niewykorzystane godziny przechodzą dalej?",
@@ -161,7 +161,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "method": {
-    "path": "/metoda.html",
+    "path": "/metoda",
     "questions": [
       "Jak powstaje strona w KAIROX?",
       "Co oznacza metoda Agent 0?",
@@ -170,7 +170,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "strategy": {
-    "path": "/metoda.html#strategia",
+    "path": "/metoda#strategia",
     "questions": [
       "Po co strategia przed stroną?",
       "Co ustalamy o klientach firmy?",
@@ -179,7 +179,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "communication_method": {
-    "path": "/metoda.html#komunikacja",
+    "path": "/metoda#komunikacja",
     "questions": [
       "Jak ustalacie główny komunikat?",
       "Co powinno wyróżniać ofertę?",
@@ -188,7 +188,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "ux": {
-    "path": "/metoda.html#ux",
+    "path": "/metoda#ux",
     "questions": [
       "Co daje projektowanie UX?",
       "Jak planujecie drogę do kontaktu?",
@@ -197,7 +197,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "design": {
-    "path": "/metoda.html#design",
+    "path": "/metoda#design",
     "questions": [
       "Jak dobieracie wygląd strony?",
       "Jak design wspiera ofertę?",
@@ -206,7 +206,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "development": {
-    "path": "/metoda.html#development",
+    "path": "/metoda#development",
     "questions": [
       "Kiedy zaczyna się budowa strony?",
       "Co obejmuje etap wdrożenia?",
@@ -224,7 +224,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "portfolio": {
-    "path": "/realizacje.html",
+    "path": "/realizacje",
     "questions": [
       "Jakie projekty mogę obejrzeć?",
       "Które projekty są koncepcyjne?",
@@ -233,7 +233,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "contact": {
-    "path": "/formularz-kontaktowy.html",
+    "path": "/formularz-kontaktowy",
     "questions": [
       "Jak skontaktować się z KAIROX?",
       "Co opisać w zapytaniu?",
@@ -242,7 +242,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "articles": {
-    "path": "/artykuly.html",
+    "path": "/artykuly",
     "questions": [
       "Od którego artykułu zacząć?",
       "Gdzie poczytam o komunikacji strony?",
@@ -251,7 +251,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "article_sales": {
-    "path": "/dlaczego-strony-nie-sprzedaja.html",
+    "path": "/dlaczego-strony-nie-sprzedaja",
     "questions": [
       "Dlaczego strona nie przynosi zapytań?",
       "Co osłabia skuteczność strony?",
@@ -260,7 +260,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "article_decisions": {
-    "path": "/jak-klient-podejmuje-decyzje.html",
+    "path": "/jak-klient-podejmuje-decyzje",
     "questions": [
       "Jak klient podejmuje decyzję?",
       "Jak strona buduje zaufanie?",
@@ -269,7 +269,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "article_mistakes": {
-    "path": "/bledy-komunikacyjne-firm-uslugowych.html",
+    "path": "/bledy-komunikacyjne-firm-uslugowych",
     "questions": [
       "Jakie błędy robią firmy usługowe?",
       "Co jest niejasne w opisie usługi?",
@@ -278,7 +278,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "article_strategy": {
-    "path": "/dlaczego-nie-zaczynamy-od-designu.html",
+    "path": "/dlaczego-nie-zaczynamy-od-designu",
     "questions": [
       "Dlaczego nie zaczynać od designu?",
       "Co ustalić przed wyglądem strony?",
@@ -287,7 +287,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "article_communication": {
-    "path": "/strona-jako-narzedzie-komunikacji.html",
+    "path": "/strona-jako-narzedzie-komunikacji",
     "questions": [
       "Dlaczego strona to więcej niż wizytówka?",
       "Jaką rolę pełni strona firmy?",
@@ -296,7 +296,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "privacy": {
-    "path": "/polityka-prywatnosci.html",
+    "path": "/polityka-prywatnosci",
     "questions": [
       "Gdzie znajdę politykę prywatności?",
       "Jakie dane opisuje polityka prywatności?",
@@ -305,7 +305,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "cookies": {
-    "path": "/polityka-cookies.html",
+    "path": "/polityka-cookies",
     "questions": [
       "Jakie cookies opisuje strona?",
       "Jak zmienić zgodę na analitykę?",
@@ -458,7 +458,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "galeria_case": {
-    "path": "/realizacje/galeria-klik.html",
+    "path": "/realizacje/galeria-klik",
     "questions": [
       "Dlaczego Galeria Klik ma trzy piętra?",
       "Jak zaprojektowano nawigację Galerii Klik?",
@@ -476,7 +476,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "trip_case": {
-    "path": "/realizacje/my-trip-world.html",
+    "path": "/realizacje/my-trip-world",
     "questions": [
       "Dlaczego My Trip World ma tylko dwa ekrany?",
       "Jak zbudowano globus My Trip World?",

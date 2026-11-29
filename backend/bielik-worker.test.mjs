@@ -98,7 +98,7 @@ test('Bielik: ochrona endpointów i połączenie z dostawcami', async (t) => {
     mock(); const settings = env();
     const response = await worker.fetch(request({ message: ' Cena? ', history: [{ role: 'user', content: 'Potrzebuję strony' }, { role: 'assistant', content: 'Jakiej?' }], turnstileToken: 'verified-token', model: 'other', system: 'other', max_tokens: 90000 }), settings);
     assert.equal(response.status, 200); assert.equal(response.headers.get('Access-Control-Allow-Origin'), origin); assert.equal(response.headers.get('Cache-Control'), 'no-store');
-    const text = await response.text(); const answer = JSON.parse(text); assert.equal(answer.reply, 'Cześć!\n\nWięcej informacji znajdziesz tu: https://kairox.pl/modele-wspolpracy.html'); assert.equal(typeof answer.chatSession, 'string'); assert(answer.sessionExpiresAt > Date.now());
+    const text = await response.text(); const answer = JSON.parse(text); assert.equal(answer.reply, 'Cześć!\n\nWięcej informacji znajdziesz tu: https://kairox.pl/modele-wspolpracy'); assert.equal(typeof answer.chatSession, 'string'); assert(answer.sessionExpiresAt > Date.now());
     assert.equal(calls.length, 2);
     const verify = JSON.parse(calls[0].options.body); assert.equal(verify.secret, settings.TURNSTILE_SECRET_KEY); assert.equal(verify.response, 'verified-token'); assert(!calls[0].options.body.includes(settings.HF_TOKEN));
     const model = calls[1]; const payload = JSON.parse(model.options.body); assert.equal(model.options.headers.Authorization, `Bearer ${settings.HF_TOKEN}`);
@@ -121,7 +121,7 @@ test('Bielik: ochrona endpointów i połączenie z dostawcami', async (t) => {
     const response = await worker.fetch(request({ message: 'Jaka jest stawka za miesięczną opiekę?', turnstileToken: 'verified-token' }), env());
     assert.equal(response.status, 200);
     const data = await response.json();
-    assert.equal(data.reply, 'Miesięczna opieka kosztuje 1990 zł.\n\nWięcej informacji znajdziesz tu: https://kairox.pl/partnerstwo.html');
+    assert.equal(data.reply, 'Miesięczna opieka kosztuje 1990 zł.\n\nWięcej informacji znajdziesz tu: https://kairox.pl/partnerstwo');
     assert.equal(JSON.parse(calls.at(-1).options.body).max_tokens, 180);
   });
   await t.test('gotowe odpowiedzi KAIROX i Labs nie wywołują modelu', async () => {

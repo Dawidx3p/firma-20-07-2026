@@ -3,8 +3,8 @@
   if (document.getElementById("kairox-chat")) return;
   const scriptUrl = document.currentScript.src;
   const labs = document.documentElement.matches(".labs-theme, .labs-contact-theme");
-  const privacyUrl = new URL("../polityka-prywatnosci.html", scriptUrl);
-  const contactUrl = new URL(labs ? "../labs/oferta/" : "../formularz-kontaktowy.html", scriptUrl);
+  const privacyUrl = new URL("../polityka-prywatnosci", scriptUrl);
+  const contactUrl = new URL(labs ? "../labs/oferta/" : "../formularz-kontaktowy", scriptUrl);
   const config = window.KAIROX_CHAT_CONFIG || {};
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
@@ -267,7 +267,7 @@
       const [, interestModule, contactModule, formatModule] = await Promise.all([
         loadTurnstile(), import(new URL("./chat-interest.mjs", scriptUrl).href),
         import(new URL("./contact-service.mjs?v=audit-2", scriptUrl).href),
-        import(new URL("./chat-format.mjs?v=labs-qa-1", scriptUrl).href),
+        import(new URL("./chat-format.mjs?urls=1&v=labs-qa-1", scriptUrl).href),
       ]);
       renderMessage = formatModule.renderMessage;
       inferService = interestModule.inferService;
