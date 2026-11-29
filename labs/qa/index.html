@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pl" class="labs-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="description" content="Sprawdź, jak złożyć zgłoszenie w KAIROX Labs, gdzie przekazać materiały i ile trwa realizacja. Odpowiadamy do 24 godzin.">
+  <title>Pytania i odpowiedzi | KAIROX Labs</title>
+  <link rel="canonical" href="https://kairox.pl/labs/qa/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KAIROX Labs">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Pytania i odpowiedzi | KAIROX Labs">
+  <meta property="og:description" content="Sprawdź, jak złożyć zgłoszenie w KAIROX Labs, gdzie przekazać materiały i ile trwa realizacja. Odpowiadamy do 24 godzin.">
+  <meta property="og:url" content="https://kairox.pl/labs/qa/">
+  <meta property="og:image" content="https://kairox.pl/img/illustrations/kairox-labs-social-1200x630.jpg">
+  <meta property="og:image:secure_url" content="https://kairox.pl/img/illustrations/kairox-labs-social-1200x630.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lena pokazuje cyfrową wizytówkę, a Maks trzyma próbkę fontu w biurze KAIROX Labs.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kairox.pl/img/illustrations/kairox-labs-social-1200x630.jpg">
+
+  <link rel="icon" href="../../img/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="../../img/180na180.png">
+
+  <link rel="stylesheet" href="../../css/style.css?v=ui-1" />
+  <link rel="stylesheet" href="../../css/comic.css?v=1">
+  <link rel="preload" href="../../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/typography.css?v=1">
+  <link rel="stylesheet" href="../../css/site-refinements.css?v=ux-1">
+
+  <link rel="stylesheet" href="../../css/section-scroll.css?v=stable-mobile-1">
+  <link rel="stylesheet" href="../../css/subpage-views.css?v=stable-mobile-1">
+  <script src="../../js/section-scroll.js?v=desktop-swipe-pulses-1" defer></script>
+  <script src="../../js/subpage-mobile.js?v=stable-mobile-1" defer></script>
+  <link rel="stylesheet" href="../../css/mobile-illustrations.css?v=stable-mobile-1">
+  <style>
+    .labs-theme {
+      color-scheme: light;
+      --bg: #f6f9fb;
+      --bg-soft: #edf4f6;
+      --card: #ffffff;
+      --text: #13232d;
+      --muted: #455b66;
+      --line: #cedce2;
+      --accent: #5641bd;
+      --accent-2: #006b78;
+    }
+
+    .labs-theme body {
+      background: radial-gradient(ellipse at 90% 0%, #e2f5f6, transparent 44%), var(--bg);
+    }
+
+    .labs-theme .subpage-hero-layout .split-body > p + p {
+      margin-top: .75em;
+    }
+
+    .labs-theme #labs-title {
+      font-size: clamp(1.4rem, 2.4vw, 2rem);
+      line-height: 1.18;
+    }
+
+    @media (min-width: 981px) {
+      .labs-theme .subpage-hero-layout .view-media {
+        width: min(100%, calc(var(--screen-viewport-height, 100dvh) * .81));
+      }
+
+      .labs-theme .subpage-hero-layout .view-media img {
+        height: auto;
+        max-height: none;
+      }
+    }
+
+    .labs-logo-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .35rem;
+      margin-top: .15rem;
+      color: var(--accent-2);
+      font: 750 .65rem/1.2 Inter, system-ui, sans-serif;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .labs-logo-label::before,
+    .labs-logo-label::after {
+      content: "";
+      width: .65rem;
+      height: 1px;
+      background: currentColor;
+      opacity: .45;
+    }
+
+    .labs-theme .site-header {
+      background: rgb(255 255 255 / 94%);
+    }
+
+    .labs-theme .nav-list.active,
+    .labs-theme .consent-card {
+      background: var(--card);
+      border-color: var(--line);
+    }
+
+    .labs-theme .nav-list li a::after {
+      color: var(--accent-2);
+    }
+
+    .labs-theme .menu-toggle span {
+      background: var(--text);
+    }
+
+    .labs-theme .menu-toggle,
+    .labs-theme .site-footer {
+      background: var(--bg-soft);
+    }
+
+    .labs-theme :is(.nav-cta, .primary-button) {
+      color: #ffffff;
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      box-shadow: none;
+    }
+
+    .labs-theme :is(.nav-cta, .primary-button):hover {
+      background: #00535f;
+    }
+
+    .labs-theme .secondary-button {
+      background: var(--card);
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .labs-theme :focus-visible {
+      outline: 2px solid var(--accent-2);
+      outline-offset: 3px;
+    }
+
+    .labs-qa-panel {
+      width: min(100%, 48rem);
+      display: grid;
+      gap: clamp(.5rem, 1.5vh, 1rem);
+    }
+
+    .labs-theme .view #qa-title {
+      max-width: none;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+    }
+
+    .labs-qa-list {
+      display: grid;
+      gap: .45rem;
+    }
+
+    .labs-qa-list details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+    }
+
+    .labs-qa-list summary {
+      cursor: pointer;
+      min-height: 44px;
+      padding: .65rem .8rem;
+      color: var(--text);
+      font-weight: 650;
+      font-size: .94rem;
+      line-height: 1.35;
+    }
+
+    .labs-qa-list summary::marker { color: var(--accent-2); }
+    .labs-qa-list details > p { padding: 0 .8rem .7rem; }
+
+    .labs-qa-dialog {
+      position: fixed;
+      inset: 0;
+      width: min(32rem, calc(100% - 1.5rem));
+      max-width: none;
+      max-height: calc(100dvh - 2rem);
+      margin: auto;
+      padding: clamp(1rem, 4vw, 1.65rem);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      color: var(--text);
+      background: var(--card);
+    }
+
+    .labs-qa-dialog::backdrop { background: rgb(19 35 45 / 52%); }
+    .labs-qa-dialog h2 { font-size: 1.3rem; }
+    .labs-qa-dialog p { margin-block: .7rem 1rem; color: var(--muted); }
+
+    @media (min-width: 760px) {
+      .labs-qa-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+
+<body class="home-screen-scroll subpage-screen">
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Główna nawigacja">
+      <a href="../../labs.html" class="logo" aria-label="KAIROX Labs">
+        KAIROX
+        <span class="labs-logo-label">Labs</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-list">
+        <li><a href="../../labs.html">KAIROX Labs</a></li>
+        <li><a href="../oferta/index.html">Cennik</a></li>
+        <li><a href="index.html" class="active" aria-current="page">Q&amp;A</a></li>
+        <li><a href="../../index.html">Strona główna KAIROX</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+
+
+<div class="view-controls" role="group" aria-label="Przełącz ekrany strony" hidden>
+    <button type="button" data-view-step="-1" aria-label="Poprzedni ekran" aria-disabled="true">↑</button>
+    <output class="view-position" aria-live="polite"></output>
+    <button type="button" data-view-step="1" aria-label="Następny ekran">↓</button>
+  </div>
+<main id="main-content">
+    <section class="view view--paired subpage-view" aria-labelledby="qa-title">
+      <div class="subpage-panel labs-qa-panel">
+        <h1 id="qa-title">Pytania i odpowiedzi</h1>
+        <div class="labs-qa-list">
+          <details><summary>Kiedy odpowiecie na zgłoszenie?</summary><p>Odpowiemy w ciągu 24 godzin na podany e-mail lub telefon.</p></details>
+          <details><summary>Ile trwa realizacja?</summary><p>Realizacja trwa od 1 do 3 dni roboczych od potwierdzenia zakresu i otrzymania materiałów.</p></details>
+          <details><summary>Jak złożyć zgłoszenie?</summary><p>Zaznacz produkty w cenniku i przejdź do formularza. Wystarczy podać e-mail lub numer telefonu.</p></details>
+          <details><summary>Czy mogę wybrać kilka produktów?</summary><p>Tak. Dodaj je do jednego koszyka. W formularzu możesz jeszcze zmienić wybór.</p></details>
+          <details><summary>Jak przekazać materiały?</summary><p>Wklej link do plików w formularzu albo doślij materiały po pierwszym kontakcie.</p></details>
+          <details><summary>Jak liczycie cenę animacji?</summary><p>Animacja kosztuje 5 zł za sekundę. Minimalna długość to 3 sekundy, więc cena zaczyna się od 15 zł.</p></details>
+        </div>
+        <div><a class="primary-button" href="../oferta/index.html">Zobacz cennik</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="view-footer-grid">
+      <div class="view view--paired" id="informacje">
+        <div class="view-panel-grid footer-layout">
+          <div class="view-inner footer-navigation">
+            <h2 class="footer-logo" id="footer-nav-title">KAIROX</h2>
+            <div class="footer-email footer-email-compact subpage-footer-email">
+              <a href="mailto:kontakt@kairox.pl">kontakt@kairox.pl</a>
+              <button class="copy-email" type="button" data-email="kontakt@kairox.pl" aria-label="Kopiuj adres kontakt@kairox.pl">Kopiuj</button>
+              <span class="copy-email-status" role="status" aria-live="polite"></span>
+            </div>
+            <nav class="view-options cooperation-preview-options" aria-labelledby="footer-nav-title">
+              <a href="../../labs.html">KAIROX Labs</a>
+              <a href="../oferta/index.html">Cennik</a>
+              <a href="index.html">Q&amp;A</a>
+              <a href="../../index.html">Strona główna KAIROX</a>
+            </nav>
+          </div>
+          <div class="view-inner footer-privacy">
+            <h2>Informacje i prywatność</h2>
+            <div class="view-links">
+              <a href="../../polityka-prywatnosci.html">Polityka prywatności <span aria-hidden="true">↗</span></a>
+              <a href="../../polityka-cookies.html">Polityka cookies <span aria-hidden="true">↗</span></a>
+              <button class="footer-privacy-button" id="privacySettings" type="button">Ustawienia prywatności</button>
+              <a class="view--mobile" href="#main-content">Wróć na początek <span aria-hidden="true">↑</span></a>
+            </div>
+            <div class="footer-social footer-social--mobile view--mobile">
+              <a href="https://www.facebook.com/profile.php?id=61591724616267" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://www.linkedin.com/company/kairoxpl/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+          <p class="view-copyright">© 2026 KAIROX. Wszystkie prawa zastrzeżone.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="consent-banner"
+  id="consentBanner"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="consentTitle"
+  aria-describedby="consentDescription"
+  hidden
+>
+  <div class="consent-card">
+    <div class="consent-content">
+      <p class="consent-label">Prywatność</p>
+
+      <h2 id="consentTitle">Pomóż nam rozwijać KAIROX</h2>
+
+      <p id="consentDescription">
+        Korzystamy z Google Analytics i Microsoft Clarity, aby anonimowo
+        analizować ruch, przewijanie i sposób korzystania ze strony.
+        Dzięki temu możemy sprawdzać, co działa, a co warto poprawić.
+      </p>
+
+      <p class="consent-note">
+        Nie wykorzystujemy tych danych do personalizacji reklam.
+        Możesz zmienić decyzję w dowolnym momencie.
+      </p>
+    </div>
+
+    <div class="consent-actions">
+      <button
+        class="secondary-button"
+        id="rejectAnalytics"
+        type="button"
+      >
+        Tylko niezbędne
+      </button>
+
+      <button
+        class="primary-button"
+        id="acceptAnalytics"
+        type="button"
+      >
+        Akceptuję analitykę
+      </button>
+    </div>
+  </div>
+  </div>
+  <dialog class="labs-qa-dialog" aria-labelledby="qa-question">
+    <h2 id="qa-question"></h2>
+    <p id="qa-answer"></p>
+    <form method="dialog">
+      <button class="primary-button">Zamknij</button>
+    </form>
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.querySelector(".labs-qa-dialog");
+      if (typeof dialog.showModal !== "function") return;
+      const question = document.getElementById("qa-question");
+      const answer = document.getElementById("qa-answer");
+      document.querySelectorAll(".labs-qa-list summary").forEach(summary => {
+        summary.setAttribute("aria-haspopup", "dialog");
+        summary.addEventListener("click", event => {
+          event.preventDefault();
+          question.textContent = summary.textContent;
+          answer.textContent = summary.nextElementSibling.textContent;
+          dialog.showModal();
+        });
+      });
+    })();
+  </script>
+  <script src="../../js/consent.js?v=audit-2"></script>
+  <script src="../../js/main.js?v=demo-banner-off-1"></script>
+  <script src="../../js/chat-config.js"></script>
+  <script src="../../js/chat.js?v=labs-light-1"></script>
+</body>
+</html>

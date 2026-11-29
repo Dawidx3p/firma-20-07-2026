@@ -20,6 +20,7 @@ Digital ID Custom (cyfrowa wizytówka): 20 zł. Gotowa prezentacja: 40 zł, do 4
 Wizytówka do druku z kodem QR: 10 zł, jednostronny PDF. Własny font: 20 zł, jeden krój z kreatora. Stopka mailowa: 15 zł, logo, dane i link do wizytówki. Menu lub cennik do druku: 25 zł, jedna strona A4 w PDF i PNG.
 Animowane logo: 25 zł, krótka animacja w MP4. Logo gotowe do użycia: 15 zł, przezroczyste tło oraz wersja jasna i ciemna. Mini księga marki: 30 zł, logo, kolory i kroje na jednej stronie. Baner profilowy: 15 zł, LinkedIn, Facebook lub YouTube. Favicon z logo: 10 zł. Certyfikat lub dyplom: 15 zł, PDF do druku.
 Zapytanie Labs: w cenniku wybierz jeden lub kilka produktów, przejdź z koszyka do formularza, dodaj opcjonalny link do materiałów i opis oraz podaj e-mail lub telefon. Formularz przyjmuje linki do materiałów. Czat nie przyjmuje zamówień ani plików. Gdy ktoś pyta, jak złożyć zapytanie z już wybranymi produktami, wskaż cennik z koszykiem (labs_pricing).
+Terminy Labs (labs_qa): odpowiadamy na zgłoszenie do 24 godzin. Realizacja trwa 1–3 dni robocze od potwierdzenia zakresu i otrzymania materiałów. Materiały można dosłać po pierwszym kontakcie.
 Dawid: założyciel, obsługa klientów i tworzenie stron. Metoda Agent 0: strategia → komunikacja → UX → design → development.
 PORTFOLIO (fikcyjne marki, poza projektami własnymi):
 Bieg Rzeczy (#bieg-rzeczy): warsztat, usługi, proces naprawy, formularz w 3 krokach.

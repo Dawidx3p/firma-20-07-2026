@@ -21,6 +21,10 @@ export const CHAT_TOPICS = Object.freeze({
     "path": "/labs/kontakt/",
     "questions": ["Jak wysłać zapytanie do Labs?", "Jak przekazać materiały do Labs?", "Czy w Labs mogę wybrać kilka produktów?"]
   },
+  "labs_qa": {
+    "path": "/labs/qa/",
+    "questions": ["Kiedy dostanę odpowiedź na zgłoszenie Labs?", "Ile trwa realizacja w Labs?", "Czy muszę mieć materiały przed zgłoszeniem?"]
+  },
   "needs": {
     "path": "/#site-paths",
     "questions": [

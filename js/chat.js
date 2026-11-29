@@ -2,16 +2,17 @@
   "use strict";
   if (document.getElementById("kairox-chat")) return;
   const scriptUrl = document.currentScript.src;
+  const labs = document.documentElement.matches(".labs-theme, .labs-contact-theme");
   const privacyUrl = new URL("../polityka-prywatnosci.html", scriptUrl);
-  const contactUrl = new URL("../formularz-kontaktowy.html", scriptUrl);
+  const contactUrl = new URL(labs ? "../labs/oferta/" : "../formularz-kontaktowy.html", scriptUrl);
   const config = window.KAIROX_CHAT_CONFIG || {};
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
-  stylesheet.href = new URL("../css/chat.css?v=direct-chat-1", document.currentScript.src).href;
+  stylesheet.href = new URL("../css/chat.css?v=labs-light-1", scriptUrl).href;
   document.head.appendChild(stylesheet);
   const root = document.createElement("aside");
   root.id = "kairox-chat";
-  root.className = "kx-chat";
+  root.className = labs ? "kx-chat kx-chat--labs" : "kx-chat";
   root.setAttribute("data-clarity-mask", "true");
   root.innerHTML = `
     <div class="kx-chat-invite" hidden>
@@ -74,7 +75,7 @@
   try { initialUnread = sessionStorage.getItem(unreadStorageKey) === "1"; } catch { /* Storage can be unavailable. */ }
   setInviteUnread(initialUnread);
   const inviteStorageKey = "kairox-chat-invite";
-  const greetings = [
+  const greetings = labs ? ["Cześć! Mogę pomóc wybrać produkt, sprawdzić cenę lub wyjaśnić, jak złożyć zgłoszenie w KAIROX Labs."] : [
     "Cześć!",
     "Może mogę pomóc?",
     "Jestem tu by ci służyć",
@@ -192,7 +193,7 @@
   function hasSession() { return Boolean(chatSession && Date.now() < sessionExpiresAt); }
   function updateSend() { send.disabled = loading || (!token && !hasSession()) || !input.value.trim(); }
   function ensureSuggestions() {
-    if (!suggestionsPromise) suggestionsPromise = import(new URL("./chat-suggestions.mjs?v=ux-1", scriptUrl).href)
+    if (!suggestionsPromise) suggestionsPromise = import(new URL("./chat-suggestions.mjs?v=labs-qa-1", scriptUrl).href)
       .then(module => { getSuggestions = module.getSuggestions; return module; })
       .catch(error => { suggestionsPromise = undefined; throw error; });
     return suggestionsPromise;
@@ -266,7 +267,7 @@
       const [, interestModule, contactModule, formatModule] = await Promise.all([
         loadTurnstile(), import(new URL("./chat-interest.mjs", scriptUrl).href),
         import(new URL("./contact-service.mjs?v=audit-2", scriptUrl).href),
-        import(new URL("./chat-format.mjs?v=connectors-1", scriptUrl).href),
+        import(new URL("./chat-format.mjs?v=labs-qa-1", scriptUrl).href),
       ]);
       renderMessage = formatModule.renderMessage;
       inferService = interestModule.inferService;
@@ -321,7 +322,7 @@
     }));
   }
   function updateSuggestions(message = "", connector = "") {
-    if (getSuggestions) renderSuggestions($(".kx-chat-suggestions"), getSuggestions(message, history, connector));
+    if (getSuggestions) renderSuggestions($(".kx-chat-suggestions"), getSuggestions(message, history, connector, Math.random, labs));
   }
   $(".kx-chat-suggestions").addEventListener("click", (event) => {
     const suggestion = event.target.closest("button");
@@ -359,6 +360,7 @@
     $(".kx-chat-reset").disabled = leadBusy;
   }
   function offerContact(message) {
+    if (labs) return;
     const service = inferService(message, history);
     if (!service || leadSent) return;
     const count = (interests.get(service.id) || 0) + 1;

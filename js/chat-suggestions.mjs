@@ -1,4 +1,4 @@
-import { CHAT_TOPICS } from './chat-topics.mjs?v=connectors-1';
+import { CHAT_TOPICS } from './chat-topics.mjs?v=labs-qa-1';
 export const OPENING_QUESTIONS = Object.freeze([
   "Potrzebuję strony. Od czego zacząć?",
   "Czy poprawicie moją obecną stronę?",
@@ -21,8 +21,8 @@ export const OPENING_QUESTIONS = Object.freeze([
   "Czy Bieg Rzeczy to koncepcja?",
   "Który projekt pasuje do mojej firmy?"
 ]);
-export function getOpeningSuggestions(random = Math.random) {
-  const pool = [...OPENING_QUESTIONS];
+export function getOpeningSuggestions(random = Math.random, labs = false) {
+  const pool = labs ? [...CHAT_TOPICS.labs_pricing.questions, ...CHAT_TOPICS.labs_qa.questions, ...CHAT_TOPICS.labs_contact.questions] : [...OPENING_QUESTIONS];
   for (let i = 0; i < 3; i++) {
     const j = i + Math.floor(random() * (pool.length - i));
     [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -30,10 +30,11 @@ export function getOpeningSuggestions(random = Math.random) {
   return pool.slice(0, 3);
 }
 // The model supplies only a validated topic key. Questions stay in this local catalog.
-export function getSuggestions(message = '', history = [], connector = '', random = Math.random) {
-  if (!message) return getOpeningSuggestions(random);
-  const pool = Object.hasOwn(CHAT_TOPICS, connector) ? CHAT_TOPICS[connector].questions : null;
-  if (!pool) return getOpeningSuggestions(random).slice(0, 2);
+export function getSuggestions(message = '', history = [], connector = '', random = Math.random, labs = false) {
+  if (!message) return getOpeningSuggestions(random, labs);
+  const topic = labs && !/^labs(?:_|$)/.test(connector) ? 'labs' : connector;
+  const pool = Object.hasOwn(CHAT_TOPICS, topic) ? CHAT_TOPICS[topic].questions : null;
+  if (!pool) return getOpeningSuggestions(random, labs).slice(0, 2);
   const asked = new Set([message, ...history.filter(item => item.role === 'user').map(item => item.content)].map(text => text.trim().toLocaleLowerCase('pl')));
   const candidates = [...new Set(pool)].filter(question => !asked.has(question.toLocaleLowerCase('pl')));
   for (let i = candidates.length - 1; i > 0; i--) {

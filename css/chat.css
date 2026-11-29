@@ -134,3 +134,40 @@ body.menu-open .kx-chat { visibility: hidden; }
 
 .kx-chat-suggestions button{min-height:44px;max-width:100%;text-align:left}
 .kx-chat-retry{margin-top:6px;padding:6px 10px;background:transparent;border:1px solid #ffffff35;border-radius:8px;font-size:12px!important}
+
+/* The Labs widget follows the light palette without changing the main KAIROX chat. */
+.kx-chat--labs {
+  --labs-chat-text: #13232d;
+  --labs-chat-muted: #455b66;
+  --labs-chat-line: #cedce2;
+  --labs-chat-soft: #edf4f6;
+  --labs-chat-accent: #006b78;
+  color: var(--labs-chat-text);
+  color-scheme: light;
+}
+.kx-chat--labs :is(.kx-chat-panel, .kx-chat-invite), .kx-chat--labs .kx-chat-invite::after {
+  background: #fff;
+  border-color: var(--labs-chat-line);
+  color: var(--labs-chat-text);
+}
+.kx-chat--labs .kx-chat-panel { box-shadow: 0 16px 50px rgb(19 35 45 / 22%); }
+.kx-chat--labs :is(.kx-chat-header, .kx-chat-form, .kx-chat-close, .kx-chat-suggestions button, .kx-chat-retry, .kx-chat-read) {
+  border-color: var(--labs-chat-line);
+}
+.kx-chat--labs :is(.kx-chat-launcher, .kx-chat-send) {
+  background: var(--labs-chat-accent);
+  border-color: var(--labs-chat-accent);
+  color: #fff;
+}
+.kx-chat--labs .kx-chat-message { background: var(--labs-chat-soft); }
+.kx-chat--labs .kx-chat-message--user { background: #d8eff1; }
+.kx-chat--labs :is(.kx-chat-disclosure, .kx-chat-speaker, .kx-chat-form label, .kx-chat-footnote, .kx-chat-typing, .kx-chat-invite-sender) {
+  color: var(--labs-chat-muted);
+}
+.kx-chat--labs .kx-chat-reset { color: var(--labs-chat-muted) !important; }
+.kx-chat--labs :is(a, .kx-chat-message a:hover, .kx-chat-eyebrow, .kx-chat-status) { color: var(--labs-chat-accent); }
+.kx-chat--labs :is(.kx-chat-message strong, .kx-chat-invite button, .kx-chat-invite button:hover) { color: var(--labs-chat-text); }
+.kx-chat--labs textarea { background: #f6f9fb; border-color: #95aeb9; color: var(--labs-chat-text); }
+.kx-chat--labs textarea::placeholder { color: var(--labs-chat-muted); }
+.kx-chat--labs .kx-chat-typing-dots i { background: var(--labs-chat-accent); }
+.kx-chat--labs :is(button, a, textarea, .kx-chat-thread):focus-visible { outline-color: var(--labs-chat-accent); }
