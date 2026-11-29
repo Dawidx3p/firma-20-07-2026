@@ -311,7 +311,7 @@
           Czat pomaga zapoznać się z ofertą KAIROX. Po rozpoczęciu rozmowy
           pytanie oraz maksymalnie dwie ostatnie pary pytań i odpowiedzi są
           przesyłane przez backend Cloudflare Workers do Hugging Face,
-          który kieruje je do PublicAI, dostawcy odpowiedzi modelu Bielik.
+          który przez OpenRouter kieruje je do dostawcy obsługującego model Qwen.
           Nie wpisuj do rozmowy danych osobowych, haseł ani informacji poufnych.
           Odpowiedzi AI mogą zawierać błędy; dostępność i indywidualne warunki
           współpracy potwierdza zespół KAIROX.
@@ -341,7 +341,7 @@
           Informacje dostawców:
           <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a>,
           <a href="https://huggingface.co/privacy" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-          oraz <a href="https://huggingface.co/docs/inference-providers/en/providers/publicai" target="_blank" rel="noopener noreferrer">PublicAI w Hugging Face</a>.
+          oraz <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener noreferrer">OpenRouter</a>.
         </p>
       </section>
     </section>
@@ -360,7 +360,7 @@
           <li>dostawcy poczty elektronicznej,</li>
           <li>dostawcy formularza kontaktowego Formspree,</li>
           <li>Cloudflare — w zakresie backendu czatu i weryfikacji bezpieczeństwa,</li>
-          <li>Hugging Face i PublicAI — w zakresie przetwarzania wiadomości i generowania odpowiedzi AI,</li>
+          <li>Hugging Face, OpenRouter i dostawcy inferencji modelu Qwen w zakresie przetwarzania wiadomości i generowania odpowiedzi AI,</li>
           <li>
             podmiotom świadczącym usługi informatyczne lub administracyjne,
             jeśli będzie to niezbędne,
@@ -661,6 +661,6 @@
     <script src="js/consent.js?v=audit-2"></script>
     <script src="js/main.js?v=demo-banner-off-1"></script>
   <script src="js/chat-config.js"></script>
-  <script src="js/chat.js?v=scroll-work-1"></script>
+  <script src="js/chat.js?v=qwen-trial-1"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
   root.innerHTML = `
     <div class="kx-chat-invite" hidden>
       <button class="kx-chat-invite-close" type="button" aria-label="Zamknij powiadomienie">×</button>
-      <button class="kx-chat-invite-open" type="button" aria-label="Otwórz czat z Bielikiem"><span class="kx-chat-invite-sender">Bielik · asystent AI</span><span class="kx-chat-invite-text">Hej!</span></button>
+      <button class="kx-chat-invite-open" type="button" aria-label="Otwórz czat z asystentem KAIROX"><span class="kx-chat-invite-sender">KAIROX · asystent AI</span><span class="kx-chat-invite-text">Hej!</span></button>
     </div>
     <button class="kx-chat-launcher" type="button" aria-expanded="false" aria-controls="kx-chat-panel">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 11.5a8 8 0 0 1-8 8H5l-3 3V11.5a9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -26,7 +26,7 @@
     </button>
     <div id="kx-chat-panel" class="kx-chat-panel" role="dialog" aria-labelledby="kx-chat-title" hidden>
       <header class="kx-chat-header">
-        <div><span class="kx-chat-eyebrow">KAIROX · BIELIK</span><h2 id="kx-chat-title">Porozmawiajmy o Twojej stronie</h2></div>
+        <div><span class="kx-chat-eyebrow">KAIROX · ASYSTENT AI</span><h2 id="kx-chat-title">Porozmawiajmy o Twojej stronie</h2></div>
         <div class="kx-chat-header-actions"><button class="kx-chat-read" type="button">Pokaż rozmowę</button><button class="kx-chat-reset" type="button">Nowa rozmowa</button><button class="kx-chat-close" type="button" aria-label="Zamknij czat">×</button></div>
       </header>
       <div class="kx-chat-conversation">
@@ -68,7 +68,7 @@
   const unreadStorageKey = "kairox-chat-invite-unread";
   function setInviteUnread(unread) {
     badge.hidden = !unread;
-    launcher.setAttribute("aria-label", unread ? "Otwórz czat — 1 nieprzeczytana wiadomość od asystenta AI" : "Otwórz czat z Bielikiem");
+    launcher.setAttribute("aria-label", unread ? "Otwórz czat — 1 nieprzeczytana wiadomość od asystenta AI" : "Otwórz czat z asystentem KAIROX");
     try { if (unread) sessionStorage.setItem(unreadStorageKey, "1"); else sessionStorage.removeItem(unreadStorageKey); } catch { /* Keep the visible state when storage is unavailable. */ }
   }
   let initialUnread = false;
@@ -112,7 +112,7 @@
     }
     dismissInvite("shown");
     $(".kx-chat-invite-text").textContent = greeting;
-    $(".kx-chat-invite-open").setAttribute("aria-label", `${greeting} Otwórz czat z Bielikiem`);
+    $(".kx-chat-invite-open").setAttribute("aria-label", `${greeting} Otwórz czat z asystentem KAIROX`);
     invite.hidden = false;
     setInviteUnread(true);
     inviteHideTimer = setTimeout(() => {
@@ -232,7 +232,7 @@
     message.className = `kx-chat-message kx-chat-message--${role}`;
     const name = document.createElement("span");
     name.className = "kx-chat-speaker";
-    name.textContent = role === "user" ? "Ty" : "Bielik · AI";
+    name.textContent = role === "user" ? "Ty" : "Asystent KAIROX";
     const messageText = document.createElement("span");
     if (role === "assistant" && renderMessage) renderMessage(messageText, text);
     else messageText.textContent = text;
@@ -455,9 +455,9 @@
     const typing = document.createElement("p");
     typing.className = "kx-chat-message kx-chat-message--assistant kx-chat-typing";
     typing.setAttribute("role", "status");
-    typing.setAttribute("aria-label", "Bielik pisze odpowiedź");
+    typing.setAttribute("aria-label", "Asystent pisze odpowiedź");
     const typingLabel = document.createElement("span");
-    typingLabel.textContent = "Bielik pisze";
+    typingLabel.textContent = "Asystent pisze";
     const dots = document.createElement("span");
     dots.className = "kx-chat-typing-dots";
     dots.setAttribute("aria-hidden", "true");

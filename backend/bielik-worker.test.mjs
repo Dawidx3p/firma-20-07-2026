@@ -101,7 +101,7 @@ test('Bielik: ochrona endpointów i połączenie z dostawcami', async (t) => {
     assert.equal(calls.length, 2);
     const verify = JSON.parse(calls[0].options.body); assert.equal(verify.secret, settings.TURNSTILE_SECRET_KEY); assert.equal(verify.response, 'verified-token'); assert(!calls[0].options.body.includes(settings.HF_TOKEN));
     const model = calls[1]; const payload = JSON.parse(model.options.body); assert.equal(model.options.headers.Authorization, `Bearer ${settings.HF_TOKEN}`);
-    assert.equal(payload.max_tokens, 180); assert.equal(payload.model, 'speakleash/Bielik-11B-v3.0-Instruct:publicai');
+    assert.equal(payload.max_tokens, 180); assert.equal(payload.model, 'Qwen/Qwen3.5-9B');
     assert.equal(payload.messages[0].role, 'system'); assert.equal(payload.messages.length, 4); assert.equal(payload.messages.at(-1).content, 'Cena?');
     for (const fact of ['Ceny usług stron WWW podano brutto', '2–3 tygodnie', 'około 2 tygodni', '4–8 tygodni', 'Digital ID Custom (cyfrowa wizytówka): 20 zł', 'Animacja: 5 zł/s, od 15 zł', 'labs_pricing=/labs/oferta/']) {
       assert(payload.messages[0].content.includes(fact));
@@ -133,7 +133,7 @@ test('Bielik: ochrona endpointów i połączenie z dostawcami', async (t) => {
     for (const [message, scope, prefix, connector] of [
       ['Ile trwa realizacja w Labs?', undefined, 'Odpowiedź z Q&A Labs:', 'labs_qa'],
       ['Ile kosztuje animacja?', 'labs', 'Odpowiedź z cennika Labs:', 'labs_pricing'],
-      ['Czy akceptujecie płatność kartą?', 'labs', 'Bielik jest chwilowo niedostępny.', 'labs_qa'],
+      ['Czy akceptujecie płatność kartą?', 'labs', 'Model AI jest chwilowo niedostępny.', 'labs_qa'],
     ]) {
       const response = await worker.fetch(request({ message, scope, turnstileToken: 'verified-token' }), settings);
       assert.equal(response.status, 200);

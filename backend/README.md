@@ -69,9 +69,9 @@ nie zostały zmienione. `js/chat-config.js` zawiera tylko publiczny adres i Site
 
 ## Wersja testowa i prywatność
 
-Obecny dostawca to Public AI przez Hugging Face. Widget ujawnia dostawców
+Model Qwen 3.5 9B jest wywoływany przez router Hugging Face, który obsługuje rozliczenia i kieruje zapytania przez OpenRouter. Widget ujawnia dostawców
 przed rozpoczęciem rozmowy i prosi o niewpisywanie danych osobowych/poufnych.
-Public AI nie daje takich samych gwarancji jak komercyjny kontrakt produkcyjny.
+Dostawcy stosują własne zasady przetwarzania danych.
 Nie traktuj tej wersji jako obsługi poufnych spraw klientów. Przed stałym
 uruchomieniem dla klientów sprawdź zgodność polityki prywatności KAIROX
 z rzeczywistym użyciem dostawców i ewentualnie zmień dostawcę API.
@@ -88,10 +88,10 @@ Rzeczywisty Turnstile, bindingi oraz połączenie z modelem sprawdź po wdrożen
 
 ## Dokumentacja dostawców
 
-- https://huggingface.co/docs/inference-providers/en/providers/publicai
+- https://huggingface.co/blog/openrouter
 - https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
 - https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
-- https://publicai.co/tc
+- https://openrouter.ai/privacy
 
 ## Kontakt po rozmowie o usłudze
 
