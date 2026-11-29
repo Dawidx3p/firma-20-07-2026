@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pl" class="labs-contact-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Zapytaj o produkt lub usługę KAIROX Labs.">
+  <title>Zapytaj o usługę | KAIROX Labs</title>
+  <link rel="icon" href="../../img/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="../../img/180na180.png">
+  <link rel="stylesheet" href="../../css/style.css?v=ui-1">
+  <link rel="preload" href="../../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/typography.css?v=1">
+  <link rel="stylesheet" href="../../css/contact-live-scroll.css?v=1">
+  <script src="../../js/section-motion.js?v=5" defer></script>
+  <link rel="stylesheet" href="../../css/site-refinements.css?v=contact-compact-17">
+
+  <link rel="stylesheet" href="../../css/mobile-form-keyboard.css?v=1">
+  <script src="../../js/mobile-form-keyboard.js?v=scroll-work-1" defer></script>
+  <style>
+    .labs-contact-theme {
+      color-scheme: light;
+      --bg: #f6f9fb;
+      --bg-soft: #edf4f6;
+      --card: #fff;
+      --text: #13232d;
+      --muted: #455b66;
+      --line: #cedce2;
+      --accent-2: #006b78;
+      --danger: #a61b30;
+    }
+
+    .labs-contact-theme body {
+      background: radial-gradient(ellipse at 90% 0%, #e2f5f6, transparent 44%), var(--bg);
+    }
+
+    .labs-contact-theme :is(.contact-form-card, .consent-card) {
+      background: var(--card);
+      border-color: var(--line);
+      box-shadow: 0 12px 36px rgb(19 35 45 / 8%);
+    }
+
+    .labs-contact-theme .contact-form-card :is(input:not([type="checkbox"]), select, textarea) {
+      background: var(--bg);
+      border-color: #95aeb9;
+      color: var(--text);
+    }
+
+    .labs-contact-theme .contact-form-card :is(input, textarea)::placeholder {
+      color: var(--muted);
+    }
+
+    .labs-contact-theme .contact-form-card [aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+
+    .labs-contact-theme .primary-button {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .labs-contact-theme .secondary-button {
+      background: var(--card);
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .labs-contact-theme .contact-footer {
+      background: var(--bg-soft);
+    }
+
+    .labs-contact-theme :is(.contact-wizard-progress, .contact-wizard-summary dt) {
+      color: var(--muted);
+    }
+
+    .labs-contact-theme .contact-wizard-progress li {
+      border-color: var(--line);
+    }
+
+    .labs-contact-theme .contact-wizard-progress [aria-current="step"] {
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+
+    .labs-contact-theme :focus-visible {
+      outline: 2px solid var(--accent-2);
+      outline-offset: 3px;
+    }
+    .labs-product-trigger[aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+
+    #labsProduct {
+      position: fixed;
+      inset: 0;
+      width: min(44rem, calc(100% - 1.5rem));
+      max-width: none;
+      max-height: calc(100dvh - 1.5rem);
+      margin: auto;
+      padding: 0;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--card);
+      color: var(--text);
+    }
+
+    #labsProduct::backdrop { background: rgb(19 35 45 / 52%); }
+
+    .labs-product-dialog {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: .75rem;
+      max-height: calc(100dvh - 1.75rem);
+      padding: clamp(.8rem, 3vw, 1.35rem);
+    }
+
+    .labs-product-options {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      list-style: none;
+    }
+
+    .labs-contact-theme .contact-form-card .labs-price-choice {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) max-content;
+      align-items: start;
+      gap: .55rem;
+      margin: 0;
+      padding: .4rem 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      font-size: .875rem;
+      line-height: 1.3;
+    }
+
+    .labs-price-choice input { width: 1rem; height: 1rem; accent-color: var(--accent-2); }
+    .labs-price-description { display: block; color: var(--muted); font-size: .8125rem; }
+    .labs-price-amount { color: var(--accent-2); white-space: nowrap; }
+    #labsProductDone { justify-self: end; }
+  </style>
+</head>
+<body class="compact-contact-page">
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+  <main id="main-content">
+    <section class="contact-landing">
+      <a class="contact-brand contact-home-link" href="../../labs.html" aria-label="Wróć do KAIROX Labs">
+        <span aria-hidden="true">←</span> KAIROX Labs
+      </a>
+      <div class="contact-landing-intro">
+        <h1>Zapytaj o usługę Labs</h1>
+      </div>
+      <div class="contact-form-card" id="formularz">
+        <p id="contactServiceContext" hidden></p>
+
+        <form id="contactForm" data-keyboard-form novalidate>
+          <ol class="contact-wizard-progress" aria-label="Etapy formularza" hidden><li>1. Produkty</li><li>2. Kontakt</li><li>3. Potwierdzenie</li></ol>
+          <fieldset class="contact-wizard-step" data-contact-step>
+            <legend tabindex="-1" class="contact-step-label">Produkty</legend>
+            <div class="form-group">
+              <button class="secondary-button labs-product-trigger" id="labsProductSummary" type="button" aria-haspopup="dialog" aria-controls="labsProduct" aria-describedby="labsProductSummaryError">Wybierz produkty</button>
+              <dialog id="labsProduct" aria-labelledby="labs-product-title">
+                <div class="labs-product-dialog">
+                  <h2 id="labs-product-title">Cennik Labs</h2>
+                  <ul class="labs-product-options" role="list">
+                  <li>
+                    <label class="labs-price-choice">
+                      <input type="checkbox" name="produkt" value="Digital ID Custom">
+                      <span class="labs-price-product"><strong>Digital ID Custom</strong><span class="labs-price-description">cyfrowa wizytówka</span></span>
+                      <strong class="labs-price-amount">20 zł</strong>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="labs-price-choice">
+                      <input type="checkbox" name="produkt" value="Gotowa prezentacja">
+                      <span class="labs-price-product"><strong>Gotowa prezentacja</strong><span class="labs-price-description">do 40 slajdów z Twoich materiałów, w PowerPoincie i PDF</span></span>
+                      <strong class="labs-price-amount">40 zł</strong>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="labs-price-choice">
+                      <input type="checkbox" name="produkt" value="Wektoryzacja logo">
+                      <span class="labs-price-product"><strong>Wektoryzacja logo</strong><span class="labs-price-description">proste logo w SVG i PDF</span></span>
+                      <strong class="labs-price-amount">10 zł</strong>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="labs-price-choice">
+                      <input type="checkbox" name="produkt" value="Animacja">
+                      <span class="labs-price-product"><strong>Animacja</strong><span class="labs-price-description">w dowolnym formacie i proporcjach, minimum 3 sekundy</span></span>
+                      <strong class="labs-price-amount">5 zł/s, od 15 zł</strong>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="labs-price-choice">
+                      <input type="checkbox" name="produkt" value="Wizytówka do druku z kodem QR">
+                      <span class="labs-price-product"><strong>Wizytówka do druku z kodem QR</strong><span class="labs-price-description">jednostronny PDF</span></span>
+                      <strong class="labs-price-amount">10 zł</strong>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="labs-price-choice">
+                      <input type="checkbox" name="produkt" value="Własny font">
+                      <span class="labs-price-product"><strong>Własny font</strong><span class="labs-price-description">jeden krój z kreatora</span></span>
+                      <strong class="labs-price-amount">20 zł</strong>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="labs-price-choice">
+                      <input type="checkbox" name="produkt" value="Stopka mailowa">
+                      <span class="labs-price-product"><strong>Stopka mailowa</strong><span class="labs-price-description">z logo, danymi i linkiem do wizytówki</span></span>
+                      <strong class="labs-price-amount">15 zł</strong>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="labs-price-choice">
+                      <input type="checkbox" name="produkt" value="Menu lub cennik do druku">
+                      <span class="labs-price-product"><strong>Menu lub cennik do druku</strong><span class="labs-price-description">jedna strona A4 w PDF i PNG</span></span>
+                      <strong class="labs-price-amount">25 zł</strong>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="labs-price-choice">
+                      <input type="checkbox" name="produkt" value="Animowane logo">
+                      <span class="labs-price-product"><strong>Animowane logo</strong><span class="labs-price-description">krótka animacja znaku w MP4</span></span>
+                      <strong class="labs-price-amount">25 zł</strong>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="labs-price-choice">
+                      <input type="checkbox" name="produkt" value="Logo gotowe do użycia">
+                      <span class="labs-price-product"><strong>Logo gotowe do użycia</strong><span class="labs-price-description">przezroczyste tło, wersja jasna i ciemna</span></span>
+                      <strong class="labs-price-amount">15 zł</strong>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="labs-price-choice">
+                      <input type="checkbox" name="produkt" value="Mini księga marki">
+                      <span class="labs-price-product"><strong>Mini księga marki</strong><span class="labs-price-description">logo, kolory i kroje pisma na jednej stronie</span></span>
+                      <strong class="labs-price-amount">30 zł</strong>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="labs-price-choice">
+                      <input type="checkbox" name="produkt" value="Baner profilowy">
+                      <span class="labs-price-product"><strong>Baner profilowy</strong><span class="labs-price-description">grafika na LinkedIna, Facebooka lub YouTube’a</span></span>
+                      <strong class="labs-price-amount">15 zł</strong>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="labs-price-choice">
+                      <input type="checkbox" name="produkt" value="Favicon z logo">
+                      <span class="labs-price-product"><strong>Favicon z logo</strong><span class="labs-price-description">ikona do karty przeglądarki</span></span>
+                      <strong class="labs-price-amount">10 zł</strong>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="labs-price-choice">
+                      <input type="checkbox" name="produkt" value="Certyfikat lub dyplom">
+                      <span class="labs-price-product"><strong>Certyfikat lub dyplom</strong><span class="labs-price-description">projekt PDF do druku</span></span>
+                      <strong class="labs-price-amount">15 zł</strong>
+                    </label>
+                  </li>
+                  </ul>
+                  <button class="primary-button" id="labsProductDone" type="button">Gotowe</button>
+                </div>
+              </dialog>
+              <p class="field-error-note" id="labsProductSummaryError"></p>
+            </div>
+            <div class="form-group"><label for="website">Link do materiałów (opcjonalnie)</label><input type="url" id="website" name="website" inputmode="url" autocomplete="url" placeholder="https://"></div>
+            <div class="form-group"><label for="challenge">Czego potrzebujesz? (opcjonalnie)</label><textarea id="challenge" name="challenge" rows="4" placeholder="Opisz efekt, którego oczekujesz, lub podaj ważne szczegóły."></textarea></div>
+            <div class="contact-wizard-actions" data-contact-navigation hidden><button type="button" class="primary-button" data-contact-next>Dalej <span aria-hidden="true">→</span></button></div>
+          </fieldset>
+          <fieldset class="contact-wizard-step contact-details-step" data-contact-step>
+            <legend tabindex="-1" class="contact-step-label">Kontakt</legend>
+            <p class="form-hint">Wystarczy e-mail lub numer telefonu.</p>
+            <div class="form-group"><label for="name">Jak mamy się do Ciebie zwracać? (opcjonalnie)</label><input type="text" id="name" name="name" autocomplete="name"></div>
+            <div class="contact-fields-row">
+              <div class="form-group"><label for="email">Adres e-mail</label><input type="email" id="email" name="email" autocomplete="email" aria-describedby="emailError"><p class="field-error-note" id="emailError"></p></div>
+              <div class="form-group"><label for="phone">Numer telefonu</label><input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" aria-describedby="phoneError"><p class="field-error-note" id="phoneError"></p></div>
+            </div>
+            <div class="form-group">
+              <label for="contactMethod">Preferowana forma kontaktu (opcjonalnie)</label>
+              <div class="contact-method-picker">
+                <select id="contactMethod" name="contactMethod">
+                  <option value="">Bez preferencji</option>
+                  <option>E-mail</option>
+                  <option>Telefon</option>
+                  <option>WhatsApp</option>
+                  <option>Google Meet</option>
+                </select>
+              </div>
+            </div>
+            <div class="contact-wizard-actions" data-contact-navigation hidden><button type="button" class="secondary-button" data-contact-back><span aria-hidden="true">←</span> Wstecz</button><button type="button" class="primary-button" data-contact-next>Dalej <span aria-hidden="true">→</span></button></div>
+          </fieldset>
+          <fieldset class="contact-wizard-step" data-contact-step>
+            <legend tabindex="-1" class="contact-step-label">Potwierdzenie</legend>
+            <dl class="contact-wizard-summary" id="contactSummary"></dl>
+          <div class="form-group checkbox">
+            <input type="checkbox" id="privacy" required aria-describedby="privacyError">
+            <label for="privacy">
+              Zapoznałem(-am) się z <a href="../../polityka-prywatnosci.html" target="_blank" rel="noopener noreferrer">Polityką prywatności</a>
+              i przyjmuję do wiadomości zasady przetwarzania danych.*
+            </label>
+          </div>
+          <p class="field-error-note" id="privacyError"></p>
+          <div class="contact-wizard-actions"><button type="button" class="secondary-button" data-contact-back><span aria-hidden="true">←</span> Wstecz</button><button type="submit" class="primary-button" id="submitButton" disabled>Wyślij zgłoszenie</button></div>
+          </fieldset>
+        </form>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite" tabindex="-1"></p>
+        <div id="contactSuccessActions" hidden>
+          <a class="secondary-button" href="../../labs.html">Wróć do Labs</a>
+          <a class="secondary-button" href="../../labs/oferta/index.html">Zobacz cennik</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact-footer">
+    <p>© 2026 KAIROX. Wszystkie prawa zastrzeżone.</p>
+    <div class="footer-email footer-email-compact">
+      <a href="mailto:kontakt@kairox.pl">kontakt@kairox.pl</a>
+      <button class="copy-email" type="button" data-email="kontakt@kairox.pl" aria-label="Kopiuj adres kontakt@kairox.pl">Kopiuj</button>
+      <span class="copy-email-status" role="status" aria-live="polite"></span>
+    </div>
+    <nav aria-label="Informacje prawne">
+      <a href="../../polityka-prywatnosci.html">Polityka prywatności</a>
+      <a href="../../polityka-cookies.html">Polityka cookies</a>
+      <button class="footer-privacy-button" id="privacySettings" type="button">Ustawienia prywatności</button>
+    </nav>
+  </footer>
+
+  <div class="consent-banner" id="consentBanner" role="dialog" aria-modal="true" aria-labelledby="consentTitle" aria-describedby="consentDescription" hidden>
+    <div class="consent-card">
+      <div class="consent-content">
+        <p class="consent-label">Prywatność</p>
+        <h2 id="consentTitle">Pomóż nam rozwijać KAIROX</h2>
+        <p id="consentDescription">Korzystamy z Google Analytics i Microsoft Clarity, aby anonimowo analizować sposób korzystania ze strony.</p>
+        <p class="consent-note">Nie wykorzystujemy tych danych do personalizacji reklam. Możesz zmienić decyzję w dowolnym momencie.</p>
+      </div>
+      <div class="consent-actions">
+        <button class="secondary-button" id="rejectAnalytics" type="button">Tylko niezbędne</button>
+        <button class="primary-button" id="acceptAnalytics" type="button">Akceptuję analitykę</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/consent.js?v=audit-2"></script>
+  <script src="../../js/contact-page.js?v=labs-dialog-1"></script>
+  <script src="../../js/chat-config.js"></script>
+  <script src="../../js/chat.js?v=scroll-work-1"></script>
+</body>
+</html>

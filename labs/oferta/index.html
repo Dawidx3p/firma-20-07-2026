@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pl" class="labs-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="description" content="Wizytówki online, własne fonty i wektoryzacja logo w KAIROX Labs.">
+  <title>Cennik Labs | KAIROX</title>
+  <link rel="canonical" href="https://kairox.pl/labs/oferta/">
+
+  <link rel="icon" href="../../img/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="../../img/180na180.png">
+
+  <link rel="stylesheet" href="../../css/style.css?v=ui-1" />
+  <link rel="stylesheet" href="../../css/comic.css?v=1">
+  <link rel="preload" href="../../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/typography.css?v=1">
+  <link rel="stylesheet" href="../../css/site-refinements.css?v=ux-1">
+
+  <link rel="stylesheet" href="../../css/section-scroll.css?v=stable-mobile-1">
+  <link rel="stylesheet" href="../../css/subpage-views.css?v=stable-mobile-1">
+  <script src="../../js/section-scroll.js?v=desktop-swipe-pulses-1" defer></script>
+  <script src="../../js/subpage-mobile.js?v=stable-mobile-1" defer></script>
+  <link rel="stylesheet" href="../../css/mobile-illustrations.css?v=stable-mobile-1">
+  <style>
+    .labs-theme {
+      color-scheme: light;
+      --bg: #f6f9fb;
+      --bg-soft: #edf4f6;
+      --card: #ffffff;
+      --text: #13232d;
+      --muted: #455b66;
+      --line: #cedce2;
+      --accent: #5641bd;
+      --accent-2: #006b78;
+    }
+
+    .labs-theme body {
+      background: radial-gradient(ellipse at 90% 0%, #e2f5f6, transparent 44%), var(--bg);
+    }
+
+    .labs-theme .subpage-hero-layout .split-body > p + p {
+      margin-top: .75em;
+    }
+
+    .labs-theme #labs-title {
+      font-size: clamp(1.4rem, 2.4vw, 2rem);
+      line-height: 1.18;
+    }
+
+    @media (min-width: 981px) {
+      .labs-theme .subpage-hero-layout .view-media {
+        width: min(100%, calc(var(--screen-viewport-height, 100dvh) * .81));
+      }
+
+      .labs-theme .subpage-hero-layout .view-media img {
+        height: auto;
+        max-height: none;
+      }
+    }
+
+    .labs-logo-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .35rem;
+      margin-top: .15rem;
+      color: var(--accent-2);
+      font: 750 .65rem/1.2 Inter, system-ui, sans-serif;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .labs-logo-label::before,
+    .labs-logo-label::after {
+      content: "";
+      width: .65rem;
+      height: 1px;
+      background: currentColor;
+      opacity: .45;
+    }
+
+    .labs-theme .site-header {
+      background: rgb(255 255 255 / 94%);
+    }
+
+    .labs-theme .nav-list.active,
+    .labs-theme .consent-card {
+      background: var(--card);
+      border-color: var(--line);
+    }
+
+    .labs-theme .nav-list li a::after {
+      color: var(--accent-2);
+    }
+
+    .labs-theme .menu-toggle span {
+      background: var(--text);
+    }
+
+    .labs-theme .menu-toggle,
+    .labs-theme .site-footer {
+      background: var(--bg-soft);
+    }
+
+    .labs-theme :is(.nav-cta, .primary-button) {
+      color: #ffffff;
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      box-shadow: none;
+    }
+
+    .labs-theme :is(.nav-cta, .primary-button):hover {
+      background: #00535f;
+    }
+
+    .labs-theme .secondary-button {
+      background: var(--card);
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .labs-theme :focus-visible {
+      outline: 2px solid var(--accent-2);
+      outline-offset: 3px;
+    }
+
+    .labs-price-panel {
+      width: min(100%, 48rem);
+      display: grid;
+      justify-items: start;
+      gap: .85rem;
+    }
+
+    .labs-theme .view :is(#offer-title, #offer-more-title) {
+      font-size: clamp(1.5rem, 3vw, 2.35rem);
+    }
+
+    .labs-price-list {
+      display: grid;
+      width: 100%;
+      list-style: none;
+    }
+
+    .labs-price-choice {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) max-content;
+      align-items: start;
+      cursor: pointer;
+      gap: .6rem;
+      padding: .46rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .labs-price-choice input {
+      width: 1.1rem;
+      height: 1.1rem;
+      margin-top: .12rem;
+      accent-color: var(--accent-2);
+    }
+
+    .labs-cart {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: start;
+      gap: .6rem 1rem;
+      padding: .7rem .85rem;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      background: var(--card);
+      scroll-margin-top: .6rem;
+    }
+
+    .labs-cart details { flex: 1 1 7rem; min-width: 0; }
+    .labs-cart summary { cursor: pointer; font-weight: 700; }
+    .labs-cart ul { margin-top: .35rem; list-style: none; font-size: .875rem; }
+    .labs-cart li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+    .labs-cart button { background: transparent; color: var(--accent-2); padding: .35rem; text-decoration: underline; }
+    .labs-cart .primary-button { min-height: 40px; }
+    @media (max-width: 480px) {
+      .labs-price-panel { gap: .55rem; }
+      .labs-price-choice { padding-block: .32rem; }
+      .labs-cart { gap: .5rem; padding: .55rem; }
+      .labs-cart summary { font-size: .875rem; }
+      .labs-cart .primary-button { padding-inline: .6rem; font-size: .8125rem; }
+    }
+    .labs-cart .primary-button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+    .labs-cart-jump { color: var(--accent-2); font-weight: 700; }
+    .is-combined .labs-cart-jump { display: none; }
+
+    .labs-price-product {
+      font-size: .875rem;
+      line-height: 1.3;
+    }
+
+    .labs-price-description {
+      display: block;
+      color: var(--muted);
+      font-size: .8125rem;
+    }
+
+    .labs-price-amount {
+      color: var(--accent-2);
+      font-size: .875rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .labs-price-more[hidden] {
+      display: none;
+    }
+
+    @media (min-width: 981px) {
+      .labs-price-panel.is-combined {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: clamp(1.5rem, 4vw, 3rem);
+        align-items: start;
+      }
+
+      .labs-price-panel.is-combined > :is(h1, .labs-cart) {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+
+<body class="home-screen-scroll subpage-screen">
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Główna nawigacja">
+      <a href="../../labs.html" class="logo" aria-label="KAIROX Labs">
+        KAIROX
+        <span class="labs-logo-label">Labs</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-list">
+        <li><a href="../../labs.html">KAIROX Labs</a></li>
+        <li><a href="index.html" class="active" aria-current="page">Cennik</a></li>
+        <li><a href="../../index.html">Strona główna KAIROX</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+
+
+<div class="view-controls" role="group" aria-label="Przełącz ekrany strony" hidden>
+    <button type="button" data-view-step="-1" aria-label="Poprzedni ekran" aria-disabled="true">↑</button>
+    <output class="view-position" aria-live="polite"></output>
+    <button type="button" data-view-step="1" aria-label="Następny ekran">↓</button>
+  </div>
+<main id="main-content">
+    <section class="view view--paired subpage-view subpage-text-screen" aria-labelledby="offer-title">
+      <div class="subpage-panel labs-price-panel">
+        <h1 id="offer-title">Cennik Labs</h1>
+        <ul class="labs-price-list" role="list" aria-label="Produkty i ceny">
+          <li>
+            <label class="labs-price-choice">
+              <input type="checkbox" name="produkt" value="Digital ID Custom" data-price="20">
+              <span class="labs-price-product"><strong>Digital ID Custom</strong><span class="labs-price-description">cyfrowa wizytówka</span></span>
+              <strong class="labs-price-amount">20 zł</strong>
+            </label>
+          </li>
+          <li>
+            <label class="labs-price-choice">
+              <input type="checkbox" name="produkt" value="Gotowa prezentacja" data-price="40">
+              <span class="labs-price-product"><strong>Gotowa prezentacja</strong><span class="labs-price-description">do 40 slajdów z Twoich materiałów, w PowerPoincie i PDF</span></span>
+              <strong class="labs-price-amount">40 zł</strong>
+            </label>
+          </li>
+          <li>
+            <label class="labs-price-choice">
+              <input type="checkbox" name="produkt" value="Wektoryzacja logo" data-price="10">
+              <span class="labs-price-product"><strong>Wektoryzacja logo</strong><span class="labs-price-description">proste logo w SVG i PDF</span></span>
+              <strong class="labs-price-amount">10 zł</strong>
+            </label>
+          </li>
+          <li>
+            <label class="labs-price-choice">
+              <input type="checkbox" name="produkt" value="Animacja" data-price="15" data-variable-price>
+              <span class="labs-price-product"><strong>Animacja</strong><span class="labs-price-description">w dowolnym formacie i proporcjach, minimum 3 sekundy</span></span>
+              <strong class="labs-price-amount">5 zł/s, od 15 zł</strong>
+            </label>
+          </li>
+          <li>
+            <label class="labs-price-choice">
+              <input type="checkbox" name="produkt" value="Wizytówka do druku z kodem QR" data-price="10">
+              <span class="labs-price-product"><strong>Wizytówka do druku z kodem QR</strong><span class="labs-price-description">jednostronny PDF</span></span>
+              <strong class="labs-price-amount">10 zł</strong>
+            </label>
+          </li>
+          <li>
+            <label class="labs-price-choice">
+              <input type="checkbox" name="produkt" value="Własny font" data-price="20">
+              <span class="labs-price-product"><strong>Własny font</strong><span class="labs-price-description">jeden krój z kreatora</span></span>
+              <strong class="labs-price-amount">20 zł</strong>
+            </label>
+          </li>
+          <li>
+            <label class="labs-price-choice">
+              <input type="checkbox" name="produkt" value="Stopka mailowa" data-price="15">
+              <span class="labs-price-product"><strong>Stopka mailowa</strong><span class="labs-price-description">z logo, danymi i linkiem do wizytówki</span></span>
+              <strong class="labs-price-amount">15 zł</strong>
+            </label>
+          </li>
+        </ul>
+        <a class="labs-cart-jump" href="#labs-cart">Koszyk (0)</a>
+      </div>
+    </section>
+    <section class="view view--paired subpage-view subpage-text-screen labs-price-more" aria-labelledby="offer-more-title">
+      <div class="subpage-panel labs-price-panel">
+        <h2 id="offer-more-title">Pozostałe produkty</h2>
+        <ul class="labs-price-list" role="list" aria-label="Pozostałe produkty i ceny">
+          <li>
+            <label class="labs-price-choice">
+              <input type="checkbox" name="produkt" value="Menu lub cennik do druku" data-price="25">
+              <span class="labs-price-product"><strong>Menu lub cennik do druku</strong><span class="labs-price-description">jedna strona A4 w PDF i PNG</span></span>
+              <strong class="labs-price-amount">25 zł</strong>
+            </label>
+          </li>
+          <li>
+            <label class="labs-price-choice">
+              <input type="checkbox" name="produkt" value="Animowane logo" data-price="25">
+              <span class="labs-price-product"><strong>Animowane logo</strong><span class="labs-price-description">krótka animacja znaku w MP4</span></span>
+              <strong class="labs-price-amount">25 zł</strong>
+            </label>
+          </li>
+          <li>
+            <label class="labs-price-choice">
+              <input type="checkbox" name="produkt" value="Logo gotowe do użycia" data-price="15">
+              <span class="labs-price-product"><strong>Logo gotowe do użycia</strong><span class="labs-price-description">przezroczyste tło, wersja jasna i ciemna</span></span>
+              <strong class="labs-price-amount">15 zł</strong>
+            </label>
+          </li>
+          <li>
+            <label class="labs-price-choice">
+              <input type="checkbox" name="produkt" value="Mini księga marki" data-price="30">
+              <span class="labs-price-product"><strong>Mini księga marki</strong><span class="labs-price-description">logo, kolory i kroje pisma na jednej stronie</span></span>
+              <strong class="labs-price-amount">30 zł</strong>
+            </label>
+          </li>
+          <li>
+            <label class="labs-price-choice">
+              <input type="checkbox" name="produkt" value="Baner profilowy" data-price="15">
+              <span class="labs-price-product"><strong>Baner profilowy</strong><span class="labs-price-description">grafika na LinkedIna, Facebooka lub YouTube’a</span></span>
+              <strong class="labs-price-amount">15 zł</strong>
+            </label>
+          </li>
+          <li>
+            <label class="labs-price-choice">
+              <input type="checkbox" name="produkt" value="Favicon z logo" data-price="10">
+              <span class="labs-price-product"><strong>Favicon z logo</strong><span class="labs-price-description">ikona do karty przeglądarki</span></span>
+              <strong class="labs-price-amount">10 zł</strong>
+            </label>
+          </li>
+          <li>
+            <label class="labs-price-choice">
+              <input type="checkbox" name="produkt" value="Certyfikat lub dyplom" data-price="15">
+              <span class="labs-price-product"><strong>Certyfikat lub dyplom</strong><span class="labs-price-description">projekt PDF do druku</span></span>
+              <strong class="labs-price-amount">15 zł</strong>
+            </label>
+          </li>
+        </ul>
+        <div class="labs-cart" id="labs-cart">
+          <details>
+            <summary><span id="labs-cart-status" aria-live="polite">Koszyk (0)</span></summary>
+            <p id="labs-cart-empty">Zaznacz produkty w cenniku.</p>
+            <ul id="labs-cart-items" role="list"></ul>
+          </details>
+          <a class="primary-button" id="labs-cart-contact" href="../kontakt/index.html" aria-disabled="true">Przejdź do formularza</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="view-footer-grid">
+      <div class="view view--paired" id="informacje">
+        <div class="view-panel-grid footer-layout">
+          <div class="view-inner footer-navigation">
+            <h2 class="footer-logo" id="footer-nav-title">KAIROX</h2>
+            <div class="footer-email footer-email-compact subpage-footer-email">
+              <a href="mailto:kontakt@kairox.pl">kontakt@kairox.pl</a>
+              <button class="copy-email" type="button" data-email="kontakt@kairox.pl" aria-label="Kopiuj adres kontakt@kairox.pl">Kopiuj</button>
+              <span class="copy-email-status" role="status" aria-live="polite"></span>
+            </div>
+            <nav class="view-options cooperation-preview-options" aria-labelledby="footer-nav-title">
+              <a href="../../labs.html">KAIROX Labs</a>
+              <a href="index.html">Cennik</a>
+              <a href="../../index.html">Strona główna KAIROX</a>
+            </nav>
+          </div>
+          <div class="view-inner footer-privacy">
+            <h2>Informacje i prywatność</h2>
+            <div class="view-links">
+              <a href="../../polityka-prywatnosci.html">Polityka prywatności <span aria-hidden="true">↗</span></a>
+              <a href="../../polityka-cookies.html">Polityka cookies <span aria-hidden="true">↗</span></a>
+              <button class="footer-privacy-button" id="privacySettings" type="button">Ustawienia prywatności</button>
+              <a class="view--mobile" href="#main-content">Wróć na początek <span aria-hidden="true">↑</span></a>
+            </div>
+            <div class="footer-social footer-social--mobile view--mobile">
+              <a href="https://www.facebook.com/profile.php?id=61591724616267" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://www.linkedin.com/company/kairoxpl/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+          <p class="view-copyright">© 2026 KAIROX. Wszystkie prawa zastrzeżone.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="consent-banner"
+  id="consentBanner"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="consentTitle"
+  aria-describedby="consentDescription"
+  hidden
+>
+  <div class="consent-card">
+    <div class="consent-content">
+      <p class="consent-label">Prywatność</p>
+
+      <h2 id="consentTitle">Pomóż nam rozwijać KAIROX</h2>
+
+      <p id="consentDescription">
+        Korzystamy z Google Analytics i Microsoft Clarity, aby anonimowo
+        analizować ruch, przewijanie i sposób korzystania ze strony.
+        Dzięki temu możemy sprawdzać, co działa, a co warto poprawić.
+      </p>
+
+      <p class="consent-note">
+        Nie wykorzystujemy tych danych do personalizacji reklam.
+        Możesz zmienić decyzję w dowolnym momencie.
+      </p>
+    </div>
+
+    <div class="consent-actions">
+      <button
+        class="secondary-button"
+        id="rejectAnalytics"
+        type="button"
+      >
+        Tylko niezbędne
+      </button>
+
+      <button
+        class="primary-button"
+        id="acceptAnalytics"
+        type="button"
+      >
+        Akceptuję analitykę
+      </button>
+    </div>
+  </div>
+  </div>
+  <script>
+    (() => {
+      const desktop = matchMedia("(min-width: 981px)");
+      const firstPanel = document.querySelector(".labs-price-panel");
+      const more = document.querySelector(".labs-price-more");
+      const secondPanel = more.querySelector(".labs-price-panel");
+      const secondList = secondPanel.querySelector(".labs-price-list");
+      const cart = document.getElementById("labs-cart");
+      const contact = document.getElementById("labs-cart-contact");
+      const status = document.getElementById("labs-cart-status");
+      const items = document.getElementById("labs-cart-items");
+      const empty = document.getElementById("labs-cart-empty");
+      const jump = firstPanel.querySelector(".labs-cart-jump");
+      const choices = [...document.querySelectorAll('input[name="produkt"]')];
+      const selected = () => choices.filter(choice => choice.checked);
+
+      function updateCart() {
+        const products = selected();
+        const count = products.length;
+        const total = products.reduce((sum, choice) => sum + Number(choice.dataset.price), 0);
+        const variable = products.some(choice => choice.hasAttribute("data-variable-price"));
+        const params = new URLSearchParams();
+        const rows = products.map(choice => {
+          params.append("produkt", choice.value);
+          const row = document.createElement("li");
+          const name = document.createElement("span");
+          const remove = document.createElement("button");
+          name.textContent = choice.value;
+          remove.type = "button";
+          remove.textContent = "Usuń";
+          remove.setAttribute("aria-label", "Usuń z koszyka: " + choice.value);
+          remove.addEventListener("click", () => {
+            choice.checked = false;
+            updateCart();
+            cart.querySelector("summary").focus({ preventScroll: true });
+          });
+          row.append(name, remove);
+          return row;
+        });
+        status.textContent = count ? `Koszyk (${count}) · ${variable ? "od " : ""}${total} zł` : "Koszyk (0)";
+        jump.textContent = `Koszyk (${count})`;
+        empty.hidden = count > 0;
+        items.replaceChildren(...rows);
+        contact.href = count ? "../kontakt/index.html?" + params : "../kontakt/index.html";
+        contact.setAttribute("aria-disabled", String(!count));
+      }
+
+      choices.forEach(choice => choice.addEventListener("change", updateCart));
+      contact.addEventListener("click", event => {
+        if (!selected().length) {
+          event.preventDefault();
+          cart.querySelector("details").open = true;
+        }
+      });
+      window.addEventListener("pageshow", updateCart);
+      updateCart();
+
+      function syncPriceLayout() {
+        const combined = desktop.matches;
+        firstPanel.classList.toggle("is-combined", combined);
+        (combined ? firstPanel : secondPanel).append(secondList, cart);
+        more.hidden = combined;
+        document.dispatchEvent(new Event("kairox:views-changed"));
+      }
+
+      desktop.addEventListener("change", syncPriceLayout);
+      syncPriceLayout();
+    })();
+  </script>
+  <script src="../../js/consent.js?v=audit-2"></script>
+  <script src="../../js/main.js?v=demo-banner-off-1"></script>
+  <script src="../../js/chat-config.js"></script>
+  <script src="../../js/chat.js?v=scroll-work-1"></script>
+</body>
+</html>

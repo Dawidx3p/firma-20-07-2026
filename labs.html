@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pl" class="labs-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="description" content="KAIROX Labs to miejsce na prototypy stron i narzędzi cyfrowych.">
+  <title>Labs | KAIROX</title>
+  <link rel="canonical" href="https://kairox.pl/labs.html">
+
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="img/180na180.png">
+
+  <link rel="stylesheet" href="css/style.css?v=ui-1" />
+  <link rel="stylesheet" href="css/comic.css?v=1">
+  <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/typography.css?v=1">
+  <link rel="stylesheet" href="css/site-refinements.css?v=ux-1">
+
+  <link rel="stylesheet" href="css/section-scroll.css?v=stable-mobile-1">
+  <link rel="stylesheet" href="css/subpage-views.css?v=stable-mobile-1">
+  <script src="js/section-scroll.js?v=desktop-swipe-pulses-1" defer></script>
+  <script src="js/subpage-mobile.js?v=stable-mobile-1" defer></script>
+  <link rel="stylesheet" href="css/mobile-illustrations.css?v=stable-mobile-1">
+  <style>
+    .labs-theme {
+      color-scheme: light;
+      --bg: #f6f9fb;
+      --bg-soft: #edf4f6;
+      --card: #ffffff;
+      --text: #13232d;
+      --muted: #455b66;
+      --line: #cedce2;
+      --accent: #5641bd;
+      --accent-2: #006b78;
+    }
+
+    .labs-theme body {
+      background: radial-gradient(ellipse at 90% 0%, #e2f5f6, transparent 44%), var(--bg);
+    }
+
+    .labs-theme .subpage-hero-layout .split-body > p + p {
+      margin-top: .75em;
+    }
+
+    .labs-theme #labs-title {
+      font-size: clamp(1.4rem, 2.4vw, 2rem);
+      line-height: 1.18;
+    }
+
+    @media (min-width: 981px) {
+      .labs-theme .subpage-hero-layout .view-media {
+        width: min(100%, calc(var(--screen-viewport-height, 100dvh) * .81));
+      }
+
+      .labs-theme .subpage-hero-layout .view-media img {
+        height: auto;
+        max-height: none;
+      }
+    }
+
+    .labs-logo-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .35rem;
+      margin-top: .15rem;
+      color: var(--accent-2);
+      font: 750 .65rem/1.2 Inter, system-ui, sans-serif;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .labs-logo-label::before,
+    .labs-logo-label::after {
+      content: "";
+      width: .65rem;
+      height: 1px;
+      background: currentColor;
+      opacity: .45;
+    }
+
+    .labs-theme .site-header {
+      background: rgb(255 255 255 / 94%);
+    }
+
+    .labs-theme .nav-list.active,
+    .labs-theme .consent-card {
+      background: var(--card);
+      border-color: var(--line);
+    }
+
+    .labs-theme .nav-list li a::after {
+      color: var(--accent-2);
+    }
+
+    .labs-theme .menu-toggle span {
+      background: var(--text);
+    }
+
+    .labs-theme .menu-toggle,
+    .labs-theme .site-footer {
+      background: var(--bg-soft);
+    }
+
+    .labs-theme :is(.nav-cta, .primary-button) {
+      color: #ffffff;
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      box-shadow: none;
+    }
+
+    .labs-theme :is(.nav-cta, .primary-button):hover {
+      background: #00535f;
+    }
+
+    .labs-theme .secondary-button {
+      background: var(--card);
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .labs-theme :focus-visible {
+      outline: 2px solid var(--accent-2);
+      outline-offset: 3px;
+    }
+
+    .labs-offer-details {
+      grid-column: 1 / -1;
+      justify-self: center;
+    }
+
+    .labs-offer-grid {
+      display: grid;
+      gap: clamp(.75rem, 2vw, 1.5rem);
+    }
+
+    .labs-offer {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-content: start;
+      gap: .5rem .75rem;
+      padding: clamp(.85rem, 2vw, 1.5rem);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--card);
+    }
+
+    .labs-offer-icon {
+      box-sizing: content-box;
+      width: 1.25rem;
+      height: 1.25rem;
+      padding: .45rem;
+      border-radius: .65rem;
+      background: var(--bg-soft);
+      color: var(--accent-2);
+    }
+
+    .labs-theme .view .labs-offer-title {
+      align-self: center;
+      max-width: none;
+      font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+    }
+
+    .labs-offer p,
+    .labs-offer-examples {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      font-size: .875rem;
+      line-height: 1.4;
+    }
+
+    .labs-offer-examples {
+      list-style: none;
+    }
+
+    .labs-offer-examples li {
+      display: flex;
+      justify-content: space-between;
+      gap: .65rem;
+      padding-block: .22rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .labs-offer-examples strong {
+      color: var(--accent-2);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 850px) {
+      .labs-offer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .labs-offer {
+        padding: clamp(.75rem, 1.5vw, 1.15rem);
+      }
+    }
+  </style>
+</head>
+
+<body class="home-screen-scroll subpage-screen">
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Główna nawigacja">
+      <a href="labs.html" class="logo" aria-label="KAIROX Labs">
+        KAIROX
+        <span class="labs-logo-label">Labs</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-list">
+        <li><a href="labs.html" class="active" aria-current="page">KAIROX Labs</a></li>
+        <li><a href="labs/oferta/index.html">Cennik</a></li>
+        <li><a href="index.html">Strona główna KAIROX</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+
+
+<div class="view-controls" role="group" aria-label="Przełącz ekrany strony" hidden>
+    <button type="button" data-view-step="-1" aria-label="Poprzedni ekran" aria-disabled="true">↑</button>
+    <output class="view-position" aria-live="polite"></output>
+    <button type="button" data-view-step="1" aria-label="Następny ekran">↓</button>
+  </div>
+<main id="main-content">
+    <section class="view view--paired subpage-view subpage-hero" aria-labelledby="labs-title">
+      <div class="view-inner split-layout subpage-hero-layout">
+        <div class="split-heading">
+          <p class="eyebrow">Oferta na start</p>
+          <h1 id="labs-title">Produkty cyfrowe i usługi w przystępnych cenach</h1>
+        </div>
+        <div class="split-body">
+          <p class="comic-description">W KAIROX Labs zamówisz wizytówkę online, własny font, prezentację, animację lub materiały do druku. Przygotujemy też logo do użycia w większych formatach.</p>
+          <p class="comic-description">Każdy produkt zamówisz osobno, wtedy, gdy go potrzebujesz.</p>
+        </div>
+        <figure class="view-media split-media mobile-illustration">
+          <img src="img/illustrations/kairox-labs-sloneczne-biuro-v3.jpg"
+          srcset="img/illustrations/kairox-labs-sloneczne-biuro-v3-768.jpg 768w, img/illustrations/kairox-labs-sloneczne-biuro-v3.jpg 1536w"
+          sizes="(max-width: 600px) calc(100vw - 36px), (max-width: 980px) calc(100vw - 48px), 650px"
+          width="1536" height="1024" alt="Lena pokazuje wizytówkę na telefonie, Maks trzyma próbkę fontu, a za nimi wisi przestrzenne logo KAIROX Labs." decoding="async" fetchpriority="high">
+        </figure>
+        <div class="split-actions subpage-hero-actions">
+          <div class="comic-actions">
+          <a class="primary-button" href="labs/oferta/index.html">Zobacz ofertę</a>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="view view--paired subpage-view subpage-text-screen" id="oferta" aria-label="Usługi Labs">
+      <div class="subpage-panel labs-offer-grid">
+        <article class="labs-offer">
+          <svg class="labs-offer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+            <circle cx="8" cy="10" r="1.6" />
+            <path d="M5.5 15.5a2.5 2.5 0 0 1 5 0M13 10h5m-5 4h3" />
+          </svg>
+          <h2 class="labs-offer-title">Wizytówki i kontakt</h2>
+          <p>Gdy chcesz szybko przekazać komuś swoje dane.</p>
+          <ul class="labs-offer-examples" role="list">
+            <li><span>Digital ID Custom</span><strong>20 zł</strong></li>
+            <li><span>Wizytówka do druku z kodem QR</span><strong>10 zł</strong></li>
+            <li><span>Stopka mailowa</span><strong>15 zł</strong></li>
+          </ul>
+        </article>
+        <article class="labs-offer">
+          <svg class="labs-offer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 16V7h12m-12 9c0-5 4-9 12-9" />
+            <rect x="3" y="3" width="4" height="4" rx=".5" />
+            <rect x="3" y="16" width="4" height="4" rx=".5" />
+            <rect x="17" y="5" width="4" height="4" rx=".5" />
+          </svg>
+          <h2 class="labs-offer-title">Logo i identyfikacja</h2>
+          <p>Gdy chcesz ujednolicić materiały marki albo przygotować logo do druku.</p>
+          <ul class="labs-offer-examples" role="list">
+            <li><span>Wektoryzacja logo</span><strong>10 zł</strong></li>
+            <li><span>Własny font</span><strong>20 zł</strong></li>
+            <li><span>Mini księga marki</span><strong>30 zł</strong></li>
+          </ul>
+        </article>
+        <div class="labs-offer-details">
+          <a class="primary-button" href="labs/oferta/index.html">Zobacz pełny cennik</a>
+        </div>
+      </div>
+    </section>
+    <section class="view view--paired subpage-view subpage-text-screen" aria-label="Prezentacje, druk, animacja i grafika">
+      <div class="subpage-panel labs-offer-grid">
+        <article class="labs-offer">
+          <svg class="labs-offer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16v11H4zM12 15v5m-4 0h8M8 11l3-3 2 2 3-3" />
+          </svg>
+          <h2 class="labs-offer-title">Prezentacje i druk</h2>
+          <p>Gdy masz materiały i potrzebujesz gotowych plików do pokazania lub wydrukowania.</p>
+          <ul class="labs-offer-examples" role="list">
+            <li><span>Gotowa prezentacja</span><strong>40 zł</strong></li>
+            <li><span>Menu lub cennik do druku</span><strong>25 zł</strong></li>
+            <li><span>Certyfikat lub dyplom</span><strong>15 zł</strong></li>
+          </ul>
+        </article>
+        <article class="labs-offer">
+          <svg class="labs-offer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m10 9 5 3-5 3z" />
+          </svg>
+          <h2 class="labs-offer-title">Animacja i grafika</h2>
+          <p>Gdy potrzebujesz krótkiego klipu albo grafiki na profil.</p>
+          <ul class="labs-offer-examples" role="list">
+            <li><span>Animacja</span><strong>5 zł/s, od 15 zł</strong></li>
+            <li><span>Animowane logo</span><strong>25 zł</strong></li>
+            <li><span>Baner profilowy</span><strong>15 zł</strong></li>
+          </ul>
+        </article>
+        <div class="labs-offer-details">
+          <a class="primary-button" href="labs/oferta/index.html">Zobacz pełny cennik</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="view-footer-grid">
+      <div class="view view--paired" id="informacje">
+        <div class="view-panel-grid footer-layout">
+          <div class="view-inner footer-navigation">
+            <h2 class="footer-logo" id="footer-nav-title">KAIROX</h2>
+            <div class="footer-email footer-email-compact subpage-footer-email">
+              <a href="mailto:kontakt@kairox.pl">kontakt@kairox.pl</a>
+              <button class="copy-email" type="button" data-email="kontakt@kairox.pl" aria-label="Kopiuj adres kontakt@kairox.pl">Kopiuj</button>
+              <span class="copy-email-status" role="status" aria-live="polite"></span>
+            </div>
+            <nav class="view-options cooperation-preview-options" aria-labelledby="footer-nav-title">
+              <a href="labs.html">KAIROX Labs</a>
+              <a href="labs/oferta/index.html">Cennik</a>
+              <a href="index.html">Strona główna KAIROX</a>
+            </nav>
+          </div>
+          <div class="view-inner footer-privacy">
+            <h2>Informacje i prywatność</h2>
+            <div class="view-links">
+              <a href="polityka-prywatnosci.html">Polityka prywatności <span aria-hidden="true">↗</span></a>
+              <a href="polityka-cookies.html">Polityka cookies <span aria-hidden="true">↗</span></a>
+              <button class="footer-privacy-button" id="privacySettings" type="button">Ustawienia prywatności</button>
+              <a class="view--mobile" href="#main-content">Wróć na początek <span aria-hidden="true">↑</span></a>
+            </div>
+            <div class="footer-social footer-social--mobile view--mobile">
+              <a href="https://www.facebook.com/profile.php?id=61591724616267" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://www.linkedin.com/company/kairoxpl/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+          <p class="view-copyright">© 2026 KAIROX. Wszystkie prawa zastrzeżone.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="consent-banner"
+  id="consentBanner"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="consentTitle"
+  aria-describedby="consentDescription"
+  hidden
+>
+  <div class="consent-card">
+    <div class="consent-content">
+      <p class="consent-label">Prywatność</p>
+
+      <h2 id="consentTitle">Pomóż nam rozwijać KAIROX</h2>
+
+      <p id="consentDescription">
+        Korzystamy z Google Analytics i Microsoft Clarity, aby anonimowo
+        analizować ruch, przewijanie i sposób korzystania ze strony.
+        Dzięki temu możemy sprawdzać, co działa, a co warto poprawić.
+      </p>
+
+      <p class="consent-note">
+        Nie wykorzystujemy tych danych do personalizacji reklam.
+        Możesz zmienić decyzję w dowolnym momencie.
+      </p>
+    </div>
+
+    <div class="consent-actions">
+      <button
+        class="secondary-button"
+        id="rejectAnalytics"
+        type="button"
+      >
+        Tylko niezbędne
+      </button>
+
+      <button
+        class="primary-button"
+        id="acceptAnalytics"
+        type="button"
+      >
+        Akceptuję analitykę
+      </button>
+    </div>
+  </div>
+  </div>
+  <script src="js/consent.js?v=audit-2"></script>
+  <script src="js/main.js?v=demo-banner-off-1"></script>
+  <script src="js/chat-config.js"></script>
+  <script src="js/chat.js?v=scroll-work-1"></script>
+</body>
+</html>

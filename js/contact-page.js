@@ -8,9 +8,14 @@ const submitButton = document.getElementById("submitButton");
 const formStatus = document.getElementById("formStatus");
 const website = document.getElementById("website");
 const contactMethod = document.getElementById("contactMethod");
+const labsProduct = document.getElementById("labsProduct");
+const labsProductTrigger = document.getElementById("labsProductSummary");
 const contactServiceUrl = new URL("./contact-service.mjs?v=audit-2", document.currentScript.src).href;
 
 const contactParams = new URLSearchParams(window.location.search);
+const labsChoices = [...(labsProduct?.querySelectorAll('input[name="produkt"]') || [])];
+const initialLabsProducts = new Set(contactParams.getAll("produkt"));
+const selectedLabsProducts = () => labsChoices.filter(choice => choice.checked).map(choice => choice.value);
 const websiteFromUrl = contactParams.get("website");
 const services = {
   audit: "Audyt komunikacji", start: "Strona Start", campaign: "Strona kampanii",
@@ -67,6 +72,27 @@ function setError(field, message) {
   if (note) note.textContent = message;
 }
 
+function checkProduct() {
+  if (!labsProduct || selectedLabsProducts().length) return true;
+  setError(labsProductTrigger, "Wybierz co najmniej jeden produkt z oferty Labs.");
+  labsProductTrigger.focus();
+  labsProduct.showModal();
+  return false;
+}
+
+if (labsProduct) {
+  const updateProducts = () => {
+    const count = selectedLabsProducts().length;
+    labsProductTrigger.textContent = count ? `Wybrane produkty (${count})` : "Wybierz produkty";
+    setError(labsProductTrigger, "");
+  };
+  labsProductTrigger.addEventListener("click", () => labsProduct.showModal());
+  document.getElementById("labsProductDone").addEventListener("click", () => labsProduct.close());
+  labsChoices.forEach(choice => { choice.checked = initialLabsProducts.has(choice.value); });
+  labsProduct.addEventListener("change", updateProducts);
+  updateProducts();
+}
+
 const wizardSteps = [...form.querySelectorAll('[data-contact-step]')];
 const wizardProgress = form.querySelector('.contact-wizard-progress');
 let currentStep = 0;
@@ -81,8 +107,8 @@ function showStep(index, focus = true) {
     const summary = document.getElementById('contactSummary');
     summary.replaceChildren();
     const values = [
-      ['Temat', selectedService],
-      ['Strona', website.value.trim()],
+      [labsProduct ? 'Produkty' : 'Temat', labsProduct ? selectedLabsProducts().join(', ') : selectedService],
+      [labsProduct ? 'Link do materiałów' : 'Strona', website.value.trim()],
       ['Opis', document.getElementById('challenge').value.trim()],
       ['Kontakt', [email.value.trim(), phone.value.trim()].filter(Boolean).join(' / ')],
       ['Forma kontaktu', contactMethod.value]
@@ -110,6 +136,7 @@ function checkContactStep() {
 }
 function nextStep() {
   if (submitting || submitted) return;
+  if (currentStep === 0 && !checkProduct()) return;
   if (currentStep === 1 && !checkContactStep()) return;
   showStep(Math.min(2, currentStep + 1));
 }
@@ -134,6 +161,11 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (submitting || submitted) return;
   if (currentStep < 2) { nextStep(); return; }
+  if (labsProduct && !selectedLabsProducts().length) {
+    showStep(0);
+    checkProduct();
+    return;
+  }
   formStatus.textContent = "";
   formStatus.className = "form-status";
 
@@ -169,12 +201,15 @@ form.addEventListener("submit", async (event) => {
       website: website.value.trim(), email: emailValue, phone: phoneValue,
       contactMethod: contactMethod.value,
       challenge: document.getElementById("challenge").value.trim(),
-      sourcePage, service: selectedService, consent: privacy.checked
+      sourcePage: labsProduct ? "/labs/kontakt/" : sourcePage,
+      service: labsProduct ? selectedLabsProducts().join(", ") : selectedService, consent: privacy.checked
     });
 
     submitted = true;
     form.reset(); form.hidden = true;
-    formStatus.textContent = isVisualization
+    formStatus.textContent = labsProduct
+      ? "Dziękujemy! Zapytanie dotarło do KAIROX Labs. Odeślemy odpowiedź na podany e-mail lub skontaktujemy się telefonicznie."
+      : isVisualization
       ? "Dziękujemy! Twoje zgłoszenie dotarło do KAIROX. Skontaktujemy się, żeby potwierdzić zakres i termin bezpłatnej wizualizacji pierwszego ekranu."
       : "Dziękujemy! Twoje zgłoszenie dotarło do KAIROX. Skontaktujemy się, żeby omówić Twoją sytuację i możliwy kolejny krok.";
     formStatus.classList.add("is-success");
