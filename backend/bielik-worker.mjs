@@ -30,18 +30,30 @@ Galeria Klik: galeria handlowa, mapa pięter i marki. AMO: bistro, menu, filtry,
 Własne: My Trip World — globus i albumy podróży; Archiwum Śledcze — gra, akta, decyzje, zapis postępu.
 TEMATY (klucz=ścieżka; przy braku tematu: home): ${CONNECTORS}`;
 
-function labsFallback({ message, scope }) {
+const normalizeQuestion = question => question.trim().toLocaleLowerCase("pl").replace(/[?!.,]+$/, "");
+const LABS_QUESTIONS = new Set([
+  ...["labs", "labs_pricing", "labs_qa", "labs_contact"].flatMap(topic => CHAT_TOPICS[topic].questions),
+  "Kiedy odpowiecie na zgłoszenie?",
+  "Ile trwa realizacja?",
+  "Jak złożyć zgłoszenie?",
+  "Czy mogę wybrać kilka produktów?",
+  "Jak przekazać materiały?",
+  "Jak liczycie cenę animacji?",
+].map(normalizeQuestion));
+
+function labsFallback({ message, scope }, readyOnly) {
   const question = message.toLowerCase().replaceAll("ł", "l").normalize("NFD").replace(/\p{M}/gu, "");
-  const knownQuestion = [CHAT_TOPICS.labs, CHAT_TOPICS.labs_pricing, CHAT_TOPICS.labs_qa, CHAT_TOPICS.labs_contact]
-    .some(topic => topic.questions.some(item => item.toLocaleLowerCase("pl") === message.trim().toLocaleLowerCase("pl")));
+  const knownQuestion = LABS_QUESTIONS.has(normalizeQuestion(message));
+  if (readyOnly && !knownQuestion) return null;
   if (scope !== "labs" && !knownQuestion && !/\blabs\b/.test(question)) return null;
-  const unavailable = () => buildChatResponse("[connector:labs_qa] Model AI jest chwilowo niedostępny. Odpowiedzi na najczęstsze pytania znajdziesz w Q&A Labs.", "");
+  const unavailable = () => readyOnly ? null : buildChatResponse("[connector:labs_qa] Model AI jest chwilowo niedostępny. Odpowiedzi na najczęstsze pytania znajdziesz w Q&A Labs.", "");
   const faq = [
     [/kiedy.*odpow|czas odpowiedz|ile.*odpow/, "Odpowiadamy na zgłoszenie w ciągu 24 godzin.", "labs_qa"],
     [/ile.*trwa.*(?:realizac|labs)|termin.*(?:realizac|labs)/, "Realizacja trwa od 1 do 3 dni roboczych od potwierdzenia zakresu i otrzymania materiałów.", "labs_qa"],
     [/(?:jak|gdzie).*(?:przekaz|dostarc|dosl).*material|czy.*(?:musze|moge).*material/, "Możesz wkleić link do materiałów w formularzu albo dosłać je po pierwszym kontakcie.", "labs_qa"],
     [/jak.*(?:zloz|wysla).*zglosz|jak.*(?:zloz|wysla).*zapytan|kilka produkt/, "Zaznacz jeden lub kilka produktów w cenniku i przejdź z koszyka do formularza. Wystarczy e-mail lub numer telefonu.", "labs_pricing"],
     [/(?:co oferuje|jakie produkty).*labs/, "W Labs znajdziesz cyfrowe wizytówki, fonty, prezentacje, animacje i materiały do druku. Pełna lista jest w cenniku.", "labs_pricing"],
+    [/czym labs rozni sie/, "KAIROX tworzy kompletne strony internetowe, a Labs oferuje pojedyncze produkty cyfrowe, np. wizytówkę online, własny font lub animację.", "labs"],
   ];
   const answer = faq.find(([pattern]) => pattern.test(question));
   if (answer) return buildChatResponse(`[connector:${answer[2]}] Odpowiedź z Q&A Labs: ${answer[1]}`, "");
@@ -69,7 +81,6 @@ function labsFallback({ message, scope }) {
   return buildChatResponse(`[connector:labs_pricing] Odpowiedź z cennika Labs: ${text}`, "");
 }
 
-const normalizeHomeQuestion = question => question.trim().toLocaleLowerCase("pl").replace(/[?!.,]+$/, "");
 const HOME_FALLBACK = new Map([
   ["Potrzebuję strony. Od czego zacząć?", ["start", "Zacznij od celu: co klient ma zrozumieć i zrobić po wejściu na stronę? Dla prostej wizytówki firmy sprawdź Stronę Start."]],
   ["Czy poprawicie moją obecną stronę?", ["audit", "Tak. Audyt komunikacji pomaga ustalić, co poprawić na stronie głównej i w jakiej kolejności. Wdrożenie zmian wyceniamy osobno."]],
@@ -91,12 +102,12 @@ const HOME_FALLBACK = new Map([
   ["Gdzie obejrzę Wasze projekty?", ["portfolio", "Przykłady znajdziesz w Realizacjach. Są tam koncepcje stron dla firm usługowych i projekty własne KAIROX."]],
   ["Czy Bieg Rzeczy to koncepcja?", ["bieg_rzeczy", "Tak. Bieg Rzeczy to koncepcja strony fikcyjnego warsztatu, z opisem usług, przebiegiem naprawy i formularzem zgłoszenia."]],
   ["Który projekt pasuje do mojej firmy?", ["portfolio", "Dla warsztatu zacznij od Biegu Rzeczy, dla firmy sprzątającej od Czystego Układu, a dla stolarni od Słoja i Formy. Wybierz przykład z podobną ofertą i sposobem kontaktu z klientem."]],
-].map(([question, answer]) => [normalizeHomeQuestion(question), answer]));
+].map(([question, answer]) => [normalizeQuestion(question), answer]));
 
-function publicFallback(body) {
-  const labs = labsFallback(body);
+function publicFallback(body, readyOnly = false) {
+  const labs = labsFallback(body, readyOnly);
   if (labs) return labs;
-  const answer = HOME_FALLBACK.get(normalizeHomeQuestion(body.message));
+  const answer = HOME_FALLBACK.get(normalizeQuestion(body.message));
   if (!answer) return null;
   const [connector, text] = answer;
   return buildChatResponse(`[connector:${connector}] Odpowiedź z oferty KAIROX: ${text}`, "");
@@ -237,6 +248,8 @@ async function handleChat(request, env, isPublic) {
         }
         session = await createSession(env, origin, ip);
       }
+      const readyAnswer = publicFallback(body, true);
+      if (readyAnswer) return respond({ ...readyAnswer, ...session });
       const siteLimit = await env.CHAT_SITE_LIMITER.limit({ key: "kairox-public-chat" });
       if (!siteLimit.success) return respond({ error: "Czat ma teraz dużo zapytań. Spróbuj za minutę." }, 429);
     }

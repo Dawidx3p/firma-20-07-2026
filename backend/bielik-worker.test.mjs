@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from './bielik-worker.mjs';
 import { OPENING_QUESTIONS } from '../js/chat-suggestions.mjs';
+import { CHAT_TOPICS } from '../js/chat-topics.mjs';
 
 const origin = 'https://kairox.pl';
 const request = (body = { message: 'Cześć', turnstileToken: 'verified-token' }, overrides = {}) => new Request('https://worker.example/public-chat', {
@@ -117,11 +118,30 @@ test('Bielik: ochrona endpointów i połączenie z dostawcami', async (t) => {
   });
   await t.test('ucięty tekst modelu dostaje pełny link poza limitem tokenów', async () => {
     mock(undefined, 'Miesięczna opieka kosztuje 1990 zł. Więcej informacji:');
-    const response = await worker.fetch(request({ message: 'Ile kosztuje miesięczna opieka?', turnstileToken: 'verified-token' }), env());
+    const response = await worker.fetch(request({ message: 'Jaka jest stawka za miesięczną opiekę?', turnstileToken: 'verified-token' }), env());
     assert.equal(response.status, 200);
     const data = await response.json();
     assert.equal(data.reply, 'Miesięczna opieka kosztuje 1990 zł.\n\nWięcej informacji znajdziesz tu: https://kairox.pl/partnerstwo.html');
     assert.equal(JSON.parse(calls.at(-1).options.body).max_tokens, 180);
+  });
+  await t.test('gotowe odpowiedzi KAIROX i Labs nie wywołują modelu', async () => {
+    const settings = env();
+    mock();
+    let limits = 0;
+    settings.CHAT_SITE_LIMITER.limit = async () => { limits++; return { success: true }; };
+    const questions = [...OPENING_QUESTIONS, ...['labs', 'labs_pricing', 'labs_qa', 'labs_contact'].flatMap(key => CHAT_TOPICS[key].questions)];
+    for (const message of questions) {
+      const response = await worker.fetch(request({ message, turnstileToken: 'verified-token' }), settings);
+      assert.equal(response.status, 200, message);
+      assert.match((await response.json()).reply, /^Odpowiedź z /, message);
+    }
+    assert.equal(limits, 0);
+    assert(calls.every(call => call.url.includes('siteverify')));
+    mock(undefined, 'To pytanie wymaga odpowiedzi modelu.');
+    const response = await worker.fetch(request({ message: 'Ile kosztuje animacja 12 sekund w Labs?', scope: 'labs', turnstileToken: 'verified-token' }), settings);
+    assert.equal(response.status, 200);
+    assert.equal(limits, 1);
+    assert(calls.some(call => call.url.includes('router.huggingface.co')));
   });
   await t.test('awaria dostawcy: Labs odpowiada z Q&A i cennika po weryfikacji', async () => {
     globalThis.fetch = async url => String(url).includes('siteverify')
