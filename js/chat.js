@@ -8,7 +8,7 @@
   const config = window.KAIROX_CHAT_CONFIG || {};
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
-  stylesheet.href = new URL("../css/chat.css?v=labs-light-1", scriptUrl).href;
+  stylesheet.href = new URL("../css/chat.css?v=ffc8e1128bd1", scriptUrl).href;
   document.head.appendChild(stylesheet);
   const root = document.createElement("aside");
   root.id = "kairox-chat";
