@@ -1,0 +1,6 @@
+.hero-copy-mobile { display: none; }
+
+@media (max-width: 980px) {
+  .hero-copy-desktop { display: none; }
+  .hero-copy-mobile { display: inline; }
+}
