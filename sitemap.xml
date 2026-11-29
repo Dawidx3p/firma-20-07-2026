@@ -206,6 +206,9 @@
   </url>
   <url>
     <loc>https://kairox.pl/labs.html</loc>
+    <image:image>
+      <image:loc>https://kairox.pl/img/illustrations/kairox-labs-sloneczne-biuro-v3.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kairox.pl/labs/oferta/</loc>
