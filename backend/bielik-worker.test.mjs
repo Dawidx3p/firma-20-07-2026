@@ -122,6 +122,28 @@ test('Bielik: ochrona endpointów i połączenie z dostawcami', async (t) => {
     assert.equal(data.reply, 'Miesięczna opieka kosztuje 1990 zł.\n\nWięcej informacji znajdziesz tu: https://kairox.pl/partnerstwo.html');
     assert.equal(JSON.parse(calls.at(-1).options.body).max_tokens, 180);
   });
+  await t.test('awaria dostawcy: Labs odpowiada z Q&A i cennika po weryfikacji', async () => {
+    globalThis.fetch = async url => String(url).includes('siteverify')
+      ? Response.json({ success: true, hostname: 'kairox.pl', action: 'kairox_chat' })
+      : Response.json({ error: 'Provider unavailable' }, { status: 404 });
+    const settings = env();
+    const noToken = await worker.fetch(request({ message: 'Ile trwa realizacja w Labs?' }), settings);
+    assert.equal(noToken.status, 403);
+    for (const [message, scope, prefix, connector] of [
+      ['Ile trwa realizacja w Labs?', undefined, 'Odpowiedź z Q&A Labs:', 'labs_qa'],
+      ['Ile kosztuje animacja?', 'labs', 'Odpowiedź z cennika Labs:', 'labs_pricing'],
+      ['Czy akceptujecie płatność kartą?', 'labs', 'Bielik jest chwilowo niedostępny.', 'labs_qa'],
+    ]) {
+      const response = await worker.fetch(request({ message, scope, turnstileToken: 'verified-token' }), settings);
+      assert.equal(response.status, 200);
+      const data = await response.json();
+      assert(data.reply.startsWith(prefix));
+      assert.equal(data.connector, connector);
+      assert(data.chatSession);
+    }
+    const unrelated = await worker.fetch(request({ message: 'Ile trwa realizacja strony?', turnstileToken: 'verified-token' }), settings);
+    assert.equal(unrelated.status, 502);
+  });
   await t.test('connector pozostaje metadanymi, a pytania powstają poza modelem', async () => {
     mock(undefined, '[connector:bieg_rzeczy]\nBieg Rzeczy to fikcyjny warsztat.');
     const response = await worker.fetch(request({ message: 'Opowiedz o Biegu Rzeczy', turnstileToken: 'verified-token' }), env());

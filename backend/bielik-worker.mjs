@@ -29,6 +29,45 @@ Słój i Forma (#sloj-i-forma): meble na wymiar i renowacja, galeria koncepcji, 
 Galeria Klik: galeria handlowa, mapa pięter i marki. AMO: bistro, menu, filtry, koszyk i rezerwacja.
 Własne: My Trip World — globus i albumy podróży; Archiwum Śledcze — gra, akta, decyzje, zapis postępu.
 TEMATY (klucz=ścieżka; przy braku tematu: home): ${CONNECTORS}`;
+
+function labsFallback({ message, scope }) {
+  const question = message.toLowerCase().replaceAll("ł", "l").normalize("NFD").replace(/\p{M}/gu, "");
+  const knownQuestion = [CHAT_TOPICS.labs, CHAT_TOPICS.labs_pricing, CHAT_TOPICS.labs_qa, CHAT_TOPICS.labs_contact]
+    .some(topic => topic.questions.some(item => item.toLocaleLowerCase("pl") === message.trim().toLocaleLowerCase("pl")));
+  if (scope !== "labs" && !knownQuestion && !/\blabs\b/.test(question)) return null;
+  const unavailable = () => buildChatResponse("[connector:labs_qa] Bielik jest chwilowo niedostępny. Odpowiedzi na najczęstsze pytania znajdziesz w Q&A Labs.", "");
+  const faq = [
+    [/kiedy.*odpow|czas odpowiedz|ile.*odpow/, "Odpowiadamy na zgłoszenie w ciągu 24 godzin.", "labs_qa"],
+    [/ile.*trwa.*(?:realizac|labs)|termin.*(?:realizac|labs)/, "Realizacja trwa od 1 do 3 dni roboczych od potwierdzenia zakresu i otrzymania materiałów.", "labs_qa"],
+    [/(?:jak|gdzie).*(?:przekaz|dostarc|dosl).*material|czy.*(?:musze|moge).*material/, "Możesz wkleić link do materiałów w formularzu albo dosłać je po pierwszym kontakcie.", "labs_qa"],
+    [/jak.*(?:zloz|wysla).*zglosz|jak.*(?:zloz|wysla).*zapytan|kilka produkt/, "Zaznacz jeden lub kilka produktów w cenniku i przejdź z koszyka do formularza. Wystarczy e-mail lub numer telefonu.", "labs_pricing"],
+    [/(?:co oferuje|jakie produkty).*labs/, "W Labs znajdziesz cyfrowe wizytówki, fonty, prezentacje, animacje i materiały do druku. Pełna lista jest w cenniku.", "labs_pricing"],
+  ];
+  const answer = faq.find(([pattern]) => pattern.test(question));
+  if (answer) return buildChatResponse(`[connector:${answer[2]}] Odpowiedź z Q&A Labs: ${answer[1]}`, "");
+
+  if (!/\b(?:ile|koszt\w*|cen\w*|cennik)\b/.test(question)) return unavailable();
+  const products = [
+    [/wizytowk\w* do druku/, "Wizytówka do druku z kodem QR kosztuje 10 zł."],
+    [/digital id|cyfrow\w* wizytowk|wizytowk\w* online/, "Cyfrowa wizytówka Digital ID Custom kosztuje 20 zł."],
+    [/prezentacj/, "Gotowa prezentacja do 40 slajdów kosztuje 40 zł."],
+    [/wektoryzacj/, "Wektoryzacja prostego logo kosztuje 10 zł."],
+    [/animowan\w* logo/, "Animowane logo kosztuje 25 zł."],
+    [/animacj/, "Animacja kosztuje 5 zł za sekundę, od 15 zł za minimum 3 sekundy."],
+    [/font/, "Własny font kosztuje 20 zł za jeden krój z kreatora."],
+    [/stopk\w* mail/, "Stopka mailowa kosztuje 15 zł."],
+    [/menu|cennik do druku/, "Menu lub cennik do druku kosztuje 25 zł za jedną stronę A4."],
+    [/logo gotowe/, "Logo gotowe do użycia kosztuje 15 zł."],
+    [/ksieg\w* marki/, "Mini księga marki kosztuje 30 zł."],
+    [/baner\w* profil/, "Baner profilowy kosztuje 15 zł."],
+    [/favicon/, "Favicon z logo kosztuje 10 zł."],
+    [/certyfikat|dyplom/, "Certyfikat lub dyplom kosztuje 15 zł."],
+  ];
+  const product = products.find(([pattern]) => pattern.test(question));
+  if (!product && !/\blabs\b/.test(question)) return unavailable();
+  const text = product?.[1] || "Ceny wszystkich produktów znajdziesz w cenniku Labs.";
+  return buildChatResponse(`[connector:labs_pricing] Odpowiedź z cennika Labs: ${text}`, "");
+}
 const ALLOWED_ORIGINS = new Set(["https://kairox.pl", "https://www.kairox.pl"]);
 const HEADERS = {
   "Cache-Control": "no-store",
@@ -168,7 +207,14 @@ async function handleChat(request, env, isPublic) {
       const siteLimit = await env.CHAT_SITE_LIMITER.limit({ key: "kairox-public-chat" });
       if (!siteLimit.success) return respond({ error: "Czat ma teraz dużo zapytań. Spróbuj za minutę." }, 429);
     }
-    const data = await askModel(body, env);
+    let data;
+    try {
+      data = await askModel(body, env);
+    } catch (error) {
+      data = isPublic && labsFallback(body);
+      if (!data) throw error;
+    }
+    if (isPublic && !data.reply) data = labsFallback(body) || data;
     return respond(isPublic && session ? { ...data, ...session } : data, data.reply ? 200 : 502);
   } catch (error) {
     return respond({ error: error.name === "TimeoutError" ? "Odpowiedź trwa zbyt długo. Spróbuj ponownie za chwilę." : "Nie udało się połączyć z czatem. Spróbuj później." }, 502);

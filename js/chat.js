@@ -470,7 +470,8 @@
     try {
       const response = await fetch(config.endpoint, {
         method: "POST", credentials: "omit", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, history, turnstileToken, chatSession: hasSession() ? chatSession : undefined }), signal: requestController.signal,
+        body: JSON.stringify({ message, history, turnstileToken, chatSession: hasSession() ? chatSession : undefined, scope: labs ? "labs" : undefined }),
+        signal: requestController.signal,
       });
       const data = await response.json();
       if (currentGeneration !== generation) return;
