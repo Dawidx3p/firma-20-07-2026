@@ -189,6 +189,15 @@
     const viewportHeight = parseFloat(root.style.getPropertyValue("--screen-viewport-height")) || root.clientHeight;
     const available = viewportHeight - headerHeight;
     for (const screen of screens) {
+      const description = screen.querySelector(".step-description-detail");
+      if (description) {
+        description.hidden = false;
+        if (mobile.matches) {
+          screen.classList.add("screen-measuring");
+          description.hidden = screen.getBoundingClientRect().height > available + 1;
+          screen.classList.remove("screen-measuring");
+        }
+      }
       if (mobile.matches || screen.querySelector(".legal-section")) paginate(screen, available);
     }
     if (!mobile.matches && dialog.open && !trigger?.matches(desktopDetail)) {
