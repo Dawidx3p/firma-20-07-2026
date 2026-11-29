@@ -244,7 +244,7 @@
 
   <header class="site-header">
     <nav class="navbar" aria-label="Główna nawigacja">
-      <a href="../../labs.html" class="logo" aria-label="KAIROX Labs">
+      <a href="/labs" class="logo" aria-label="KAIROX Labs">
         KAIROX
         <span class="labs-logo-label">Labs</span>
       </a>
@@ -256,10 +256,10 @@
       </button>
 
       <ul class="nav-list">
-        <li><a href="../../labs.html">KAIROX Labs</a></li>
-        <li><a href="index.html" class="active" aria-current="page">Cennik</a></li>
-        <li><a href="../qa/index.html">Q&amp;A</a></li>
-        <li><a href="../../index.html">Strona główna KAIROX</a></li>
+        <li><a href="/labs">KAIROX Labs</a></li>
+        <li><a href="/labs/oferta/" class="active" aria-current="page">Cennik</a></li>
+        <li><a href="/labs/qa/">Q&amp;A</a></li>
+        <li><a href="/">Strona główna KAIROX</a></li>
       </ul>
     </nav>
   </header>
@@ -390,7 +390,7 @@
             <p id="labs-cart-empty">Zaznacz produkty w cenniku.</p>
             <ul id="labs-cart-items" role="list"></ul>
           </details>
-          <a class="primary-button" id="labs-cart-contact" href="../kontakt/index.html" aria-disabled="true">Przejdź do formularza</a>
+          <a class="primary-button" id="labs-cart-contact" href="/labs/kontakt/" aria-disabled="true">Przejdź do formularza</a>
         </div>
       </div>
     </section>
@@ -408,10 +408,10 @@
               <span class="copy-email-status" role="status" aria-live="polite"></span>
             </div>
             <nav class="view-options cooperation-preview-options" aria-labelledby="footer-nav-title">
-              <a href="../../labs.html">KAIROX Labs</a>
-              <a href="index.html">Cennik</a>
-              <a href="../qa/index.html">Q&amp;A</a>
-              <a href="../../index.html">Strona główna KAIROX</a>
+              <a href="/labs">KAIROX Labs</a>
+              <a href="/labs/oferta/">Cennik</a>
+              <a href="/labs/qa/">Q&amp;A</a>
+              <a href="/">Strona główna KAIROX</a>
             </nav>
           </div>
           <div class="view-inner footer-privacy">
@@ -520,7 +520,7 @@
         jump.textContent = `Koszyk (${count})`;
         empty.hidden = count > 0;
         items.replaceChildren(...rows);
-        contact.href = count ? "../kontakt/index.html?" + params : "../kontakt/index.html";
+        contact.href = count ? "/labs/kontakt/?" + params : "/labs/kontakt/";
         contact.setAttribute("aria-disabled", String(!count));
       }
 

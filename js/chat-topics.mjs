@@ -10,7 +10,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "labs": {
-    "path": "/labs.html",
+    "path": "/labs",
     "questions": ["Co oferuje KAIROX Labs?", "Jakie produkty znajdę w Labs?", "Czym Labs różni się od oferty stron WWW?"]
   },
   "labs_pricing": {
