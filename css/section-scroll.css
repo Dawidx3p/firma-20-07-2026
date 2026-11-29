@@ -644,3 +644,22 @@ html:has(.home-screen-scroll) {
     .home-screen-scroll .kx-chat .kx-chat-launcher { min-height: 38px; padding: 6px 12px; }
   }
 }
+
+/* Tablets show the same content in normal document flow. */
+html.native-page-scroll {
+  scroll-snap-type: none;
+  --screen-clearance: 24px;
+}
+
+.native-page-scroll .home-screen-scroll main { grid-template-columns: minmax(0, 1fr); }
+
+.native-page-scroll .home-screen-scroll :is(main, .site-footer, footer.view) {
+  touch-action: auto;
+}
+
+.native-page-scroll .home-screen-scroll :is(.view, .lp-stage, .pricing-mobile-view) {
+  min-height: 0;
+  scroll-snap-align: none;
+}
+
+.native-page-scroll .view-controls { display: none; }

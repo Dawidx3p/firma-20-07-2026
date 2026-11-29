@@ -4,6 +4,16 @@
   const panelSelector = ".home-screen-scroll main > .view, .home-screen-scroll .view-footer-grid > .view, .subpage-screen > footer.view, .subpage-configurator .pricing-mobile-view, .lp-offer-and-process .lp-stage";
   let panels = [...document.querySelectorAll(panelSelector)];
   const root = document.documentElement;
+  if (root.classList?.contains("native-page-scroll")) {
+    const header = document.querySelector("body > header");
+    if (header) {
+      const syncHeader = () => root.style.setProperty("--screen-header", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+      syncHeader();
+      new ResizeObserver(syncHeader).observe(header);
+    }
+    return;
+  }
+
   const controls = document.querySelector(".view-controls");
   const previousButton = controls.querySelector('[data-view-step="-1"]');
   const nextButton = controls.querySelector('[data-view-step="1"]');

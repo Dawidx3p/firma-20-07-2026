@@ -188,22 +188,23 @@
     }
     const viewportHeight = parseFloat(root.style.getPropertyValue("--screen-viewport-height")) || root.clientHeight;
     const available = viewportHeight - headerHeight;
+    const nativeScroll = root.classList.contains("native-page-scroll");
     for (const screen of screens) {
       const description = screen.querySelector(".step-description-detail");
       if (description) {
         description.hidden = false;
-        if (mobile.matches) {
+        if (mobile.matches && !nativeScroll) {
           screen.classList.add("screen-measuring");
           description.hidden = screen.getBoundingClientRect().height > available + 1;
           screen.classList.remove("screen-measuring");
         }
       }
-      if (mobile.matches || screen.querySelector(".legal-section")) paginate(screen, available);
+      if (!nativeScroll && (mobile.matches || screen.querySelector(".legal-section"))) paginate(screen, available);
     }
     if (!mobile.matches && dialog.open && !trigger?.matches(desktopDetail)) {
       dialog.close();
     }
-    if (!root.hasAttribute("data-view-transition") && anchor?.getClientRects().length) {
+    if (!nativeScroll && !root.hasAttribute("data-view-transition") && anchor?.getClientRects().length) {
       const viewSelector = ".subpage-configurator .pricing-mobile-view, .view";
       let screen = anchor.closest(viewSelector);
       while (screen && (!screen.getClientRects().length || getComputedStyle(screen).scrollSnapAlign === "none")) {

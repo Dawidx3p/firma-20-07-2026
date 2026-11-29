@@ -49,3 +49,9 @@ main > section.section-entering {
     scroll-behavior: auto;
   }
 }
+
+html.native-page-scroll { scroll-snap-type: none; }
+
+.native-page-scroll :is(main > section, body > footer) {
+  scroll-snap-align: none;
+}
