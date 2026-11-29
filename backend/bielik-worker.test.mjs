@@ -137,9 +137,13 @@ test('Bielik: ochrona endpointów i połączenie z dostawcami', async (t) => {
     }
     assert.equal(limits, 0);
     assert(calls.every(call => call.url.includes('siteverify')));
-    mock(undefined, 'To pytanie wymaga odpowiedzi modelu.');
+    mock(undefined, '[connector:portfolio]\nAnimacja kosztuje 60 zł brutto.');
     const response = await worker.fetch(request({ message: 'Ile kosztuje animacja 12 sekund w Labs?', scope: 'labs', turnstileToken: 'verified-token' }), settings);
     assert.equal(response.status, 200);
+    const generated = await response.json();
+    assert.equal(generated.connector, 'labs_pricing');
+    assert.match(generated.reply, /60 zł\./);
+    assert.match(generated.reply, /\/labs\/oferta\/$/);
     assert.equal(limits, 1);
     assert(calls.some(call => call.url.includes('router.huggingface.co')));
   });

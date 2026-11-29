@@ -149,12 +149,14 @@ function validInput(body) {
     typeof item.content === "string" && item.content.trim().length > 0 && item.content.length <= 1000);
 }
 async function askModel(body, env) {
+  const isLabs = body.scope === "labs" || /\blabs\b/i.test(body.message);
+  const system = isLabs ? SYSTEM + "\nKontekst rozmowy: KAIROX Labs. Przy cenach Labs nie dodawaj „brutto” ani „netto”, bo cennik tego nie określa. Pytania o ceny produktów Labs mają klucz labs_pricing." : SYSTEM;
   const result = await fetch("https://router.huggingface.co/v1/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.HF_TOKEN}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       model: MODEL,
-      messages: [{ role: "system", content: SYSTEM }, ...(body.history || []).map(({role, content}) => ({role, content})), { role: "user", content: body.message.trim() }],
+      messages: [{ role: "system", content: system }, ...(body.history || []).map(({role, content}) => ({role, content})), { role: "user", content: body.message.trim() }],
       max_tokens: 180, temperature: 0.3, stream: false, reasoning: { enabled: false },
     }),
     signal: AbortSignal.timeout(45000),
@@ -171,7 +173,12 @@ async function askModel(body, env) {
   }
   const data = await result.json();
   const reply = data?.choices?.[0]?.message?.content;
-  return typeof reply === "string" && reply.trim() ? buildChatResponse(reply, body.message, body.history) : { error: "Model nie zwrócił odpowiedzi tekstowej." };
+  if (typeof reply !== "string" || !reply.trim()) return { error: "Model nie zwrócił odpowiedzi tekstowej." };
+  if (isLabs && /koszt|cen[ęaey]|cennik|ile zapłac/i.test(body.message)) {
+    const price = reply.replace(/(\d\s*zł)\s+(?:brutto|netto)\b/gi, "$1");
+    return buildChatResponse(`[connector:labs_pricing]\n${price}`, "");
+  }
+  return buildChatResponse(reply, body.message, body.history);
 }
 const SESSION_MS = 10 * 60 * 1000;
 function base64url(bytes) { return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
