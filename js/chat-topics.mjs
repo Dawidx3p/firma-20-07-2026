@@ -80,7 +80,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "start": {
-    "path": "/strony-dla-firm/",
+    "path": "/modele-wspolpracy.html#model-start",
     "questions": [
       "Dla kogo jest Strona Start?",
       "Ile kosztuje Strona Start?",
@@ -89,7 +89,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "start_scope": {
-    "path": "/strony-dla-firm/#zakres",
+    "path": "/modele-wspolpracy.html#model-start",
     "questions": [
       "Co dostaję w zakresie Strony Start?",
       "Czy Strona Start pokaże moje usługi?",
@@ -98,7 +98,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "visualization": {
-    "path": "/strony-dla-firm/#wizualizacja",
+    "path": "/wizualizacja.html",
     "questions": [
       "Co dostanę w bezpłatnej wizualizacji?",
       "Jak zamówić wizualizację?",

@@ -11,11 +11,11 @@ test('ucięta odpowiedź o miesięcznej opiece dostaje pełny link do Partnerstw
 });
 test('dopytanie o cenę zachowuje usługę, a porównanie prowadzi do modeli', () => {
  assert(withReference('1990 zł brutto.', 'A co obejmuje cena?', [{role:'user',content:'Co obejmuje Partnerstwo?'}]).endsWith('/partnerstwo.html'));
- assert(withReference('Od 4900 zł.', 'Ile kosztuje Strona Start?').endsWith('/strony-dla-firm/'));
+ assert(withReference('Od 4900 zł.', 'Ile kosztuje Strona Start?').endsWith('/modele-wspolpracy.html#model-start'));
  assert(withReference('Porównaj zakresy.', 'Audyt czy Strona Start?').endsWith('/modele-wspolpracy.html'));
 });
 test('projekty i wizualizacja prowadzą do właściwych sekcji', () => {
- for (const [question, path] of [['Co pokazuje Bieg Rzeczy?', '/realizacje.html#bieg-rzeczy'], ['Co obejmuje bezpłatna wizualizacja?', '/strony-dla-firm/#wizualizacja']]) assert(withReference('Opis.', question).endsWith(path));
+ for (const [question, path] of [['Co pokazuje Bieg Rzeczy?', '/realizacje.html#bieg-rzeczy'], ['Co obejmuje bezpłatna wizualizacja?', '/wizualizacja.html']]) assert(withReference('Opis.', question).endsWith(path));
 });
 test('powitania nie dostają przypadkowego linku, istniejący link nie jest dublowany', () => {
  assert.equal(withReference('Cześć! Poznaj ofertę.', 'Cześć!'), 'Cześć! Poznaj ofertę.');

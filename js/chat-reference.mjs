@@ -1,11 +1,11 @@
 import { formatTokens } from './chat-format.mjs';
 const normalize = value => value.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const rules = [
-  [/wizualiz|pierwsz\w* ekran/, '/strony-dla-firm/#wizualizacja'],
+  [/wizualiz|pierwsz\w* ekran/, '/wizualizacja.html'],
   [/przyklad\w* audyt|audyt\w* przyklad/, '/audyt-komunikacji.html#przykladowy-audyt'],
   [/audyt/, '/audyt-komunikacji.html'],
   [/partnerstw|miesieczn\w* opiek|stal\w* opiek|abonament/, '/partnerstwo.html'],
-  [/stron\w* start|stron\w* dla firm/, '/strony-dla-firm/'],
+  [/stron\w* start|stron\w* dla firm/, '/modele-wspolpracy.html#model-start'],
   [/stron\w* kampani|landing|stron\w* komunikacyjn|model\w* wspolprac/, '/modele-wspolpracy.html'],
   [/o warsztacie/, '/bieg-rzeczy/o-warsztacie/'],
   [/z czym przyjechac/, '/bieg-rzeczy/z-czym-przyjechac/'],
@@ -33,7 +33,7 @@ const rules = [
 function topic(text, includeGeneric = true) {
   const matches = rules.slice(0, -1).filter(([pattern]) => pattern.test(normalize(text)));
   // Several services in a comparison should lead to their common overview.
-  const servicePaths = new Set(matches.map(([, path]) => path).filter(path => ['/partnerstwo.html', '/strony-dla-firm/', '/audyt-komunikacji.html', '/modele-wspolpracy.html'].includes(path)));
+  const servicePaths = new Set(matches.map(([, path]) => path).filter(path => ['/partnerstwo.html', '/modele-wspolpracy.html#model-start', '/audyt-komunikacji.html', '/modele-wspolpracy.html'].includes(path)));
   return servicePaths.size > 1 ? '/modele-wspolpracy.html' : matches[0]?.[1] || (includeGeneric && rules.at(-1)[0].test(normalize(text)) ? rules.at(-1)[1] : undefined);
 }
 export function withReference(reply, message, history = [], referencePath = null) {
