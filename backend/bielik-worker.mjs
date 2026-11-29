@@ -68,6 +68,39 @@ function labsFallback({ message, scope }) {
   const text = product?.[1] || "Ceny wszystkich produktów znajdziesz w cenniku Labs.";
   return buildChatResponse(`[connector:labs_pricing] Odpowiedź z cennika Labs: ${text}`, "");
 }
+
+const normalizeHomeQuestion = question => question.trim().toLocaleLowerCase("pl").replace(/[?!.,]+$/, "");
+const HOME_FALLBACK = new Map([
+  ["Potrzebuję strony. Od czego zacząć?", ["start", "Zacznij od celu: co klient ma zrozumieć i zrobić po wejściu na stronę? Dla prostej wizytówki firmy sprawdź Stronę Start."]],
+  ["Czy poprawicie moją obecną stronę?", ["audit", "Tak. Audyt komunikacji pomaga ustalić, co poprawić na stronie głównej i w jakiej kolejności. Wdrożenie zmian wyceniamy osobno."]],
+  ["Ile kosztuje Strona Start?", ["start", "Strona Start kosztuje od 2 449 zł brutto za projekt."]],
+  ["Co obejmuje Strona Start?", ["start_scope", "Strona Start obejmuje 1–3 podstrony, prezentację oferty, kontakt, wersję mobilną i podstawy SEO."]],
+  ["Czy potrzebuję strony do kampanii?", ["campaign", "Strona kampanii przydaje się, gdy promujesz jedną ofertę i chcesz skierować odbiorcę do jednego działania, np. wysłania zapytania."]],
+  ["Ile kosztuje strona kampanii?", ["campaign", "Strona kampanii kosztuje od 1 949 zł brutto za projekt."]],
+  ["Czym jest strona komunikacyjna?", ["communication", "To strona, która pomaga klientowi zrozumieć ofertę i zdecydować, co zrobić dalej. Zakres obejmuje strategię, treść, UX, projekt i wdrożenie."]],
+  ["Ile kosztuje strona komunikacyjna?", ["communication", "Strona komunikacyjna kosztuje od 4 449 zł brutto za projekt."]],
+  ["Na czym polega audyt?", ["audit", "Sprawdzamy komunikację strony głównej. Otrzymasz raport PDF z zaleceniami i priorytetami oraz konsultację."]],
+  ["Ile kosztuje audyt strony?", ["audit", "Audyt komunikacji strony głównej kosztuje 499 zł brutto i trwa zwykle 3–5 dni roboczych."]],
+  ["Jak zgłosić stronę do wizualizacji?", ["visualization", "Skorzystaj z formularza bezpłatnej wizualizacji i opisz krótko firmę. Po zgłoszeniu potwierdzimy zakres i termin."]],
+  ["Co obejmuje bezpłatna wizualizacja?", ["visualization", "Przygotujemy propozycję pierwszego ekranu strony: jego wygląd, główny komunikat i przycisk kontaktu. Zgłoszenie jest bez zobowiązań."]],
+  ["Ile trwa stworzenie strony?", ["models", "Orientacyjnie Strona Start zajmuje 2–3 tygodnie, strona kampanii około 2 tygodni, a strona komunikacyjna 4–8 tygodni. Termin potwierdzamy po ustaleniu zakresu."]],
+  ["Jak wygląda współpraca krok po kroku?", ["method", "Zaczynamy od strategii i komunikacji. Następnie porządkujemy treść i drogę użytkownika, projektujemy wygląd i wdrażamy stronę."]],
+  ["Co przygotować przed rozpoczęciem prac?", ["method", "Przygotuj krótki opis firmy, ofertę, informacje o klientach i przykłady ich najczęstszych pytań. Jeśli masz już stronę lub materiały marki, warto je dołączyć."]],
+  ["Co obejmuje Partnerstwo?", ["partnership", "Partnerstwo obejmuje do 8 godzin miesięcznie na pracę przy istniejącej stronie, w tym rozmowę do 30 minut. Zakres i kolejność zadań ustalamy wspólnie."]],
+  ["Ile kosztuje miesięczna opieka?", ["partnership", "Partnerstwo kosztuje 999 zł brutto miesięcznie, płatne z góry. Pakiet obejmuje do 8 godzin pracy."]],
+  ["Gdzie obejrzę Wasze projekty?", ["portfolio", "Przykłady znajdziesz w Realizacjach. Są tam koncepcje stron dla firm usługowych i projekty własne KAIROX."]],
+  ["Czy Bieg Rzeczy to koncepcja?", ["bieg_rzeczy", "Tak. Bieg Rzeczy to koncepcja strony fikcyjnego warsztatu, z opisem usług, przebiegiem naprawy i formularzem zgłoszenia."]],
+  ["Który projekt pasuje do mojej firmy?", ["portfolio", "Dla warsztatu zacznij od Biegu Rzeczy, dla firmy sprzątającej od Czystego Układu, a dla stolarni od Słoja i Formy. Wybierz przykład z podobną ofertą i sposobem kontaktu z klientem."]],
+].map(([question, answer]) => [normalizeHomeQuestion(question), answer]));
+
+function publicFallback(body) {
+  const labs = labsFallback(body);
+  if (labs) return labs;
+  const answer = HOME_FALLBACK.get(normalizeHomeQuestion(body.message));
+  if (!answer) return null;
+  const [connector, text] = answer;
+  return buildChatResponse(`[connector:${connector}] Odpowiedź z oferty KAIROX: ${text}`, "");
+}
 const ALLOWED_ORIGINS = new Set(["https://kairox.pl", "https://www.kairox.pl"]);
 const HEADERS = {
   "Cache-Control": "no-store",
@@ -211,10 +244,10 @@ async function handleChat(request, env, isPublic) {
     try {
       data = await askModel(body, env);
     } catch (error) {
-      data = isPublic && labsFallback(body);
+      data = isPublic && publicFallback(body);
       if (!data) throw error;
     }
-    if (isPublic && !data.reply) data = labsFallback(body) || data;
+    if (isPublic && !data.reply) data = publicFallback(body) || data;
     return respond(isPublic && session ? { ...data, ...session } : data, data.reply ? 200 : 502);
   } catch (error) {
     return respond({ error: error.name === "TimeoutError" ? "Odpowiedź trwa zbyt długo. Spróbuj ponownie za chwilę." : "Nie udało się połączyć z czatem. Spróbuj później." }, 502);

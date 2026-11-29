@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from './bielik-worker.mjs';
+import { OPENING_QUESTIONS } from '../js/chat-suggestions.mjs';
 
 const origin = 'https://kairox.pl';
 const request = (body = { message: 'Cześć', turnstileToken: 'verified-token' }, overrides = {}) => new Request('https://worker.example/public-chat', {
@@ -143,6 +144,13 @@ test('Bielik: ochrona endpointów i połączenie z dostawcami', async (t) => {
     }
     const unrelated = await worker.fetch(request({ message: 'Ile trwa realizacja strony?', turnstileToken: 'verified-token' }), settings);
     assert.equal(unrelated.status, 502);
+    for (const message of OPENING_QUESTIONS) {
+      const response = await worker.fetch(request({ message, turnstileToken: 'verified-token' }), settings);
+      assert.equal(response.status, 200, message);
+      const { reply } = await response.json();
+      assert(reply.startsWith('Odpowiedź z oferty KAIROX:'), message);
+      assert(reply.includes('https://kairox.pl/'), message);
+    }
   });
   await t.test('connector pozostaje metadanymi, a pytania powstają poza modelem', async () => {
     mock(undefined, '[connector:bieg_rzeczy]\nBieg Rzeczy to fikcyjny warsztat.');
