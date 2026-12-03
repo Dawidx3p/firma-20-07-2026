@@ -95,9 +95,7 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   color: inherit;
   text-decoration: none;
   border-radius: inherit;
-  pointer-events: none;
 }
-.card-link .action { pointer-events: auto; }
 .card-arrow { display: none; }
 .card-link:hover .action { background: var(--action-hover); text-decoration: underline; }
 .card-link:focus-visible { outline: 0; }
@@ -171,11 +169,35 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   .description-full { display: none; }
   .description-short { display: inline; }
   .options .signature { font-size: .75rem; }
-  .card-link { pointer-events: auto; }
   .card-link .action { display: none; }
   .card-link:focus-visible { outline: 3px solid var(--action-ink); outline-offset: 3px; }
   .options .description { margin-block-end: 0; }
   .shell { padding-block: 1rem; gap: .875rem; }
   .intro { margin-block-end: .75rem; }
   .offer { border-radius: 1rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .options .offer {
+    animation: offer-enter 340ms cubic-bezier(.2, .75, .3, 1) backwards;
+    transition: translate 180ms ease, box-shadow 180ms ease;
+  }
+  .options .offer + .offer { animation-delay: 65ms; }
+  .card-link { transition: scale 130ms ease; }
+  .card-link:active { scale: .987; }
+  .card-link.is-opening { animation: offer-open 520ms cubic-bezier(.15, .55, .28, 1) both; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .options .offer:has(.card-link:hover) {
+    translate: 0 -3px;
+    box-shadow: 0 .45rem 1.15rem rgb(35 28 55 / .12);
+  }
+}
+@keyframes offer-open {
+  from { scale: .987; }
+  to { scale: .965; }
+}
+@keyframes offer-enter {
+  from { translate: 0 8px; }
+  to { translate: 0 0; }
 }

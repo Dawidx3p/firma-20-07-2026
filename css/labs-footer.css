@@ -1,0 +1,49 @@
+.labs-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  inline-size: min(100%, 28rem);
+}
+
+.labs-footer-nav a {
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  padding: .5rem .3rem;
+  border: 1px solid #9dbbc3;
+  border-radius: .65rem;
+  background: #fff;
+  color: #233d48;
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+}
+
+.labs-footer-nav a:first-child {
+  grid-column: 1 / -1;
+  min-block-size: 48px;
+  border-color: #00616e;
+  background: #00616e;
+  color: #fff;
+  font-size: clamp(1rem, 4vw, 1.125rem);
+  font-weight: 750;
+}
+
+.labs-footer-nav a:not(:first-child):is([aria-current="page"], :hover) {
+  border-color: #297583;
+  background: #dceff1;
+  color: #004955;
+}
+
+.labs-footer-nav a:first-child:hover {
+  border-color: #004955;
+  background: #004955;
+}
+
+.labs-footer-nav a:focus-visible {
+  outline: 2px solid #006b78;
+  outline-offset: 2px;
+}
