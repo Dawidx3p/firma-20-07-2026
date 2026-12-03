@@ -1,12 +1,9 @@
 (() => {
   const links = document.querySelectorAll('.options .card-link');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const navigationLead = 300;
   let openingLink;
-  let navigationTimer;
 
   function resetOpeningLink() {
-    window.clearTimeout(navigationTimer);
     openingLink?.classList.remove('is-opening');
     openingLink = undefined;
   }
@@ -26,7 +23,7 @@
       }
 
       link.classList.add('is-opening');
-      const animation = link.getAnimations().find(item => item.animationName === 'offer-open');
+      const animation = link.getAnimations({ subtree: true }).find(item => item.animationName === 'offer-copy-exit');
       if (!animation) {
         link.classList.remove('is-opening');
         return;
@@ -34,9 +31,10 @@
 
       event.preventDefault();
       openingLink = link;
-      navigationTimer = window.setTimeout(() => {
-        window.location.assign(link.href);
-      }, navigationLead);
+      const open = () => {
+        if (openingLink === link) window.location.assign(link.href);
+      };
+      animation.finished.then(open, open);
     });
   }
 })();

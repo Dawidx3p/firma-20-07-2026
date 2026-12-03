@@ -66,6 +66,22 @@ h1 { font-size: clamp(2rem, 5vw, 4.25rem); line-height: 1.06; letter-spacing: -.
   background: url("./labs.jpg") center 37% / cover;
 }
 .content { flex: 1; display: flex; flex-direction: column; padding: 1.3rem 1.5rem 1.5rem; }
+.options .offer { background: transparent; }
+.options .content {
+  position: relative;
+  isolation: isolate;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+.options .content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  background: var(--surface);
+}
 .signature { color: var(--accent); font-weight: 720; line-height: 1.25; }
 h2 { margin-block-start: .2rem; font-size: clamp(1.5rem, 2.5vw, 2.2rem); line-height: 1.12; letter-spacing: -.035em; }
 .description-short { display: none; }
@@ -152,12 +168,7 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
     border-radius: inherit;
   }
   .options .content::before {
-    content: "";
-    position: absolute;
     inset: calc(var(--image-space) - 1.5rem) 0 0;
-    z-index: -1;
-    border-end-start-radius: inherit;
-    border-end-end-radius: inherit;
     background: linear-gradient(to bottom,
       rgb(var(--art-overlay) / 0),
       rgb(var(--art-overlay) / .32) .875rem,
@@ -183,9 +194,13 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
     transition: translate 180ms ease, box-shadow 180ms ease;
   }
   .options .offer + .offer { animation-delay: 65ms; }
-  .card-link { transition: scale 130ms ease; }
-  .card-link:active { scale: .987; }
-  .card-link.is-opening { animation: offer-open 520ms cubic-bezier(.15, .55, .28, 1) both; }
+  .card-link.is-opening { overflow: clip; }
+  .card-link.is-opening .content > * {
+    animation: offer-copy-exit 300ms cubic-bezier(.25, .6, .35, 1) forwards;
+  }
+  .card-link.is-opening .content::before {
+    animation: offer-panel-exit 300ms cubic-bezier(.25, .6, .35, 1) forwards;
+  }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .options .offer:has(.card-link:hover) {
@@ -193,9 +208,13 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
     box-shadow: 0 .45rem 1.15rem rgb(35 28 55 / .12);
   }
 }
-@keyframes offer-open {
-  from { scale: .987; }
-  to { scale: .965; }
+@keyframes offer-copy-exit {
+  from { translate: 0 0; }
+  to { translate: calc(100% + 3rem) 0; }
+}
+@keyframes offer-panel-exit {
+  from { translate: 0 0; }
+  to { translate: 0 100%; }
 }
 @keyframes offer-enter {
   from { translate: 0 8px; }
