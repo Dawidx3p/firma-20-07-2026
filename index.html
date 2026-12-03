@@ -1,401 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
 <head>
-
-  <meta charset="UTF-8" />
-  <meta name='impact-site-verification' value='8e623ab0-67f7-41a3-b923-fd63dad1f921'>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
-  <meta property="og:type" content="website">
-
-  <meta property="og:title"
-        content="Strony jako narzędzie komunikacji | KAIROX">
-
-  <meta property="og:description"
-        content="Pomagamy firmom lepiej komunikować swoją wartość za pomocą stron internetowych.">
-
-  <meta property="og:url" content="https://kairox.pl/">
-  <meta property="og:image" content="https://kairox.pl/img/kairox-share-komiks-bez-tekstu.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1235">
-  <meta property="og:image:height" content="650">
-  <meta property="og:image:alt" content="Dwie komiksowe postacie przy stole ze świecącym logo KAIROX.">
-
-  <meta property="og:site_name" content="KAIROX">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta
-    name="description"
-    content="Pomagamy firmom lepiej komunikować swoją wartość za pomocą stron internetowych."
-  />
-  <link rel="icon" href="img/kairox-favicon.ico" type="image/x-icon" sizes="32x32">
-  <link rel="apple-touch-icon" href="img/180na180.png">
-  <link rel="stylesheet" href="css/style.css?v=9d70a2a60e3b" />
-
-  <title>Strony, które komunikują wartość marki | KAIROX</title>
-  <link rel="canonical" href="https://kairox.pl/">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "url": "https://kairox.pl/",
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "contentUrl": "https://kairox.pl/img/kairox-k-512.png",
-        "width": 512,
-        "height": 512
-      }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIROX i KAIROX Labs | Strony, wizytówki online i grafika</title>
+<meta name="description" content="KAIROX projektuje strony internetowe dla firm, audytuje komunikację i pomaga opisać ofertę. W KAIROX Labs zamówisz wizytówkę online, font lub grafikę.">
+<link rel="canonical" href="https://kairox.pl/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="KAIROX">
+<meta property="og:title" content="KAIROX i KAIROX Labs | Strony, wizytówki online i grafika">
+<meta property="og:description" content="KAIROX projektuje strony internetowe dla firm, audytuje komunikację i pomaga opisać ofertę. W KAIROX Labs zamówisz wizytówkę online, font lub grafikę.">
+<meta property="og:url" content="https://kairox.pl/">
+<meta property="og:image" content="https://kairox.pl/img/kairox-share-komiks-bez-tekstu.jpg">
+<meta property="og:image:width" content="1235">
+<meta property="og:image:height" content="650">
+<meta property="og:image:alt" content="Dwie komiksowe postacie przy stole z logo KAIROX.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KAIROX i KAIROX Labs | Strony, wizytówki online i grafika">
+<meta name="twitter:description" content="KAIROX projektuje strony internetowe dla firm, audytuje komunikację i pomaga opisać ofertę. W KAIROX Labs zamówisz wizytówkę online, font lub grafikę.">
+<meta name="twitter:image" content="https://kairox.pl/img/kairox-share-komiks-bez-tekstu.jpg">
+<meta name="twitter:image:alt" content="Dwie komiksowe postacie przy stole z logo KAIROX.">
+<link rel="icon" href="/img/kairox-favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="/img/180na180.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "KAIROX",
+  "url": "https://kairox.pl/",
+  "inLanguage": "pl-PL"
+}
+</script>
+<meta name='impact-site-verification' value='8e623ab0-67f7-41a3-b923-fd63dad1f921'>
+<link rel="stylesheet" href="/assets/wejscie/wejscie.css?v=e5f1fa1c683e">
+  <script>
+    const oldSections = ["main-content", "hero", "hero-title", "wizualizacja", "website-check-title", "websiteCheckForm", "websiteCheckUrl", "websiteCheckError", "site-paths", "shortcuts-title", "process", "process-title", "audit", "audit-title", "audit-details-title", "realizacje", "bieg-rzeczy", "bieg-rzeczy-featured", "sloj-i-forma", "sloj-i-forma-featured", "pozostale-uslugi", "cooperation", "cooperation-title", "home-services-title", "zalozyciel", "founder-title", "contact", "contact-title"];
+    if (oldSections.includes(location.hash.slice(1))) {
+      location.replace("/dla-firm/" + location.search + location.hash);
     }
   </script>
-  <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/typography.css?v=a1f645e29952">
-  <script src="js/section-scroll.js?v=b5f32bc2e42b" defer></script>
-  <link rel="stylesheet" href="css/site-refinements.css?v=8ae7e755919c">
-  <style>
-    .footer-navigation .view-options .footer-labs-link {
-      font-family: 'KAIROX Display', Inter, system-ui, sans-serif;
-      font-weight: 800;
-    }
-  </style>
-  <link rel="stylesheet" href="css/section-scroll.css?v=7027a29a38a5">
-  <link rel="stylesheet" href="css/mobile-illustrations.css?v=4557623971a6">
-  <link rel="stylesheet" href="css/mobile-form-keyboard.css?v=ac6205003e80">
-  <script src="js/mobile-form-keyboard.js?v=scroll-work-1" defer></script>
-  <script src="js/scroll-mode.js?v=35b8e9dc5b0b"></script>
 </head>
-
-<body class="home-page home-mobile-test home-screen-scroll">
-  <a class="skip-link" href="#main-content">Przejdź do treści</a>
-
-  <header class="site-header">
-    <nav class="navbar" aria-label="Główna nawigacja">
-
-      <a href="/" class="logo" aria-label="KAIROX, strona główna">
-        KAIROX
-      </a>
-
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Otwórz menu"
-        aria-expanded="false"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-list">
-        <li><a href="/">Strona główna</a></li>
-        <li><a href="/modele-wspolpracy">Modele Współpracy</a></li>
-        <li><a href="/audyt-komunikacji">Audyt</a></li>
-        <li><a href="/metoda">Metoda</a></li>
-        <li><a href="/partnerstwo">Partnerstwo</a></li>
-        <li><a href="/realizacje">Realizacje</a></li>
-        <li><a href="/artykuly">Artykuły</a></li>
-        <li class="nav-contact-link"><a href="/formularz-kontaktowy">Porozmawiajmy</a></li>
-      </ul>
-
-      <a class="nav-cta" href="/formularz-kontaktowy">
-          Porozmawiajmy
-        </a>
-
-    </nav>
-  </header>
-  <div class="view-controls" role="group" aria-label="Przełącz ekrany strony" hidden>
-    <button type="button" data-view-step="-1" aria-label="Poprzedni ekran" aria-disabled="true">↑</button>
-    <output class="view-position" aria-live="polite"></output>
-    <button type="button" data-view-step="1" aria-label="Następny ekran">↓</button>
-  </div>
-
-  <main id="main-content">
-    <section class="view view--intro view--paired" id="hero" aria-labelledby="hero-title">
-      <div class="view-inner split-layout">
-        <div class="split-heading">
-          <p class="view-label">Strony internetowe i komunikacja</p>
-          <h1 id="hero-title">Strony, które jasno pokazują Twoją ofertę</h1>
-        </div>
-        <p class="split-body">Porządkujemy treść i ułatwiamy kontakt. Projektujemy też nowe strony od podstaw.</p>
-        <figure class="view-media view-media--hero split-media">
-          <video autoplay muted playsinline preload="auto" poster="video/kairox-hero-poster.jpg"
-            aria-label="Film KAIROX o tym, od czego zacząć pracę nad stroną">
-            <source src="video/kairox-hero.mp4" type="video/mp4">
-            <a href="video/kairox-hero.mp4">Otwórz film</a>
-          </video>
-        </figure>
-        <div class="comic-actions hero-choice-group split-actions" role="group" aria-label="Wybierz kierunek dla swojej strony">
-          <a href="/audyt-komunikacji"><span>Zobacz, od czego zacząć</span><span aria-hidden="true">↗</span></a>
-          <a href="/modele-wspolpracy"><span>Potrzebujesz nowej strony?</span><span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="view view--paired" id="wizualizacja" aria-labelledby="website-check-title">
-      <div class="view-panel-grid view-panel-grid--priority">
-        <div class="website-check-content view-inner">
-          <p class="view-label view--desktop">Bezpłatna wizualizacja</p>
-          <h2 id="website-check-title"><span class="view--desktop">Zobacz pomysł na swoją stronę</span><span class="view--mobile">Bezpłatna wizualizacja</span></h2>
-          <p>Po potwierdzeniu zgłoszenia zaprojektujemy pierwszy ekran Twojej strony. Bez zobowiązań.</p>
-          <form class="view-form website-check-row" id="websiteCheckForm" data-keyboard-form action="/wizualizacja" method="get">
-            <input type="hidden" name="source" value="/">
-            <label for="websiteCheckUrl">Adres strony <span>(opcjonalnie)</span></label>
-            <input type="text" id="websiteCheckUrl" name="website" inputmode="url" autocomplete="url"
-              placeholder="twojafirma.pl" aria-describedby="websiteCheckError">
-            <p id="websiteCheckError" role="alert"></p>
-            <button class="primary-button" type="submit">Chcę zobaczyć wizualizację</button>
-          </form>
-        </div>
-        <div class="view-inner visualization-paths" id="site-paths">
-          <h2 id="shortcuts-title"><span class="view--desktop">Wybierz, od czego zacząć</span><span class="view--mobile">Czego potrzebujesz?</span></h2>
-          <nav class="view-links home-shortcuts-grid" aria-labelledby="shortcuts-title">
-            <a href="/audyt-komunikacji"><span><strong>Poprawa obecnej strony</strong><small>Audyt komunikacji</small></span><span aria-hidden="true">↗</span></a>
-            <a href="/modele-wspolpracy"><span><strong>Projekt nowej strony</strong><small>Zakresy i ceny</small></span><span aria-hidden="true">↗</span></a>
-            <a href="/partnerstwo"><span><strong>Regularne wsparcie</strong><small>Pakiet Partnerstwa</small></span><span aria-hidden="true">↗</span></a>
-            <a href="#pozostale-uslugi"><span><strong>Logo, teksty lub reklama</strong><small>Dodatkowe usługi</small></span><span aria-hidden="true">↓</span></a>
-          </nav>
-        </div>
-      </div>
-    </section>
-
-    <section class="view view--paired" id="process" aria-labelledby="process-title">
-      <div class="view-inner split-layout split-layout--reverse">
-        <div class="split-heading">
-          <p class="view-label">Metoda Agent 0</p>
-          <h2 id="process-title">Co ma zrozumieć Twój klient?</h2>
-        </div>
-        <p class="split-body">Dla kogo jest oferta? Co klient zyskuje? Dlaczego ma zaufać? Od tych odpowiedzi zaczynamy projekt.</p>
-        <figure class="view-media split-media mobile-illustration">
-          <img src="img/illustrations/kairox-02-strategia-768.webp" width="768" height="512"
-            alt="Klientka i projektant wspólnie porządkują ofertę." loading="lazy" decoding="async">
-        </figure>
-        <div class="comic-actions home-shortcuts-grid method-shortcut split-actions">
-          <a href="/metoda"><span><strong>Poznaj naszą metodę</strong><small>Sprawdź, jak pracujemy nad stroną</small></span><span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="view view--paired" id="audit" aria-labelledby="audit-title">
-      <div class="view-panel-grid view-panel-grid--priority audit-layout">
-        <div class="audit-highlight view-inner audit-overview">
-          <p class="view-label view--desktop">Audyt komunikacji</p>
-          <h2 id="audit-title"><span class="view--desktop">Sprawdź, co warto zmienić na obecnej stronie</span><span class="view--mobile">Audyt komunikacji</span></h2>
-          <p><span class="view--desktop">Wskażemy problemy i ustalimy, które poprawki warto zrobić w pierwszej kolejności.</span><span class="view--mobile">Wskażemy problemy i ustalimy kolejność poprawek.</span></p>
-          <dl class="view-facts">
-            <div><dt>Cena</dt><dd>499 zł brutto</dd></div>
-            <div><dt>Realizacja</dt><dd>3–5 dni roboczych</dd></div>
-          </dl>
-          <a href="/audyt-komunikacji" class="secondary-button view--desktop">Zobacz zakres i przykład audytu</a>
-        </div>
-        <div class="audit-card view-inner audit-results">
-          <h2 id="audit-details-title">Co otrzymasz w audycie</h2>
-          <ul class="view-checklist">
-            <li>Raport PDF z oceną strony głównej</li>
-            <li>Listę problemów i propozycje poprawek</li>
-            <li>Priorytety wdrożenia</li>
-            <li>Konsultację online</li>
-          </ul>
-          <div class="audit-actions">
-            <a class="primary-button" href="/formularz-kontaktowy?service=audit&amp;source=%2F">Zamów audyt</a>
-            <a class="secondary-button view--mobile" href="/audyt-komunikacji">Zakres i przykład</a>
+<body>
+<div class="shell">
+  <header><span class="brand">KAIROX</span></header>
+  <main>
+    <section id="wybor" aria-labelledby="entry-title">
+      <div class="intro"><h1 id="entry-title">Wybierz ofertę</h1></div>
+      <div class="options">
+        <article class="offer">
+          <div class="art studio-art" aria-hidden="true"></div>
+          <div class="content">
+            <p class="signature">KAIROX</p>
+            <h2>Dla firm</h2>
+            <p class="description"><span class="description-full">Projektujemy strony internetowe, audytujemy obecne i pomagamy jasno opisać ofertę.</span><span class="description-short">Strony internetowe, audyt i komunikacja.</span></p>
+            <a class="action" href="/dla-firm/">Zobacz ofertę dla firm <span aria-hidden="true">→</span></a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="view view--paired" id="realizacje" aria-labelledby="bieg-rzeczy-featured">
-      <div class="view-inner split-layout project-layout" id="bieg-rzeczy">
-        <div class="split-heading">
-          <p class="view-label">Koncepcja strony warsztatu</p>
-          <h2 id="bieg-rzeczy-featured">Bieg Rzeczy</h2>
-        </div>
-        <p class="split-body">Usługi według objawów, przebieg naprawy i formularz zgłoszenia w trzech krokach.</p>
-        <figure class="view-media view-media--project split-media">
-          <img class="view-project-desktop" src="img/projects/screens/bieg-rzeczy-desktop.webp" width="1440" height="900"
-            alt="Podgląd strony Bieg Rzeczy" loading="lazy" decoding="async">
-          <img class="view-project-phone" src="img/projects/screens/bieg-rzeczy-mobile.webp" width="390" height="844"
-            alt="Widok mobilny strony Bieg Rzeczy" loading="lazy" decoding="async">
-        </figure>
-        <a class="content-shortcut split-actions" href="/bieg-rzeczy/"><span><strong>Zobacz koncepcję</strong><small>Bieg Rzeczy</small></span><span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
-    <section class="view view--paired" id="sloj-i-forma" aria-labelledby="sloj-i-forma-featured">
-      <div class="view-inner split-layout split-layout--reverse project-layout">
-        <div class="split-heading">
-          <p class="view-label">Koncepcja strony pracowni mebli</p>
-          <h2 id="sloj-i-forma-featured">Słój i Forma</h2>
-        </div>
-        <p class="split-body">Meble na wymiar i renowacja, galeria z filtrami i formularz do opisania projektu.</p>
-        <figure class="view-media view-media--project split-media">
-          <img class="view-project-desktop" src="img/projects/screens/sloj-i-forma-desktop.webp" width="1440" height="900"
-            alt="Podgląd strony Słój i Forma" loading="lazy" decoding="async">
-          <img class="view-project-phone" src="img/projects/screens/sloj-i-forma-mobile.webp" width="390" height="844"
-            alt="Widok mobilny strony Słój i Forma" loading="lazy" decoding="async">
-        </figure>
-        <div class="view-actions split-actions">
-          <a class="content-shortcut" href="/sloj-i-forma/"><span><strong>Zobacz koncepcję</strong><small>Słój i Forma</small></span><span aria-hidden="true">↗</span></a>
-          <a class="view-text-link" href="/realizacje">Wszystkie realizacje <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="view view--paired" id="pozostale-uslugi" aria-labelledby="cooperation-title home-services-title">
-      <span class="view-anchor" id="cooperation" aria-hidden="true"></span>
-      <div class="view-panel-grid services-layout">
-        <div class="view-inner">
-          <h2 id="cooperation-title">Modele współpracy</h2>
-          <nav class="view-options cooperation-preview-options" aria-labelledby="cooperation-title">
-            <a href="/audyt-komunikacji">Audyt komunikacji</a>
-            <a href="/modele-wspolpracy#model-start">Strona Start</a>
-            <a href="/modele-wspolpracy#model-kampanii">Strona kampanii</a>
-            <a href="/modele-wspolpracy#model-komunikacyjna">Strona komunikacyjna</a>
-            <a href="/partnerstwo">Partnerstwo</a>
-            <a class="cooperation-preview-compare" href="/modele-wspolpracy#models">Porównaj zakresy i ceny</a>
-          </nav>
-        </div>
-        <div class="view-inner">
-          <h2 id="home-services-title">Logo, teksty i reklama</h2>
-          <p class="view--desktop">Wybierz pojedynczą usługę lub dodaj ją do projektu strony.</p>
-          <div class="services-with-image">
-            <nav class="view-links home-shortcuts-grid" aria-labelledby="home-services-title">
-              <a href="/modele-wspolpracy?kategoria=identyfikacja#cennik"><span><strong>Identyfikacja wizualna</strong><small>Logo, brandbook i wizytówki</small></span><span aria-hidden="true">↗</span></a>
-              <a href="/modele-wspolpracy?kategoria=komunikacja#cennik"><span><strong>Komunikacja i teksty</strong><small>Teksty na stronę, oferty i posty</small></span><span aria-hidden="true">↗</span></a>
-              <a href="/modele-wspolpracy?kategoria=reklama#cennik"><span><strong>Reklama i kreacja</strong><small>Grafiki, spoty AI i konfiguracja kampanii</small></span><span aria-hidden="true">↗</span></a>
-            </nav>
-            <img src="img/home-services-desktop.jpg" width="600" height="900" alt="" loading="lazy" decoding="async">
+        </article>
+        <article class="offer labs">
+          <div class="art labs-art" aria-hidden="true"></div>
+          <div class="content">
+            <p class="signature">KAIROX Labs</p>
+            <h2>Dla osób prywatnych i twórców</h2>
+            <p class="description"><span class="description-full">Zamów wizytówkę online, własny font lub grafikę do swojego projektu.</span><span class="description-short">Wizytówki online, fonty i grafika.</span></p>
+            <a class="action" href="/labs">Zobacz ofertę Labs <span aria-hidden="true">→</span></a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="view view--paired" id="zalozyciel" aria-labelledby="founder-title">
-      <div class="view-inner split-layout founder-layout">
-        <div class="split-heading">
-          <p class="view-label">Założyciel KAIROX</p>
-          <h2 id="founder-title">Cześć, jestem Dawid</h2>
-        </div>
-        <picture class="founder-photo split-media">
-          <source media="(max-width: 980px)" srcset="img/dawid-kairox-mobile-wide-v2.jpg" width="1000" height="625">
-          <img src="img/dawid-kairox.jpg" width="750" height="1000" alt="Portret Dawida" loading="lazy" decoding="async">
-        </picture>
-        <p class="split-body">Łączę doświadczenie w pracy z klientami z projektowaniem stron. Tworzę je tak, by jasno pokazywały ofertę i ułatwiały klientowi kolejny krok.</p>
-        <div class="founder-details split-actions view--desktop">
-          <h3>Jak zaczynam pracę nad stroną</h3>
-          <p>Zanim zaproponuję rozwiązanie, chcę zrozumieć Twoją firmę.</p>
-          <ul class="view-checklist">
-            <li>Komu sprzedajesz?</li>
-            <li>Co Cię wyróżnia?</li>
-            <li>O co najczęściej pytają klienci?</li>
-          </ul>
-          <p>Te odpowiedzi pomagają ustalić treść i strukturę, zanim wybierzemy technologię.</p>
-          <a class="primary-button" href="/formularz-kontaktowy?source=%2F%23zalozyciel">Porozmawiajmy o Twojej stronie</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="view view--paired" id="contact" aria-labelledby="contact-title">
-      <div class="view-inner split-layout split-layout--reverse">
-        <h2 class="split-heading" id="contact-title">Porozmawiajmy o Twojej stronie</h2>
-        <p class="split-body">Napisz, co chcesz zmienić lub stworzyć. Omówimy zakres i dalsze kroki.</p>
-        <figure class="view-media split-media mobile-illustration">
-          <img src="img/illustrations/kairox-03-jasny-kontakt-768.webp" width="768" height="512"
-            alt="Klientka ogląda uporządkowaną stronę z przyciskiem kontaktu." loading="lazy" decoding="async">
-        </figure>
-        <div class="split-actions contact-actions">
-          <a class="primary-button" href="/formularz-kontaktowy?source=%2F">Porozmawiajmy</a>
-          <div class="view-email">
-            <a class="view-text-link" href="mailto:kontakt@kairox.pl">kontakt@kairox.pl</a>
-            <button class="copy-email view--desktop" type="button" data-email="kontakt@kairox.pl" aria-label="Kopiuj adres kontakt@kairox.pl">Kopiuj</button>
-            <span class="copy-email-status" role="status" aria-live="polite"></span>
-          </div>
-          <div class="view-actions footer-social view--desktop">
-            <a href="https://www.facebook.com/profile.php?id=61591724616267" target="_blank" rel="noopener">Facebook</a>
-            <a href="https://www.linkedin.com/company/kairoxpl/" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
-        </div>
+        </article>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="view-footer-grid">
-      <div class="view view--paired" id="informacje">
-        <div class="view-panel-grid footer-layout">
-          <div class="view-inner footer-navigation">
-            <h2 class="footer-logo" id="footer-nav-title">KAIROX</h2>
-            <nav class="view-options cooperation-preview-options" aria-labelledby="footer-nav-title">
-              <a href="/audyt-komunikacji">Audyt</a><a href="/metoda">Metoda Agent 0</a>
-              <a href="/modele-wspolpracy">Modele współpracy</a><a href="/partnerstwo">Partnerstwo</a>
-              <a href="/realizacje">Realizacje</a><a href="/artykuly">Artykuły</a>
-              <a class="footer-labs-link" href="/labs">KAIROX Labs</a>
-            </nav>
-          </div>
-          <div class="view-inner footer-privacy">
-            <h2>Informacje i prywatność</h2>
-            <div class="view-links">
-              <a href="/polityka-prywatnosci">Polityka prywatności <span aria-hidden="true">↗</span></a>
-              <a href="/polityka-cookies">Polityka cookies <span aria-hidden="true">↗</span></a>
-              <button class="footer-privacy-button" id="privacySettings" type="button">Ustawienia prywatności</button>
-              <a class="view--mobile" href="#hero">Wróć na początek <span aria-hidden="true">↑</span></a>
-            </div>
-            <div class="footer-social footer-social--mobile view--mobile">
-              <a href="https://www.facebook.com/profile.php?id=61591724616267" target="_blank" rel="noopener">Facebook</a>
-              <a href="https://www.linkedin.com/company/kairoxpl/" target="_blank" rel="noopener">LinkedIn</a>
-            </div>
-          </div>
-          <p class="view-copyright">© 2026 KAIROX. Wszystkie prawa zastrzeżone.</p>
-        </div>
-      </div>
-    </div>
-  </footer>
-  <div class="consent-banner"
-  id="consentBanner"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="consentTitle"
-  aria-describedby="consentDescription"
-  hidden
->
-  <div class="consent-card">
-    <div class="consent-content">
-      <p class="consent-label">Prywatność</p>
-
-      <h2 id="consentTitle">Pomóż nam rozwijać KAIROX</h2>
-
-      <p id="consentDescription">
-        Korzystamy z Google Analytics i Microsoft Clarity, aby anonimowo
-        analizować ruch, przewijanie i sposób korzystania ze strony.
-        Dzięki temu możemy sprawdzać, co działa, a co warto poprawić.
-      </p>
-
-      <p class="consent-note">
-        Nie wykorzystujemy tych danych do personalizacji reklam.
-        Możesz zmienić decyzję w dowolnym momencie.
-      </p>
-    </div>
-
-    <div class="consent-actions">
-      <button
-        class="secondary-button"
-        id="rejectAnalytics"
-        type="button"
-      >
-        Tylko niezbędne
-      </button>
-
-      <button
-        class="primary-button"
-        id="acceptAnalytics"
-        type="button"
-      >
-        Akceptuję analitykę
-      </button>
-    </div>
-  </div>
-  </div>
-  <a class="home-mobile-contact" href="/formularz-kontaktowy?source=%2F&amp;v=steps-8" aria-label="Przejdź do formularza kontaktowego"><span class="cta-label">Porozmawiajmy</span> <span class="cta-arrow" aria-hidden="true">→</span></a>
-  <script src="js/consent.js?v=audit-2"></script>
-  <script src="js/main.js?v=home-copy-1"></script>
-  <script src="js/chat-config.js"></script>
-  <script src="js/chat.js?v=f0544380a27f"></script>
+</div>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // Local follow-up questions: selected by connector, never generated at runtime.
 export const CHAT_TOPICS = Object.freeze({
   "home": {
-    "path": "/",
+    "path": "/dla-firm/",
     "questions": [
       "Czym zajmuje się KAIROX?",
       "Dla kogo tworzycie strony?",
@@ -26,7 +26,7 @@ export const CHAT_TOPICS = Object.freeze({
     "questions": ["Kiedy dostanę odpowiedź na zgłoszenie Labs?", "Ile trwa realizacja w Labs?", "Czy muszę mieć materiały przed zgłoszeniem?"]
   },
   "needs": {
-    "path": "/#site-paths",
+    "path": "/dla-firm/#site-paths",
     "questions": [
       "Potrzebuję strony. Co wybrać?",
       "Co poprawić na obecnej stronie?",
@@ -35,7 +35,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "home_process": {
-    "path": "/#process",
+    "path": "/dla-firm/#process",
     "questions": [
       "Dlaczego zaczynacie od oferty?",
       "Co ustalamy przed projektem?",
@@ -44,7 +44,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "home_cooperation": {
-    "path": "/#cooperation",
+    "path": "/dla-firm/#cooperation",
     "questions": [
       "Jakie są formy współpracy?",
       "Projekt czy stała opieka?",
@@ -215,7 +215,7 @@ export const CHAT_TOPICS = Object.freeze({
     ]
   },
   "founder": {
-    "path": "/#zalozyciel",
+    "path": "/dla-firm/#zalozyciel",
     "questions": [
       "Kto stoi za KAIROX?",
       "Kim jest Dawid?",

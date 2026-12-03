@@ -3,6 +3,15 @@
   <url>
     <loc>https://kairox.pl/</loc>
     <image:image>
+      <image:loc>https://kairox.pl/assets/wejscie/firmy.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kairox.pl/assets/wejscie/labs.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kairox.pl/dla-firm/</loc>
+    <image:image>
       <image:loc>https://kairox.pl/video/kairox-hero-poster.jpg</image:loc>
     </image:image>
     <image:image>

@@ -24,7 +24,7 @@ const rules = [
   [/artykul|przeczyta/, '/artykuly'],
   [/realizac|portfolio|wasz\w* projekt|obejrz.*projekt/, '/realizacje'],
   [/metod|proces|strateg|jak.*wspolprac|przygotowac.*prac/, '/metoda'],
-  [/dawid|zalozyciel/, '/#zalozyciel'],
+  [/dawid|zalozyciel/, '/dla-firm/#zalozyciel'],
   [/prywatn|dane osobow/, '/polityka-prywatnosci'],
   [/cookie/, '/polityka-cookies'],
   [/kontakt|porozmawiac|napisac/, '/formularz-kontaktowy'],
