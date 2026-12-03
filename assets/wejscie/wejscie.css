@@ -59,8 +59,8 @@ h1 { font-size: clamp(2rem, 5vw, 4.25rem); line-height: 1.06; letter-spacing: -.
 }
 .art { block-size: clamp(7rem, 21vh, 12rem); border-radius: 1.18rem 1.18rem 0 0; }
 .studio-art {
-  background: linear-gradient(90deg, #1a13352f, transparent),
-              url("./firmy.jpg") center 40% / cover;
+  --studio-image: url("./firmy.jpg");
+  background: linear-gradient(90deg, #1a13352f, transparent), var(--studio-image) center 40% / cover;
 }
 .labs-art {
   background: url("./labs.jpg") center 37% / cover;
@@ -87,17 +87,94 @@ h2 { margin-block-start: .2rem; font-size: clamp(1.5rem, 2.5vw, 2.2rem); line-he
 }
 .action:hover { background: var(--action-hover); text-decoration: underline; }
 a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.card-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.card-link .action { pointer-events: auto; }
+.card-arrow { display: none; }
+.card-link:hover .action { background: var(--action-hover); text-decoration: underline; }
+.card-link:focus-visible { outline: 0; }
+.card-link:focus-visible .action { outline: 3px solid var(--focus); outline-offset: 3px; }
 @media (max-width: 46rem) {
   .shell { gap: 1.125rem; }
   header { padding-block-end: .75rem; }
   .intro { text-align: start; margin-block-end: 1rem; }
+  .intro h1 { font-size: 1.8125rem; }
+  .options h2 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .75rem;
+    font-size: 1.3125rem;
+  }
+  .card-arrow { display: inline; flex: none; }
+  .options .description { font-size: .9375rem; }
   .options { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
-  .art { block-size: clamp(3.75rem, 11svh, 6rem); border-radius: .94rem .94rem 0 0; }
-  .content { padding: .75rem; }
+  .options .offer {
+    position: relative;
+    isolation: isolate;
+    --image-space: calc(clamp(6rem, 19svh, 9rem) + 10px);
+    --art-overlay: 24 15 43;
+    --ink: #fff;
+    --muted: #f0eafa;
+    --accent: #e4d3ff;
+    --action: #e8dcff;
+    --action-hover: #f4ebff;
+    --action-ink: #33175f;
+    --focus: #fff;
+  }
+  .options .labs {
+    --art-overlay: 8 37 40;
+    --muted: #e9f8f8;
+    --accent: #c1f3f0;
+    --action: #c2f2eb;
+    --action-hover: #daf9f5;
+    --action-ink: #103c3e;
+  }
+  .options .art {
+    position: absolute;
+    inset: 0;
+    block-size: auto;
+    border-radius: inherit;
+    background-position: center 27%;
+  }
+  .options .studio-art { background-image: var(--studio-image); background-size: cover; }
+  .options .labs-art { background-position: 50% 24%; }
+  .options .content {
+    position: relative;
+    isolation: isolate;
+    padding: calc(.75rem + var(--image-space)) .75rem .75rem;
+    border-radius: inherit;
+  }
+  .options .content::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--image-space) - 1.5rem) 0 0;
+    z-index: -1;
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+    background: linear-gradient(to bottom,
+      rgb(var(--art-overlay) / 0),
+      rgb(var(--art-overlay) / .32) .875rem,
+      rgb(var(--art-overlay) / .68) 2.25rem,
+      rgb(var(--art-overlay) / .70));
+  }
+  .route .content { padding: .75rem; }
   .description { margin-block: .35rem .65rem; }
   .description-full { display: none; }
   .description-short { display: inline; }
-  .signature { font-size: .875rem; }
+  .options .signature { font-size: .75rem; }
+  .card-link { pointer-events: auto; }
+  .card-link .action { display: none; }
+  .card-link:focus-visible { outline: 3px solid var(--action-ink); outline-offset: 3px; }
+  .options .description { margin-block-end: 0; }
   .shell { padding-block: 1rem; gap: .875rem; }
   .intro { margin-block-end: .75rem; }
   .offer { border-radius: 1rem; }
