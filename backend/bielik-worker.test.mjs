@@ -240,13 +240,23 @@ test('Bielik: ochrona endpointów i połączenie z dostawcami', async (t) => {
     assert.match(safe.error, /Spróbuj zadać pytanie inaczej/);
   });
   await t.test('przepływ wyceny Labs ukrywa zwykły nagłówek i zachowuje treść modelu', async () => {
-    mock(undefined, 'klucz: labs_pricing\nWłasny font kosztuje 20 zł.');
-    const response = await worker.fetch(request({ message: 'Jaka jest cena fontu?', scope: 'labs', turnstileToken: 'verified-token' }), env());
+    mock(undefined, 'klucz: labs_pricing\nMini księga marki kosztuje 30 zł.');
+    const response = await worker.fetch(request({ message: 'Jaka jest cena mini księgi marki?', scope: 'labs', turnstileToken: 'verified-token' }), env());
     assert.equal(response.status, 200);
     const data = await response.json();
     assert.equal(data.connector, 'labs_pricing');
-    assert.match(data.reply, /^Własny font kosztuje 20 zł/);
+    assert.match(data.reply, /^Mini księga marki kosztuje 30 zł/);
     assert(!/klucz|labs_pricing/.test(data.reply));
+  });
+  await t.test('proste pytania o cenę własnego fontu nie mieszają go z wizytówką', async () => {
+    for (const message of ['Jaka jest cena fontu w KAIROX Labs?', 'Chodzi mi tylko o produkt Własny font, bez wizytówki. Ile kosztuje?']) {
+      mock(undefined, 'Nieprawidłowa odpowiedź dostawcy.');
+      const response = await worker.fetch(request({ message, scope: 'labs', turnstileToken: 'verified-token' }), env());
+      const data = await response.json();
+      assert.equal(response.status, 200);
+      assert.match(data.reply, /^Własny font to osobny produkt za 20 zł/);
+      assert(!calls.some(call => call.url.includes('huggingface')));
+    }
   });
   await t.test('brak odpowiedzi tekstowej nie udaje sukcesu', async () => {
     mock(undefined, ''); const response = await worker.fetch(request(), env()); assert.equal(response.status, 502);

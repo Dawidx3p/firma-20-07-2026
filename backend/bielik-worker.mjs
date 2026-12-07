@@ -44,6 +44,14 @@ const LABS_QUESTIONS = new Set([
 function labsFallback({ message, scope }, readyOnly) {
   const question = message.toLowerCase().replaceAll("ł", "l").normalize("NFD").replace(/\p{M}/gu, "");
   const knownQuestion = LABS_QUESTIONS.has(normalizeQuestion(message));
+  const labsContext = scope === "labs" || /\blabs\b/.test(question);
+  const fontPrice = /\b(?:font\w*|kroj\w* pisma)\b/.test(question)
+    && /\b(?:koszt\w*|cen\w*|ile\s+(?:za|zaplac\w*))\b/.test(question)
+    && !/\b(?:porown\w*|razem|roznic\w*|a takze|oraz)\b/.test(question)
+    && !/\b(?:wizytowk\w*|logo|animacj\w*|prezentacj\w*)\b/.test(question.replace(/\bbez\s+wizytowk\w*\b/g, ""));
+  if (labsContext && fontPrice) {
+    return buildChatResponse("[connector:labs_pricing] Własny font to osobny produkt za 20 zł za jeden krój z kreatora. Możesz go wybrać w cenniku Labs i przejść z koszyka do formularza.", "");
+  }
   if (readyOnly && !knownQuestion) return null;
   if (scope !== "labs" && !knownQuestion && !/\blabs\b/.test(question)) return null;
   const unavailable = () => readyOnly ? null : buildChatResponse("[connector:labs_qa] Model AI jest chwilowo niedostępny. Odpowiedzi na najczęstsze pytania znajdziesz w Q&A Labs.", "");
