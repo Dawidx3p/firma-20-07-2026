@@ -1,25 +1,67 @@
-const chat=document.querySelector('#chat');
-document.querySelector('.help').hidden=false;
-const opener=document.querySelector('#open-chat');
-opener.addEventListener('click',()=>chat.showModal());
-chat.addEventListener('close',()=>opener.focus({preventScroll:true}));
-const examples={
- audit:['Jeśli masz już stronę, zacznij od audytu komunikacji. Pomoże ustalić, co poprawić bez budowania wszystkiego od nowa.','Zobacz audyt','/audyt-komunikacji'],
- site:['Jeśli potrzebujesz nowej strony dla firmy, porównaj zakresy i wybierz, od czego zacząć.','Porównaj modele współpracy','/modele-wspolpracy'],
- id:['Wizytówki online, fonty i materiały graficzne znajdziesz w Labs. W cenniku możesz zaznaczyć to, czego potrzebujesz.','Zobacz cennik Labs','/labs/oferta/'],
- other:['Jeśli nie wiesz, do której oferty pasuje Twój pomysł, opisz go zespołowi KAIROX.','Skontaktuj się z KAIROX','/formularz-kontaktowy']
-};
-function show(key){
- const [reply,label,url]=examples[key]??examples.other;
- document.querySelector('#reply').textContent=reply;
- const next=document.querySelector('#next');
- next.textContent=label;next.href=url;
- document.querySelector('#answer').hidden=false;
-}
-document.querySelectorAll('[data-topic]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.topic)));
-document.querySelector('#question').addEventListener('submit',event=>{
- event.preventDefault();
- const q=document.querySelector('#ask').value.trim().toLowerCase();
- if(!q)return;
- show(/wizyt|digital|font|logo|grafi/.test(q)?'id':/audyt|popraw|istniej/.test(q)?'audit':/stron|witryn|www/.test(q)?'site':'other');
-});
+(() => {
+  "use strict";
+  const fallback = document.querySelector("#open-chat");
+  const status = document.querySelector("#entry-chat-status");
+  if (!fallback || !status) return;
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.id = fallback.id;
+  trigger.className = fallback.className;
+  trigger.textContent = fallback.textContent;
+  trigger.setAttribute("aria-haspopup", "dialog");
+  trigger.setAttribute("aria-expanded", "false");
+  fallback.replaceWith(trigger);
+
+  const load = (src) => new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    function fail() {
+      clearTimeout(timer);
+      script.remove();
+      reject(new Error("Chat script unavailable"));
+    }
+    const timer = setTimeout(fail, 12000);
+    script.src = src;
+    script.onload = () => { clearTimeout(timer); resolve(); };
+    script.onerror = fail;
+    document.body.append(script);
+  });
+
+  async function getWidget() {
+    if (!document.getElementById("kairox-chat")) {
+      if (!window.KAIROX_CHAT_CONFIG) await load("/js/chat-config.js");
+      await load("/js/chat.js?v=f0544380a27f");
+    }
+    const widget = document.getElementById("kairox-chat");
+    const panel = widget?.querySelector("#kx-chat-panel");
+    const launcher = widget?.querySelector(".kx-chat-launcher");
+    if (!panel || !launcher) throw new Error("Chat widget unavailable");
+    return { panel, launcher };
+  }
+
+  let observer;
+  trigger.addEventListener("click", async () => {
+    trigger.disabled = true;
+    status.hidden = true;
+    try {
+      const { panel, launcher } = await getWidget();
+      trigger.setAttribute("aria-controls", panel.id);
+      if (!observer) {
+        panel.querySelector("#kx-chat-title").textContent = "W czym możemy pomóc?";
+        observer = new MutationObserver(() => {
+          trigger.setAttribute("aria-expanded", String(!panel.hidden));
+          if (panel.hidden) trigger.focus({ preventScroll: true });
+        });
+        observer.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+      }
+      if (panel.hidden) launcher.click();
+    } catch {
+      const contact = fallback.cloneNode();
+      contact.removeAttribute("id");
+      contact.textContent = "napisz do nas";
+      status.replaceChildren("Czat nie załadował się. Spróbuj ponownie albo ", contact, ".");
+      status.hidden = false;
+    } finally {
+      trigger.disabled = false;
+    }
+  });
+})();

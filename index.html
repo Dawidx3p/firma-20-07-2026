@@ -42,7 +42,7 @@
   </script>
 </head>
 <body class="kairox-start">
-<link rel="stylesheet" href="/assets/wejscie/start.css?v=c38b7b96ca3d">
+<link rel="stylesheet" href="/assets/wejscie/start.css?v=82f14ca3fef9">
 <header class="wrap top"><span class="brand" aria-label="KAIROX">KAIROX</span></header>
 <main class="wrap">
  <div class="intro"><h1>Co chcesz stworzyć?</h1><p>Stronę i ofertę dla firmy czy coś do własnego projektu?</p></div>
@@ -54,19 +54,12 @@
    <div><p>KAIROX Labs</p><h2>Dla Ciebie</h2><span>Wizytówki online, fonty i grafika.</span></div>
   </a>
  </div>
- <div class="help" hidden><p><strong>Nie wiesz, co wybrać?</strong><span>Podpowiemy, od której oferty zacząć.</span></p><button id="open-chat" type="button" aria-haspopup="dialog">Zapytaj asystenta</button></div>
-</main>
-<dialog id="chat" aria-labelledby="chat-title">
- <div class="chat-head"><h2 id="chat-title">Asystent KAIROX</h2><form method="dialog"><button class="close" aria-label="Zamknij asystenta">×</button></form></div>
- <p class="note">Szybkie podpowiedzi, nie czat AI. Tekst wpisany tutaj nie jest wysyłany.</p>
- <div class="suggestions" aria-label="Przykładowe pytania">
-  <button type="button" data-topic="audit">Chcę poprawić stronę</button>
-  <button type="button" data-topic="site">Potrzebuję nowej strony</button>
-  <button type="button" data-topic="id">Chcę wizytówkę online</button>
+ <div class="help">
+  <p><strong>Nie wiesz, co wybrać?</strong><span>Asystent podpowie, od czego zacząć.</span></p>
+  <a id="open-chat" class="help-action" href="/formularz-kontaktowy">Zapytaj asystenta</a>
  </div>
- <div class="answer" id="answer" aria-live="polite" hidden><p id="reply"></p><a id="next"></a></div>
- <form id="question" method="dialog"><label for="ask">Zadaj pytanie</label><div><input id="ask" type="text" maxlength="160" placeholder="Np. co obejmuje audyt?"><button>Zapytaj</button></div></form>
-</dialog>
-<script src="/assets/wejscie/start.js?v=193fdc6ca860" defer></script>
+ <p id="entry-chat-status" role="status" hidden></p>
+</main>
+<script src="/assets/wejscie/start.js?v=77af68f4cb2b" defer></script>
 </body>
 </html>

@@ -20,14 +20,9 @@ main{padding:clamp(1.05rem,3vh,2.1rem) 0}
 .help{display:flex;justify-content:space-between;align-items:center;gap:.65rem;margin-top:clamp(.65rem,2vh,1.15rem);padding:.65rem .85rem;border:1px solid #ffffff32;border-radius:.9rem;background:#122235}
 .help[hidden]{display:none}
 .help span{display:block;color:var(--muted);font-size:.875rem}
-button,input{font:inherit}button{cursor:pointer;min-height:44px;color:#0a1828;background:var(--accent);border:0;border-radius:.6rem;padding:.4rem .8rem;font-weight:700}
-:focus-visible{outline:2px solid #f4c57f;outline-offset:3px}
-dialog{max-width:min(32rem,calc(100% - 1.5rem));max-height:calc(100dvh - 2rem);overflow:auto;border:1px solid #8095a9;border-radius:1rem;padding:1rem;color:var(--text);background:#101f32}
-dialog::backdrop{background:#030712bd}
-.chat-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}.chat-head h2{font-size:1.35rem;margin:0}
-.close{width:44px;background:#ffffff16;color:var(--text);font-size:1.2rem}.note{font-size:.875rem;color:var(--muted)}
-.suggestions{display:flex;flex-wrap:wrap;gap:.5rem}.suggestions button{color:var(--text);background:#213853;font-size:.875rem}
-.answer{border:1px solid #53677e;padding:.65rem .8rem;border-radius:.7rem;margin:1rem 0}.answer p{margin:0 0 .45rem}.answer a{color:var(--accent)}
-#question{margin-top:1rem}#question label{display:block;margin-bottom:.3rem;font-size:.875rem}#question div{display:flex;gap:.45rem}
-input{min-width:0;flex:1;padding:.55rem;border:1px solid #72859c;background:var(--base);color:var(--text);border-radius:.5rem;font-size:1rem}
-@media(max-width:600px){.top{min-height:52px}.choices{grid-template-columns:minmax(0,1fr)}.choice{min-height:clamp(103px,19svh,152px)}.help{padding:.5rem .65rem}.help button{font-size:.875rem}.help span{font-size:.75rem}}
+.help-action{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;min-height:44px;color:#0a1828;background:var(--accent);border:0;border-radius:.6rem;padding:.4rem .8rem;font-weight:700;font-family:inherit;line-height:1.2}
+.help-action:disabled{opacity:.7;cursor:progress}
+.help-action:focus-visible,.choice:focus-visible{outline:2px solid #f4c57f;outline-offset:3px}
+#entry-chat-status{margin:.5rem 0;color:var(--muted);font-size:.875rem}
+.kairox-start .kx-chat-launcher,.kairox-start .kx-chat-invite{display:none!important}
+@media(max-width:600px){.top{min-height:52px}.choices{grid-template-columns:minmax(0,1fr)}.choice{min-height:clamp(103px,19svh,152px)}.help{padding:.5rem .65rem}.help .help-action{font-size:.875rem}.help span{font-size:.75rem}}
