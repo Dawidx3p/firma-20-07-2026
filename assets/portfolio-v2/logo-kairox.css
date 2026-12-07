@@ -1,0 +1,32 @@
+.logo-project-page .mast{position:sticky;inset-block-start:0;z-index:102}
+.logo-project-page .mast .view-controls{position:static;translate:none}
+.logo-project-page :is(main,.view-footer-grid){grid-template-columns:minmax(0,1fr)}
+.logo-project-page main>.logo-case{
+  align-content:center;
+  justify-items:center;
+  gap:clamp(.65rem,2svh,1.3rem);
+  min-block-size:var(--screen-height);
+  padding:clamp(.85rem,2.4svh,1.75rem) clamp(1rem,4vw,2rem);
+}
+.logo-intro,.logo-gallery{width:min(100%,clamp(15rem,66svh,36rem))}
+.logo-project-page .logo-case h1{max-width:none;font-size:clamp(1.65rem,5vw,3.3rem);line-height:1.04;margin:.25em 0;letter-spacing:-.04em}
+.logo-intro p{margin:0}
+.logo-intro>p:last-child{font-size:clamp(.875rem,1.6vw,1.02rem);line-height:1.36;color:var(--muted)}
+.logo-variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.4rem,1.4svh,.85rem)}
+.logo-variants figure{margin:0;min-width:0}
+.logo-variants img{display:block;width:100%;height:auto;aspect-ratio:1;border:1px solid var(--portfolio-line);border-radius:clamp(.45rem,1.3vw,.9rem);background:#0a101d}
+.logo-variants figcaption{padding:.25rem .05rem;font-size:clamp(.72rem,2.5vw,.875rem);line-height:1.2;font-weight:650;overflow-wrap:anywhere}
+.logo-project-page .shared-footer{--screen-height:calc(var(--screen-viewport-height,100dvh) - var(--screen-header))}
+@media(max-width:600px){
+  .logo-project-page .mast-inner{gap:5px}
+  .logo-project-page .mast .brand{gap:5px;font-size:.83rem}
+  .logo-project-page .mast .brand img{width:26px;height:26px}
+  .logo-project-page .mast .home-link{font-size:.77rem;line-height:1.15}
+  .logo-project-page .mast .view-position{min-width:3ch}
+  .logo-project-page .mast .view-controls button{width:44px;height:44px}
+}
+@media(min-width:620px) and (max-height:520px){
+  .logo-intro,.logo-gallery{width:min(100%,42rem)}
+  .logo-project-page .logo-case h1{font-size:clamp(1.45rem,5.5svh,2.25rem)}
+  .logo-variants{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
