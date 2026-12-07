@@ -1,0 +1,21 @@
+/* A wide desktop preview and its narrow phone counterpart, as in Realizacje. */
+@media (max-width: 980px) {
+  .project-layout .view-media--project {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22%);
+    gap: clamp(5px, 1.6vw, 10px);
+    padding: clamp(5px, 1.6vw, 8px);
+    background: #101927;
+  }
+  .project-layout .view-media--project > :is(.view-project-desktop, .view-project-phone) {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid #536173;
+    border-radius: 4px;
+  }
+  .project-layout .view-media--project > .view-project-phone {
+    aspect-ratio: 390 / 844;
+    border-radius: 6px;
+  }
+}
