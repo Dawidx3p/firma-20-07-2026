@@ -239,6 +239,15 @@ test('Bielik: ochrona endpointów i połączenie z dostawcami', async (t) => {
     assert.equal(safe.reply, undefined);
     assert.match(safe.error, /Spróbuj zadać pytanie inaczej/);
   });
+  await t.test('przepływ wyceny Labs ukrywa zwykły nagłówek i zachowuje treść modelu', async () => {
+    mock(undefined, 'klucz: labs_pricing\nWłasny font kosztuje 20 zł.');
+    const response = await worker.fetch(request({ message: 'Jaka jest cena fontu?', scope: 'labs', turnstileToken: 'verified-token' }), env());
+    assert.equal(response.status, 200);
+    const data = await response.json();
+    assert.equal(data.connector, 'labs_pricing');
+    assert.match(data.reply, /^Własny font kosztuje 20 zł/);
+    assert(!/klucz|labs_pricing/.test(data.reply));
+  });
   await t.test('brak odpowiedzi tekstowej nie udaje sukcesu', async () => {
     mock(undefined, ''); const response = await worker.fetch(request(), env()); assert.equal(response.status, 502);
   });

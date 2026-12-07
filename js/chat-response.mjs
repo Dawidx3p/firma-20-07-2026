@@ -10,17 +10,24 @@ function hasInternalInstructions(text) {
   return /\bmap(?:a|y|e|ie)\s+temat(?:y|ow|u)?\b|\bpierwsz\w*\s+lini\w*\s+techniczn\w*\b/.test(clean)
     || /\b(?:wybierz|wybieram|wybrac|uzyj|uzywam|ustaw|zwroc|wstaw|zastosuj)\s+(?:(?:jeden|wlasciwy|odpowiedni)\s+)?(?:klucz|connector|konektor)\b/.test(clean)
     || /\b(?:wybierz|wybieram|uzyj|uzywam|ustaw|zwroc)\s+(?:labs\s+(?:pricing|contact|qa)|labs\s+dla\s+ogolnego\s+pytania)\b/.test(clean)
+    || /\b(?:klucz(?: tematu)?|konektor|connector)\s*:\s*[a-z][a-z0-9_]*_[a-z0-9_]+\b/.test(text.toLowerCase().replace(/[*`]/g, ''))
     || /\b(?:losuje je aplikacja|nie generuj pytan uzupelniajacych)\b|<\/?(?:think|analysis)\b|\[connector\s*:/i.test(clean);
 }
+
+// A model may render the topic as a normal heading, not a bracketed marker.
+const plainTopicHeader = /^[\t ]*(?:#{1,6}[\t ]+|>[\t ]*)?[*_`]*[\t ]*\[?(?:klucz(?:[\t ]+tematu)?|connector|konektor)[*_`]*[\t ]*:[*_`\t ]*([a-z][a-z0-9_]{0,80})\b[*_`]*[\t ]*\]?(?:[\t ]*[-–—.;|][\t ]*)?/gim;
 
 export function buildChatResponse(raw, message, history = []) {
   // Prefix arrives before the answer, so a token limit cannot cut off the topic key.
   const marker = raw.match(/^\s*\[connector:\s*([a-z0-9_]+)\s*\]/i);
-  const candidate = marker?.[1]?.toLowerCase();
+  let candidate = marker?.[1]?.toLowerCase();
+  const withoutMarkers = raw.replace(/\[connector:[^\]\n]*(?:\]|$)/gi, '');
+  const text = withoutMarkers.replace(plainTopicHeader, (_header, key) => {
+    candidate ||= key.toLowerCase();
+    return '';
+  }).trim();
   const exactTopic = Object.keys(CHAT_TOPICS).find(key => CHAT_TOPICS[key].questions.some(question => question.toLocaleLowerCase('pl') === message.trim().toLocaleLowerCase('pl')));
   const known = exactTopic || (Object.hasOwn(CHAT_TOPICS, candidate || '') ? candidate : null);
-  // Never expose protocol markers, including unknown or repeated keys.
-  const text = raw.replace(/\[connector:[^\]\n]*(?:\]|$)/gi, '').trim();
   if (!text) return { error: 'Model nie zwrócił odpowiedzi tekstowej.' };
   if (hasInternalInstructions(text)) return { error: 'Nie udało się przygotować odpowiedzi. Spróbuj zadać pytanie inaczej lub skorzystaj z formularza kontaktowego.' };
   const reply = withReference(text, message, history, known && CHAT_TOPICS[known].path);

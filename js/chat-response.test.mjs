@@ -55,3 +55,22 @@ test('wewnętrzne instrukcje nie trafiają do odpowiedzi, także po poprawnym zn
   assert(good.reply.startsWith('Wybierz wizytówkę'));
   assert.equal(good.connector, 'labs');
 });
+
+test('zwykły nagłówek klucz nie wycieka i nie usuwa odpowiedzi Labs', () => {
+  const cases = [
+    'klucz: labs_pricing\nWłasny font kosztuje 20 zł.',
+    '**Klucz:** `labs_pricing`\n\nWłasny font kosztuje 20 zł.',
+    'Klucz: labs_pricing — Własny font kosztuje 20 zł.',
+    'Klucz: labs_pricing Własny font kosztuje 20 zł.',
+    '### Klucz tematu: labs_pricing\nWłasny font kosztuje 20 zł.',
+    '[connector:labs_pricing]\nKlucz: labs_pricing. Własny font kosztuje 20 zł.',
+  ];
+  for (const raw of cases) {
+    const { reply, connector } = buildChatResponse(raw, 'Jaka jest cena fontu?');
+    assert.equal(connector, 'labs_pricing', raw);
+    assert(reply.startsWith('Własny font kosztuje 20 zł.'), raw);
+    assert(!/klucz|labs_pricing/i.test(reply), raw);
+    assert(reply.endsWith('https://kairox.pl/labs/oferta/'), raw);
+  }
+  assert.equal(buildChatResponse('klucz: labs_pricing', 'Ile kosztuje font?').reply, undefined);
+});
