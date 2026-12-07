@@ -25,9 +25,42 @@
   outline-offset: 3px;
 }
 .firm-project-preview:hover { border-color: var(--view-accent); }
-.project-layout .view-actions .view-text-link {
+.firm-project-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 10px);
+  width: min(100%, 356px);
+}
+.firm-project-action {
   display: inline-flex;
   align-items: center;
-  gap: .25em;
+  justify-content: center;
+  gap: 5px;
   min-height: 44px;
+  padding: 6px clamp(4px, 1.5vw, 10px);
+  border: 1px solid #536173;
+  border-radius: 10px;
+  color: #e9f2fb;
+  background: #101927;
+  text-align: center;
+  text-decoration: none;
+  font-size: clamp(.72rem, 3.2vw, .875rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+.firm-project-action:hover {
+  border-color: #b6f1fa;
+  background: #1c2a3c;
+}
+.firm-project-action--primary {
+  border-color: #b6f1fa;
+  background: #b6f1fa;
+  color: #0b1b25;
+}
+.firm-project-action--primary:hover {
+  background: #dcfaff;
+  border-color: #dcfaff;
+}
+@media (max-width: 980px) {
+  .firm-project-actions { justify-self: center; }
 }
