@@ -37,3 +37,21 @@ test('kliknięte pytanie zachowuje temat również przy braku markera lub błęd
     assert(result.reply.endsWith('https://kairox.pl/sloj-i-forma/renowacja/'));
   }
 });
+
+test('wewnętrzne instrukcje nie trafiają do odpowiedzi, także po poprawnym znaczniku', () => {
+  for (const raw of [
+    'Wybierz klucz labs z mapy TEMATY.',
+    '[connector:labs]\nWybierz **klucz** Labs z mapy tematów. Oferujemy wizytówki.',
+    '[connector:labs]\nWybierz labs_pricing dla pytania o koszt.',
+    '[connector:labs]\nOferta jest dostępna. Pierwsza linia techniczna: labs.',
+    '[connector:labs]\n<think>Wybieram temat.</think>W Labs znajdziesz fonty.',
+    'Wybieram odpowiedni klucz: labs.',
+  ]) {
+    const result = buildChatResponse(raw, 'Co oferuje KAIROX Labs?');
+    assert.equal(result.reply, undefined, raw);
+    assert(result.error.includes('Nie udało się przygotować odpowiedzi.'), raw);
+  }
+  const good = buildChatResponse('[connector:labs]\nWybierz wizytówkę, jeśli chcesz zebrać linki w jednym miejscu.', 'Co oferuje KAIROX Labs?');
+  assert(good.reply.startsWith('Wybierz wizytówkę'));
+  assert.equal(good.connector, 'labs');
+});

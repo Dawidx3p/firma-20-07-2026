@@ -226,6 +226,19 @@ test('Bielik: ochrona endpointów i połączenie z dostawcami', async (t) => {
       const response = await worker.fetch(request(), env()); assert.equal(response.status, 502); const text = await response.text(); assert(!text.includes('stack trace')); assert(!text.includes('hf_mock_private'));
     }
   });
+  await t.test('przeciek instrukcji jest zastępowany bezpieczną odpowiedzią', async () => {
+    mock(undefined, '[connector:labs] Wybierz klucz labs z mapy TEMATY.');
+    const result = await worker.fetch(request({ message: 'Ile trwa realizacja w Labs?', turnstileToken: 'verified-token' }), env());
+    assert.equal(result.status, 200);
+    const data = await result.json();
+    assert.equal(data.connector, 'labs_qa');
+    assert.match(data.reply, /1 do 3 dni roboczych/);
+    const other = await worker.fetch(request({ message: 'Czy zdążymy?', turnstileToken: 'verified-token' }), env());
+    assert.equal(other.status, 502);
+    const safe = await other.json();
+    assert.equal(safe.reply, undefined);
+    assert.match(safe.error, /Spróbuj zadać pytanie inaczej/);
+  });
   await t.test('brak odpowiedzi tekstowej nie udaje sukcesu', async () => {
     mock(undefined, ''); const response = await worker.fetch(request(), env()); assert.equal(response.status, 502);
   });
