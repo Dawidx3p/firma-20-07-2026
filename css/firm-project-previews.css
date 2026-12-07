@@ -19,3 +19,15 @@
     border-radius: 6px;
   }
 }
+
+.firm-project-preview:focus-visible {
+  outline: 2px solid var(--view-accent);
+  outline-offset: 3px;
+}
+.firm-project-preview:hover { border-color: var(--view-accent); }
+.project-layout .view-actions .view-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .25em;
+  min-height: 44px;
+}
