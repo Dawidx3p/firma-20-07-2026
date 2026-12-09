@@ -4,16 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kreator · KAIROX Digital ID</title>
-  <link rel="stylesheet" href="style.css?v=c928a8bdd8c2">
+  <link rel="stylesheet" href="style.css?v=050acd6a0270">
   <script src="zip.js" defer></script>
   <script src="export.js" defer></script>
-  <script src="creator.js?v=5" defer></script>
+  <script src="creator.js?v=ux1" defer></script>
   <link rel="icon" href="../img/kairox-favicon.ico" type="image/x-icon">
 </head>
 <body>
   <header class="masthead"><strong>KAIROX<span> / </span>DIGITAL ID</strong></header>
-  <main>
-    <section class="editor" aria-labelledby="title">
+  <nav class="mobile-switch" aria-label="Widok kreatora">
+    <button type="button" data-pane="edit" aria-controls="editor-panel" aria-pressed="true">Edytuj</button>
+    <button type="button" data-pane="preview" aria-controls="preview-panel" aria-pressed="false">Podgląd</button>
+  </nav>
+  <main data-pane="edit">
+    <section id="editor-panel" class="editor" aria-labelledby="title">
       <h1 id="title">Kreator wizytówki</h1>
       <form id="editor">
         <fieldset>
@@ -29,16 +33,18 @@
         </fieldset>
         <fieldset>
           <legend>Twoje linki</legend>
+          <p class="helper">Wklej adres lub wpisz go bez https://.</p>
           <div id="links"></div>
           <button class="add" type="button" id="add-link">+ Dodaj link</button>
         </fieldset>
         <div>
           <button class="add" type="button" id="download-project" disabled>Pobierz projekt (ZIP)</button>
+          <p class="helper">ZIP zawiera pliki wizytówki. Nie publikuje jej w internecie.</p>
           <p id="download-status" role="status" hidden></p>
         </div>
       </form>
     </section>
-    <section class="preview" aria-labelledby="preview-title">
+    <section id="preview-panel" class="preview" aria-labelledby="preview-title">
       <div class="preview-bar">
         <h2 id="preview-title">Podgląd na żywo</h2>
         <div class="views" role="group" aria-label="Ekran wizytówki">
@@ -47,7 +53,7 @@
         </div>
       </div>
       <iframe id="preview" title="Podgląd wizytówki"></iframe>
-      <p id="preview-error" role="status" hidden>Uruchom kreator przez lokalny serwer HTTP, aby zobaczyć podgląd.</p>
+      <p id="preview-error" role="status" hidden>Podgląd się nie wczytał. Wybierz inny szablon lub odśwież stronę.</p>
     </section>
   </main>
   <noscript>Włącz JavaScript, aby korzystać z kreatora.</noscript>

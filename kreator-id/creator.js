@@ -26,6 +26,24 @@ let view = 'start';
 let exporting = false;
 let loadingPhoto = false;
 
+const main = document.querySelector('main');
+const paneButtons = [...document.querySelectorAll('button[data-pane]')];
+const mobile = matchMedia('(max-width: 740px)');
+const scrollByPane = { edit: 0, preview: 0 };
+for (const button of paneButtons) {
+  button.addEventListener('click', () => {
+    const next = button.dataset.pane;
+    const previous = main.dataset.pane;
+    if (!mobile.matches || next === previous) return;
+    scrollByPane[previous] = window.scrollY;
+    main.dataset.pane = next;
+    for (const control of paneButtons) {
+      control.setAttribute('aria-pressed', String(control.dataset.pane === next));
+    }
+    window.scrollTo(0, scrollByPane[next]);
+  });
+}
+
 function updateDownloadButton() {
   downloadButton.disabled = !preview || exporting || loadingPhoto;
 }
@@ -115,12 +133,27 @@ frame.addEventListener('load', () => {
 });
 
 function parseAddress(value) {
+  const clean = value.trim();
+  if (!clean || /[\s\\]/.test(clean)) return null;
   try {
-    const address = new URL(value.trim());
-    return ['https:', 'http:'].includes(address.protocol) ? address : null;
+    const explicit = /^https?:\/\//i.test(clean);
+    const bareHost = /^[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+(?::\d+)?(?:[/?#]|$)/u.test(clean);
+    if (!explicit && !bareHost) return null;
+    const address = new URL(explicit ? clean : `https://${clean}`);
+    return address.username || address.password ? null : address;
   } catch {
     return null;
   }
+}
+
+function updateLinkValidity(input) {
+  const invalid = Boolean(input.value.trim()) && !parseAddress(input.value);
+  const showError = invalid && input.dataset.touched === 'true';
+  const error = input.closest('.link-row').querySelector('.link-error');
+  error.hidden = !showError;
+  if (showError) input.setAttribute('aria-invalid', 'true');
+  else input.removeAttribute('aria-invalid');
+  return !invalid;
 }
 
 function render() {
@@ -163,6 +196,7 @@ function render() {
   empty.className = 'creator-empty';
   empty.textContent = 'Po wpisaniu adresu link pojawi się tutaj.';
   if (entries.tagName === 'UL') {
+    entries.classList.add('creator-links');
     const emptyItem = doc.createElement('li');
     emptyItem.append(empty);
     entries.replaceChildren(...(list.children.length ? list.children : [emptyItem]));
@@ -171,18 +205,22 @@ function render() {
   }
 }
 
+let linkCount = 0;
 function addLink(focus = true) {
+  const errorId = `link-error-${++linkCount}`;
   const row = document.createElement('div');
   row.className = 'link-row';
   row.innerHTML = `
     <label>Etykieta<input type="text" maxlength="60" placeholder="Instagram"></label>
-    <label>Adres URL<input type="url" placeholder="https://…"></label>
-    <button class="remove" type="button" aria-label="Usuń link">×</button>`;
-  const url = row.querySelector('[type="url"]');
-  url.addEventListener('input', () => {
-    url.setCustomValidity(url.value.trim() && !parseAddress(url.value) ? 'Wpisz adres zaczynający się od https:// lub http://.' : '');
+    <label>Adres URL<input type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="np. instagram.com/twojprofil" aria-describedby="${errorId}"></label>
+    <button class="remove" type="button" aria-label="Usuń link">×</button>
+    <p class="link-error" id="${errorId}" hidden>Wpisz poprawny adres, np. instagram.com/twojprofil.</p>`;
+  const url = row.querySelector('[inputmode="url"]');
+  url.addEventListener('input', () => updateLinkValidity(url));
+  url.addEventListener('blur', () => {
+    url.dataset.touched = 'true';
+    updateLinkValidity(url);
   });
-  url.addEventListener('blur', () => url.reportValidity());
   row.querySelector('button').addEventListener('click', () => {
     const nextField = (row.nextElementSibling || row.previousElementSibling)?.querySelector('input');
     row.remove();
@@ -237,6 +275,16 @@ photoField.addEventListener('change', async () => {
 });
 downloadButton.addEventListener('click', async () => {
   if (!preview || exporting || loadingPhoto) return;
+  const invalid = [...links.querySelectorAll('[inputmode="url"]')].filter(input => {
+    input.dataset.touched = 'true';
+    return !updateLinkValidity(input);
+  });
+  if (invalid.length) {
+    downloadStatus.hidden = false;
+    downloadStatus.textContent = 'Popraw zaznaczone adresy, żeby nie zabrakło ich w ZIP-ie.';
+    invalid[0].focus();
+    return;
+  }
   exporting = true;
   updateDownloadButton();
   downloadStatus.hidden = false;
