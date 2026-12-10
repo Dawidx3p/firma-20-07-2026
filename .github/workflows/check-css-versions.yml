@@ -16,3 +16,4 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/version-css.mjs --check
+      - run: node scripts/sync-firm-footer.mjs --check
