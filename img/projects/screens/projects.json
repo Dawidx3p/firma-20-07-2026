@@ -17,11 +17,11 @@
     "name": "Czysty Układ",
     "kind": "Projekt koncepcyjny",
     "sector": "Sprzątanie i pranie",
-    "lead": "Strona rozdziela sprzątanie i pranie, wyjaśnia zakres usług i wskazuje informacje potrzebne do wyceny. Po wyborze usługi klient przechodzi do formularza dopasowanego do swojego zlecenia.",
+    "lead": "Klient ustawia metraż lub wybiera meble do prania, dobiera dodatki i od razu widzi orientacyjny koszt wizyty. Może też wskazać termin w przykładowym kalendarzu.",
     "points": [
-      "Osobne ścieżki dla sprzątania i prania",
-      "Zakres usług i informacje potrzebne do wyceny",
-      "Pola formularza dopasowane do wybranej usługi"
+      "Kalkulator sprzątania mieszkań i biur oraz prania tapicerki",
+      "Porównanie wnętrz przed sprzątaniem i po nim",
+      "Symulacja terminów i podsumowanie zapytania"
     ],
     "accent": "clean"
   },
