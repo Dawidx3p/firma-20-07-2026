@@ -82,11 +82,11 @@
     "name": "AMO",
     "kind": "Projekt koncepcyjny",
     "sector": "Restauracja",
-    "lead": "„Na co masz ochotę?” to punkt wyjścia do przeglądania menu bistro. Kategorie, bestsellery i filtry pomagają znaleźć danie na telefonie.",
+    "lead": "W menu AMO gość wybiera kategorię, ustawia budżet i sprawdza skład dania. Na planie sali widzi, które stoliki pasują do liczby gości i wybranej godziny.",
     "points": [
-      "Wybór według apetytu, kategorii lub budżetu",
-      "Zdjęcia wyróżniają wybrane dania",
-      "Przejście od menu do koszyka lub rezerwacji"
+      "32 pozycje z wizualizacjami i filtrem ceny",
+      "Koszyk dostępny z mobilnego menu",
+      "Dziewięć stolików na interaktywnym planie sali"
     ],
     "accent": "restaurant"
   }
