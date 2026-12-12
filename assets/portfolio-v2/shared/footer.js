@@ -19,7 +19,7 @@ privacyPanel.addEventListener("keydown", (event) => {
   if (event.key === "Tab") event.preventDefault();
 });
 
-document.querySelector('.site-footer a[href="#top"]').addEventListener("click", (event) => {
+document.querySelector('.site-footer a[href="#top"]')?.addEventListener("click", (event) => {
   event.preventDefault();
   const top = document.getElementById("top");
   top.setAttribute("tabindex", "-1");

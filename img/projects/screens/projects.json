@@ -30,11 +30,11 @@
     "name": "Słój i Forma",
     "kind": "Projekt koncepcyjny",
     "sector": "Meble na wymiar i renowacja",
-    "lead": "Strona oddziela meble na wymiar od renowacji, a galeria z filtrami pozwala przeglądać koncepcje. Każda z dwóch ścieżek prowadzi do formularza, w którym klient opisuje swój projekt krok po kroku.",
+    "lead": "W galerii 14 koncepcji klient wybiera mebel, sprawdza kolor i połysk na próbce, a następnie przechodzi do formularza z wybranym projektem. Suwak pozwala porównać wygląd komody przed renowacją i po niej.",
     "points": [
-      "Dwie ścieżki: meble na wymiar i renowacja",
-      "Galeria projektów koncepcyjnych z filtrowaniem",
-      "Opis projektu w formularzu podzielonym na etapy"
+      "14 wizualizacji z filtrami według rodzaju mebla i usługi",
+      "Cztery kolory i dwa stopnie połysku na próbce",
+      "Formularz demo z wybranym projektem, wykończeniem i rodzajem usługi"
     ],
     "accent": "wood"
   },
