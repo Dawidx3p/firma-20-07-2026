@@ -43,11 +43,11 @@
     "name": "Galeria Klik",
     "kind": "Projekt koncepcyjny",
     "sector": "Interaktywna galeria",
-    "lead": "Przeglądanie marek przypomina poruszanie się po budynku. Tematyczne piętra i mapa pozwalają zacząć od kategorii, a potem wybrać konkretną markę.",
+    "lead": "Na trzech piętrach znajdziesz 30 marek. Wybierz lokal na mapie albo przełącz widok na produkty i porównaj ofertę kilku sklepów.",
     "points": [
-      "Trzy tematyczne piętra porządkują katalog",
-      "Mapa pokazuje układ galerii",
-      "Osobne przestrzenie zachowują charakter marek"
+      "30 marek na trzech tematycznych piętrach",
+      "Mapa lokali i wyszukiwarka produktów",
+      "27 produktów i prac oraz zapis ulubionych"
     ],
     "accent": "gallery"
   },
