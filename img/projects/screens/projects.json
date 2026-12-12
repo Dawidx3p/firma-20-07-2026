@@ -4,11 +4,11 @@
     "name": "Bieg Rzeczy",
     "kind": "Projekt koncepcyjny",
     "sector": "Warsztat samochodowy",
-    "lead": "Strona warsztatu porządkuje usługi według objawów, wyjaśnia przebieg naprawy i prowadzi do zgłoszenia. Klient opisuje auto i problem w formularzu podzielonym na trzy kroki.",
+    "lead": "Kierowca wybiera objaw lub usługę. Formularz podpowiada, co opisać, i pokazuje podsumowanie zgłoszenia przed powrotem do edycji.",
     "points": [
-      "Usługi opisane językiem objawów i potrzeb",
-      "Osobne podstrony o warsztacie i przygotowaniu do wizyty",
-      "Zgłoszenie problemu z autem w trzech krokach"
+      "Sześć szybkich wyborów na stronie głównej",
+      "Poradnik i lista usług połączone z formularzem",
+      "Pytania dopasowane do objawu i edytowalne zgłoszenie demo"
     ],
     "accent": "garage"
   },
