@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
-  <meta name="description" content="Sprawdź ceny 14 produktów KAIROX Labs. Cyfrowa wizytówka za 20 zł, wektoryzacja logo za 10 zł i animacja od 15 zł. Wybierz produkty i wyślij zapytanie.">
+  <meta name="description" content="Poznaj 15 produktów KAIROX Labs. Cyfrowa wizytówka za 20 zł, wektoryzacja logo za 10 zł i animacja od 15 zł. Wybierz produkty i wyślij zapytanie.">
   <title>Cennik usług cyfrowych | KAIROX Labs</title>
   <link rel="canonical" href="https://kairox.pl/labs/oferta/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KAIROX Labs">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:title" content="Cennik usług cyfrowych | KAIROX Labs">
-  <meta property="og:description" content="Sprawdź ceny 14 produktów KAIROX Labs. Cyfrowa wizytówka za 20 zł, wektoryzacja logo za 10 zł i animacja od 15 zł. Wybierz produkty i wyślij zapytanie.">
+  <meta property="og:description" content="Poznaj 15 produktów KAIROX Labs. Cyfrowa wizytówka za 20 zł, wektoryzacja logo za 10 zł i animacja od 15 zł. Wybierz produkty i wyślij zapytanie.">
   <meta property="og:url" content="https://kairox.pl/labs/oferta/">
   <meta property="og:image" content="https://kairox.pl/img/illustrations/kairox-labs-social-1200x630.jpg">
   <meta property="og:image:secure_url" content="https://kairox.pl/img/illustrations/kairox-labs-social-1200x630.jpg">
@@ -259,6 +259,7 @@
 
       <ul class="nav-list">
         <li><a href="/labs">KAIROX Labs</a></li>
+        <li><a href="/labs/portfolio/">Portfolio</a></li>
         <li><a href="/labs/oferta/" class="active" aria-current="page">Cennik</a></li>
         <li><a href="/labs/qa/">Q&amp;A</a></li>
       </ul>
@@ -384,6 +385,13 @@
               <strong class="labs-price-amount">15 zł</strong>
             </label>
           </li>
+          <li>
+            <label class="labs-price-choice">
+              <input id="virtual-studio" type="checkbox" name="produkt" value="KAIROX Virtual Studio" data-price="50">
+              <span class="labs-price-product"><strong>KAIROX Virtual Studio</strong><span class="labs-price-description">Biuro 3D z logo firmy, ustawionymi kamerami i edytowalnym plikiem Blendera (.blend)</span></span>
+              <strong class="labs-price-amount">50 zł</strong>
+            </label>
+          </li>
         </ul>
         <div class="labs-cart" id="labs-cart">
           <details>
@@ -410,6 +418,7 @@
             </div>
             <nav class="labs-footer-nav" aria-labelledby="footer-nav-title">
               <a href="/labs">KAIROX Labs</a>
+              <a href="/labs/portfolio/">Portfolio</a>
               <a href="/labs/oferta/" aria-current="page">Cennik</a>
               <a href="/labs/qa/">Q&amp;A</a>
             </nav>
@@ -541,6 +550,19 @@
         more.hidden = combined;
         document.dispatchEvent(new Event("kairox:views-changed"));
       }
+
+      window.addEventListener("load", () => {
+        if (location.hash !== "#virtual-studio") return;
+        const studio = document.getElementById("virtual-studio");
+        const screen = studio.closest(".subpage-view");
+        const header = document.querySelector(".site-header").offsetHeight;
+        if (screen.offsetHeight <= window.innerHeight - header + 2) {
+          window.scrollTo({ top: screen.getBoundingClientRect().top + window.scrollY - header, behavior: "instant" });
+        } else {
+          studio.closest("label").scrollIntoView({ block: "center", behavior: "instant" });
+        }
+        studio.focus({ preventScroll: true });
+      }, { once: true });
 
       desktop.addEventListener("change", syncPriceLayout);
       syncPriceLayout();
