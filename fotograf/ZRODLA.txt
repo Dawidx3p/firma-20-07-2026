@@ -1,0 +1,26 @@
+13.12.2026 · Wystawa koncepcyjna. Jan Wydma jest postacią fikcyjną. Zdjęcia ilustracyjne, w tym wizerunek fotografa, nie oznaczają autorstwa ani rekomendacji.
+https://www.pexels.com/license/
+https://unsplash.com/license
+1 https://www.pexels.com/photo/28600480/ https://images.pexels.com/photos/28600480/pexels-photo-28600480.jpeg?w=2000
+2 https://www.pexels.com/photo/17026765/ https://images.pexels.com/photos/17026765/pexels-photo-17026765.jpeg?w=2000
+3 https://www.pexels.com/photo/35472435/ https://images.pexels.com/photos/35472435/pexels-photo-35472435.jpeg?w=2000
+4 https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&q=85&fm=jpg
+5 https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=2200&q=86&fm=jpg
+6 https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1920&q=85&fm=jpg
+7 https://images.unsplash.com/photo-1471922694854-ff1b63b20054?w=1920&q=85&fm=jpg
+8 https://www.pexels.com/photo/13087645/ https://images.pexels.com/photos/13087645/pexels-photo-13087645.jpeg?w=2000
+9 https://www.pexels.com/photo/15888936/ https://images.pexels.com/photos/15888936/pexels-photo-15888936.jpeg?w=2000
+Krój podpisu Mrs Saint Delafield — Alejandro Paul, SIL OFL, fonts/OFL.txt. https://github.com/google/fonts/tree/main/ofl/mrssaintdelafield
+
+Kulisy — zdjęcia ilustracyjne
+1 https://www.pexels.com/photo/212372/
+2 https://www.pexels.com/photo/15826950/
+3 https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?w=2200&q=86&fm=jpg
+4 https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=2200&q=86&fm=jpg
+5 https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=2200&q=86&fm=jpg
+6 https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=2200&q=86&fm=jpg
+7 https://www.pexels.com/photo/7626232/
+8 https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=2200&q=86&fm=jpg
+9 https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=2200&q=86&fm=jpg
+Mapa: Natural Earth, 1:50m Admin 0 Countries (public domain) https://www.naturalearthdata.com/ https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson
+Dźwięk: autorska synteza Web Audio w app.js. Teksty, miejsca i ustawienia są fikcyjnymi przykładami.
